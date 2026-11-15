@@ -3,6 +3,7 @@ export const SITE_DESCRIPTION = 'arumaのブログです';
 
 export const AUTHOR = {
   name: 'aruma256',
+  role: 'Webエンジニア',
   avatar: '/assets/images/aruma_white_square.png',
   bio: 'Webエンジニア。VR、競プロ、謎解きなど。',
   links: [

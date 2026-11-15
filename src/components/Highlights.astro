@@ -1,0 +1,152 @@
+---
+// アピールしたい情報 (資格・スコアなど) を1件ずつ大きく見せ、自動で切り替えるパネル (トップページ用)
+import Icon from './Icon.astro';
+
+interface Highlight {
+  /** 切り替えボタンの読み上げに使う名前 */
+  name: string;
+  kicker: string;
+  note: string;
+  /** 背景に薄く置く飾り文字 */
+  deco?: string;
+  /** 言葉を2行で大きく見せる */
+  title?: [string, string];
+  /** 数字や級を大きく見せる */
+  figure?: { prefix?: string; value: string; badge?: string };
+}
+
+// 資格・スコアの内容は src/pages/profile/index.md と揃える
+const highlights: Highlight[] = [
+  { name: '情報処理安全確保支援士', kicker: 'IPA 国家試験', note: '2025年 合格', deco: 'SC', title: ['情報処理', '安全確保支援士'] },
+  { name: 'ネットワークスペシャリスト', kicker: 'IPA 国家試験', note: '2024年 合格', deco: 'NW', title: ['ネットワーク', 'スペシャリスト'] },
+  { name: 'AtCoder', kicker: '競技プログラミング', note: 'AtCoder 最高レーティング（2017年）', figure: { value: '1449', badge: '水色' } },
+  { name: '謎検', kicker: '謎解き', note: '第3回 日本謎解き能力検定', deco: '?', figure: { prefix: '謎検', value: '2級' } },
+];
+
+const INTERVAL_MS = 3500;
+---
+
+<section
+  class="highlights"
+  aria-label="ハイライト"
+  style={`--highlights-interval: ${INTERVAL_MS}ms`}
+  data-highlights
+  data-interval={INTERVAL_MS}
+>
+  <div class="highlights__nav">
+    <div class="highlights__segments">
+      {
+        highlights.map((highlight, i) => (
+          <button
+            type="button"
+            class="highlights__segment"
+            aria-label={`${highlight.name}を表示`}
+            aria-current={i === 0 ? 'true' : 'false'}
+            data-highlights-segment
+          >
+            <span class="highlights__track">
+              <span class="highlights__fill" />
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="highlights__toggle" aria-label="自動切り替えを止める" data-highlights-toggle>
+      <span class="highlights__toggle-pause"><Icon name="pause" /></span>
+      <span class="highlights__toggle-play"><Icon name="play" /></span>
+    </button>
+  </div>
+
+  <ul class="highlights__slides">
+    {
+      highlights.map((highlight, i) => (
+        <li class:list={['highlights__slide', { 'is-active': i === 0 }]} data-highlights-slide>
+          {highlight.deco && (
+            <span class="highlights__deco" aria-hidden="true">
+              {highlight.deco}
+            </span>
+          )}
+          <span class="highlights__kicker">{highlight.kicker}</span>
+          <div class="highlights__body">
+            {highlight.title && (
+              <span class="highlights__title">
+                {highlight.title.map((line) => (
+                  <span>{line}</span>
+                ))}
+              </span>
+            )}
+            {highlight.figure && (
+              <span class="highlights__figure">
+                {highlight.figure.prefix && <span class="highlights__figure-prefix">{highlight.figure.prefix}</span>}
+                <span class="highlights__figure-value">{highlight.figure.value}</span>
+                {highlight.figure.badge && <span class="highlights__badge">{highlight.figure.badge}</span>}
+              </span>
+            )}
+            <span class="highlights__note">{highlight.note}</span>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-highlights]')) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-highlights-slide]')];
+    const segments = [...root.querySelectorAll<HTMLElement>('[data-highlights-segment]')];
+    const toggle = root.querySelector<HTMLButtonElement>('[data-highlights-toggle]');
+    const interval = Number(root.dataset.interval);
+
+    let index = 0;
+    // 「視覚効果を減らす」設定では自動で切り替えない (再生ボタンで始められる)
+    let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const show = (next: number) => {
+      slides.forEach((slide, n) => {
+        slide.classList.toggle('is-leaving', n === index && n !== next);
+        slide.classList.toggle('is-active', n === next);
+      });
+      segments.forEach((segment, n) => {
+        segment.classList.toggle('is-done', n < next);
+        segment.setAttribute('aria-current', String(n === next));
+      });
+      index = next;
+    };
+
+    /** 今の項目の待ち時間を最初から数え直す */
+    const restart = () => {
+      clearTimeout(timer);
+      root.classList.remove('is-playing');
+      if (!playing) return;
+      // 進捗バーのアニメーションを頭から再生し直すため、一度レイアウトを確定させる
+      void root.offsetWidth;
+      root.classList.add('is-playing');
+      timer = setTimeout(() => {
+        show((index + 1) % slides.length);
+        restart();
+      }, interval);
+    };
+
+    const syncToggle = () => {
+      root.classList.toggle('is-paused', !playing);
+      toggle?.setAttribute('aria-label', playing ? '自動切り替えを止める' : '自動切り替えを再開する');
+    };
+
+    segments.forEach((segment, n) => {
+      segment.addEventListener('click', () => {
+        show(n);
+        restart();
+      });
+    });
+
+    toggle?.addEventListener('click', () => {
+      playing = !playing;
+      syncToggle();
+      restart();
+    });
+
+    syncToggle();
+    restart();
+  }
+</script>
