@@ -5,28 +5,59 @@ import Icon from './Icon.astro';
 interface Highlight {
   /** 切り替えボタンの読み上げに使う名前 */
   name: string;
-  /** 面いっぱいに大きく見せる言葉 (1要素 = 1行)。size は行ごとの大きさ (省略時は lg) */
-  lines: { text: string; size?: 'md' | 'lg' | 'xl' }[];
-  /** 背景に薄く置く飾り文字 */
-  deco?: string;
+  /** 面の中の組み方。stack: 行を上下中央に積む (center で左右も中央) / grid: 2×2 のマスに1文字ずつ置く */
+  layout: 'stack' | 'center' | 'grid';
+  /**
+   * 面に置く言葉 (stack・center は1要素 = 1行、grid は1要素 = 1マス)。
+   * size は文字の大きさで、面の内側の幅に対する % (全角 N 文字をちょうど幅いっぱいにするなら 100 / N)。
+   * sub は添え書き (少し離して細めに置く)
+   */
+  lines: { text: string; size: number; sub?: boolean }[];
 }
 
 // 立方体の側面 (地球でいう赤道上の4面) に載せるので、ちょうど4件にする
-// 細かい説明は載せず、ひと目で伝わる言葉だけを大きく置く (詳細はプロフィールページで)
-// 資格・スコアの内容は src/pages/profile/index.md と揃える
+// 面は小さいので、少ない言葉を面いっぱいに大きく置く。組み方は面ごとに変えてよい (回したときの楽しさになる)
+// 細かい説明は載せない (詳細はプロフィールページで)。資格・スコアの内容は src/pages/profile/index.md と揃える
 const highlights: Highlight[] = [
-  { name: 'ネットワークスペシャリスト', deco: 'NW', lines: [{ text: 'ネットワーク' }, { text: 'スペシャリスト' }] },
+  {
+    name: 'ネットワークスペシャリスト',
+    layout: 'stack',
+    lines: [
+      { text: 'ネットワーク', size: 16.6 },
+      { text: 'スペシャリスト', size: 14.2 },
+    ],
+  },
   {
     // 登録はしていないので「情報処理安全確保支援士」とは書かず、試験合格までにとどめる
+    // 主役は試験名。「合格」は添え書きにする
     name: '情報処理安全確保支援士試験 合格',
-    deco: 'SC',
-    lines: [{ text: '情報処理' }, { text: '安全確保支援士' }, { text: '試験合格' }],
+    layout: 'stack',
+    lines: [
+      { text: '情報処理', size: 20 },
+      { text: '安全確保', size: 20 },
+      { text: '支援士試験', size: 20 },
+      { text: '合格', size: 12, sub: true },
+    ],
   },
-  { name: '謎検2級', deco: '謎解き', lines: [{ text: '謎検' }, { text: '2級', size: 'xl' }] },
+  {
+    name: '謎検2級',
+    layout: 'grid',
+    // 半角の数字は漢字より背が低いので、大きめにして高さを揃える
+    lines: [
+      { text: '謎', size: 47 },
+      { text: '検', size: 47 },
+      { text: '2', size: 58 },
+      { text: '級', size: 47 },
+    ],
+  },
   {
     name: 'AtCoder Highest 1449',
-    deco: '競プロ',
-    lines: [{ text: 'AtCoder', size: 'md' }, { text: 'Highest', size: 'md' }, { text: '1449', size: 'xl' }],
+    layout: 'center',
+    lines: [
+      { text: 'AtCoder', size: 22 },
+      { text: 'Highest', size: 22 },
+      { text: '1449', size: 38 },
+    ],
   },
 ];
 ---
@@ -39,14 +70,11 @@ const highlights: Highlight[] = [
         {
           highlights.map((highlight, i) => (
             <li class="highlights__face" style={`--face: ${i}`}>
-              {highlight.deco && (
-                <span class:list={['highlights__deco', { 'highlights__deco--long': highlight.deco.length > 2 }]} aria-hidden="true">
-                  {highlight.deco}
-                </span>
-              )}
-              <span class="highlights__lines">
+              <span class={`highlights__lines highlights__lines--${highlight.layout}`}>
                 {highlight.lines.map((line) => (
-                  <span class={`highlights__line highlights__line--${line.size ?? 'lg'}`}>{line.text}</span>
+                  <span class:list={['highlights__line', { 'highlights__line--sub': line.sub }]} style={`--line-size: ${line.size}`}>
+                    {line.text}
+                  </span>
                 ))}
               </span>
             </li>
