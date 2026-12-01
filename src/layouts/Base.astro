@@ -14,7 +14,7 @@ interface Props {
   publishedTime?: string;
   /** 同じ内容の Markdown 版の URL */
   markdownUrl?: string;
-  /** トップページ用。著者サイドバーのない全幅レイアウトにし、代わりにヘッダーへ名前と肩書きを出す */
+  /** トップページ用。著者サイドバーのない全幅レイアウトにし、代わりにヘッダーへ名前を出す */
   home?: boolean;
 }
 
@@ -74,16 +74,7 @@ const hasAside = Astro.slots.has('aside');
     <header class="masthead">
       <div class="masthead__inner">
         <a class="site-title" href="/">
-          {
-            home ? (
-              <>
-                {AUTHOR.name}
-                <span class="site-title__role">{AUTHOR.role}</span>
-              </>
-            ) : (
-              SITE_TITLE
-            )
-          }
+          {home ? AUTHOR.name : SITE_TITLE}
         </a>
         <nav class="site-nav" aria-label="メイン">
           {
