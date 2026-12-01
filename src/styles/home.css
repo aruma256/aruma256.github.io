@@ -76,14 +76,20 @@
 }
 
 /*
- * 狭い画面では1列にし、見出し → ハイライト → ボタンの順に並べる
- * (主張 → それを裏付ける実績 → 「プロフィールを見る」と読めるように)
+ * 狭い画面では見出しを全幅で置き、その下にハイライト (左) とボタン (右) を横に並べる
+ * (左から右へ「それを裏付ける実績 → プロフィールを見る」と読めるように)
  */
 @media (max-width: 1023px) {
   .hero__inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.5rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'logo logo'
+      'title title'
+      'highlights actions';
+    align-items: center;
+    gap: 0 0.875rem;
+    padding-block: 1.5rem 1.75rem;
   }
 
   .hero__main {
@@ -91,16 +97,55 @@
   }
 
   .hero__logo {
-    align-self: flex-start;
+    grid-area: logo;
+    width: 132px;
+    margin-bottom: 0.75rem;
+  }
+
+  /* 「ショートカットを作る」が幅 320px の画面でも1行に収まる大きさにする */
+  .hero__title {
+    grid-area: title;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.75rem, 8.4vw, 2.75rem);
   }
 
   /* flex などの指定は、後ろにあるハイライトの節で上書きしている */
   .highlights {
-    order: 1;
+    grid-area: highlights;
   }
 
   .hero__actions {
-    order: 2;
+    grid-area: actions;
+    flex-direction: column;
+    max-width: 20rem;
+    margin-top: 0;
+  }
+
+  .hero__actions .button {
+    justify-content: center;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+  }
+}
+
+/* ボタンの列が「プロフィールを見る」の幅を取れない画面では、ハイライトとボタンを縦に積む */
+@media (max-width: 359px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'logo'
+      'title'
+      'highlights'
+      'actions';
+  }
+
+  .highlights {
+    justify-self: center;
+  }
+
+  .hero__actions {
+    max-width: none;
+    margin-top: 1rem;
   }
 }
 
@@ -166,15 +211,21 @@
   cursor: grab;
 }
 
-/* 1列のときは見出しやボタンより目立ちすぎないよう、小さめにする */
+/* 狭い画面ではボタンと横に並べるので、小さめの固定サイズにする */
 @media (max-width: 1023px) {
   .highlights {
     flex: none;
+    gap: 0;
+    width: 162px;
   }
 
-  /* 幅 320px の画面でも収まる大きさなので、列の幅には合わせない */
   .highlights__scene {
-    --size: 200px;
+    --size: 150px;
+  }
+
+  /* 横に並べる幅がないので、前後ボタンは出さない (スワイプとドットで切り替える) */
+  .highlights .highlights__step {
+    display: none;
   }
 }
 
