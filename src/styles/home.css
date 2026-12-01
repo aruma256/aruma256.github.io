@@ -75,6 +75,35 @@
   margin-top: 0.25rem;
 }
 
+/*
+ * 狭い画面では1列にし、見出し → ハイライト → ボタンの順に並べる
+ * (主張 → それを裏付ける実績 → 「プロフィールを見る」と読めるように)
+ */
+@media (max-width: 1023px) {
+  .hero__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .hero__main {
+    display: contents;
+  }
+
+  .hero__logo {
+    align-self: flex-start;
+  }
+
+  /* flex などの指定は、後ろにあるハイライトの節で上書きしている */
+  .highlights {
+    order: 1;
+  }
+
+  .hero__actions {
+    order: 2;
+  }
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -135,6 +164,18 @@
   touch-action: none;
   user-select: none;
   cursor: grab;
+}
+
+/* 1列のときは見出しやボタンより目立ちすぎないよう、小さめにする */
+@media (max-width: 1023px) {
+  .highlights {
+    flex: none;
+  }
+
+  /* 幅 320px の画面でも収まる大きさなので、列の幅には合わせない */
+  .highlights__scene {
+    --size: 200px;
+  }
 }
 
 .highlights.is-dragging .highlights__scene {
