@@ -13,14 +13,6 @@
   padding-inline: var(--gutter);
 }
 
-/* ヘッダー: 著者サイドバーがない代わりに、名前の横へ肩書きを出す */
-.site-title__role {
-  margin-left: 0.75rem;
-  color: var(--home-subtle);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
 /* ---------- ヒーロー ---------- */
 
 .hero {
