@@ -260,15 +260,12 @@
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.125em;
+  /* 面が小さいので、余白は控えめにして文字を大きく取る */
+  padding: calc(var(--size) * 0.05);
   /* 辺をはっきり描いて、立方体だと分かるようにする */
   border: 2px solid var(--home-ink);
   border-radius: 3px;
   background: var(--color-bg);
-  /* 文字の大きさは立方体の大きさに合わせる (一辺 280px で 16px) */
-  font-size: calc(var(--size) * 16 / 280);
   overflow: hidden;
   backface-visibility: hidden;
   transform: rotateY(calc(var(--face) * 90deg)) translateZ(calc(var(--size) / 2));
@@ -295,46 +292,46 @@
   transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
 }
 
-.highlights__deco {
-  position: absolute;
-  top: 0.75rem;
-  right: 1rem;
-  font-size: 5.25em;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  opacity: 0.08;
-}
-
-/* 3文字以上 (「謎解き」など) は面からはみ出さない大きさにする */
-.highlights__deco--long {
-  font-size: 3.25em;
-}
-
+/* 文字の大きさは面の内側の幅に対する % (--line-size) で決める。面の大きさが変わっても組み方は崩れない */
 .highlights__lines {
-  position: relative;
   display: flex;
   flex-direction: column;
-  margin-top: auto;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
   font-weight: 900;
-  line-height: 1.2;
-  /* 7文字 (「安全確保支援士」など) が1行に収まる大きさにしてある。折り返さない */
+  line-height: 1.05;
   white-space: nowrap;
 }
 
-.highlights__line--md {
-  font-size: 1.5em;
-  line-height: 1.15;
+.highlights__lines--center {
+  align-items: center;
+  text-align: center;
 }
 
-.highlights__line--lg {
-  font-size: 2em;
-}
-
-.highlights__line--xl {
-  font-size: 5em;
+/* 2×2 のマスに1文字ずつ、マスいっぱいに置く */
+.highlights__lines--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   line-height: 1;
-  letter-spacing: -0.02em;
+}
+
+.highlights__lines--grid .highlights__line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.highlights__line {
+  font-size: calc(var(--line-size) * 1cqi);
+}
+
+.highlights__line--sub {
+  margin-top: 5cqb;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .highlights__nav {
