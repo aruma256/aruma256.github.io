@@ -1,10 +1,8 @@
 ---
-// アピールしたい情報 (資格・スコアなど) を立方体の側面に1件ずつ載せ、回して見せるパネル (トップページ用)
+// アピールしたい情報 (資格・スコアなど) を立方体の側面と上の面に1件ずつ載せ、回して見せるパネル (トップページ用)
 import Icon from './Icon.astro';
 
 interface Highlight {
-  /** 切り替えボタンの読み上げに使う名前 */
-  name: string;
   /** 面の中の組み方。stack: 行を上下中央に積む (center で左右も中央) / grid: 2×2 のマスに1文字ずつ置く */
   layout: 'stack' | 'center' | 'grid';
   /**
@@ -15,10 +13,13 @@ interface Highlight {
   lines: { text: string; size: number; sub?: boolean }[];
 }
 
-// 立方体の側面 (地球でいう赤道上の4面) に載せるので、ちょうど4件にする
+// 側面 (地球でいう赤道上の4面) に載せるので、ちょうど4件にする
 // 面は小さいので、少ない言葉を面いっぱいに大きく置く。組み方は面ごとに変えてよい (回したときの楽しさになる)
 // 細かい説明は載せない (詳細はプロフィールページで)。資格・スコアの内容は src/pages/profile/index.md と揃える
-const highlights: Highlight[] = [
+const sides: (Highlight & {
+  /** 切り替えボタンの読み上げに使う名前 */
+  name: string;
+})[] = [
   {
     name: 'ネットワークスペシャリスト',
     layout: 'stack',
@@ -60,18 +61,34 @@ const highlights: Highlight[] = [
     ],
   },
 ];
+
+// 上の面。縦に回した人だけが正面から見られる (ドットや自動回転では切り替わらない)
+const top: Highlight = {
+  layout: 'center',
+  lines: [
+    { text: 'Minecraft Mod', size: 13 },
+    // 2026年12月時点で 191.3K。面いっぱいに大きく見せるため、小数は切り捨てる
+    { text: '191K', size: 39 },
+    { text: 'DL', size: 20 },
+  ],
+};
+
+const faces = [
+  ...sides.map((side, i) => ({ ...side, class: undefined, style: `--face: ${i}` })),
+  { ...top, class: 'highlights__face--top', style: undefined },
+];
 ---
 
 <section class="highlights" aria-label="ハイライト" data-highlights>
   <div class="highlights__scene" data-highlights-scene>
     <span class="highlights__shadow" aria-hidden="true"></span>
     <div class="highlights__cube" data-highlights-cube>
-      <ul class="highlights__sides">
+      <ul class="highlights__faces">
         {
-          highlights.map((highlight, i) => (
-            <li class="highlights__face" style={`--face: ${i}`}>
-              <span class={`highlights__lines highlights__lines--${highlight.layout}`}>
-                {highlight.lines.map((line) => (
+          faces.map((face) => (
+            <li class:list={['highlights__face', face.class]} style={face.style}>
+              <span class={`highlights__lines highlights__lines--${face.layout}`}>
+                {face.lines.map((line) => (
                   <span class:list={['highlights__line', { 'highlights__line--sub': line.sub }]} style={`--line-size: ${line.size}`}>
                     {line.text}
                   </span>
@@ -81,10 +98,7 @@ const highlights: Highlight[] = [
           ))
         }
       </ul>
-      {/* 上下の面にはロゴを置く */}
-      <div class="highlights__face highlights__face--top" aria-hidden="true">
-        <img class="highlights__logo" src="/assets/images/aruma_logo.svg" alt="" width="4096" height="1681" />
-      </div>
+      {/* 下の面にはロゴを置く */}
       <div class="highlights__face highlights__face--bottom" aria-hidden="true">
         <img class="highlights__logo" src="/assets/images/aruma_logo.svg" alt="" width="4096" height="1681" />
       </div>
@@ -97,11 +111,11 @@ const highlights: Highlight[] = [
     </button>
     <div class="highlights__dots">
       {
-        highlights.map((highlight, i) => (
+        sides.map((side, i) => (
           <button
             type="button"
             class="highlights__dot"
-            aria-label={`${highlight.name}を表示`}
+            aria-label={`${side.name}を表示`}
             aria-current={i === 0 ? 'true' : 'false'}
             data-highlights-dot
           >
