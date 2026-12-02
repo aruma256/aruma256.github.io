@@ -237,7 +237,7 @@
 }
 
 .highlights__cube,
-.highlights__sides {
+.highlights__faces {
   position: relative;
   width: var(--size);
   height: var(--size);
@@ -248,7 +248,7 @@
   transform: translateZ(calc(var(--size) / -2)) rotateX(-10deg);
 }
 
-.highlights__sides {
+.highlights__faces {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -271,7 +271,6 @@
   transform: rotateY(calc(var(--face) * 90deg)) translateZ(calc(var(--size) / 2));
 }
 
-.highlights__face--top,
 .highlights__face--bottom {
   align-items: center;
   justify-content: center;
