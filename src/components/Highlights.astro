@@ -41,14 +41,13 @@ const sides: (Highlight & {
     ],
   },
   {
-    name: '謎検2級',
-    layout: 'grid',
-    // 半角の数字は漢字より背が低いので、大きめにして高さを揃える
+    name: 'Minecraft Mod 191K DL',
+    layout: 'center',
     lines: [
-      { text: '謎', size: 47 },
-      { text: '検', size: 47 },
-      { text: '2', size: 58 },
-      { text: '級', size: 47 },
+      { text: 'Minecraft Mod', size: 13 },
+      // 2026年12月時点で 191.3K。面いっぱいに大きく見せるため、小数は切り捨てる
+      { text: '191K', size: 39 },
+      { text: 'DL', size: 20 },
     ],
   },
   {
@@ -64,12 +63,13 @@ const sides: (Highlight & {
 
 // 上の面。縦に回した人だけが正面から見られる (ドットや自動回転では切り替わらない)
 const top: Highlight = {
-  layout: 'center',
+  layout: 'grid',
+  // 半角の数字は漢字より背が低いので、大きめにして高さを揃える
   lines: [
-    { text: 'Minecraft Mod', size: 13 },
-    // 2026年12月時点で 191.3K。面いっぱいに大きく見せるため、小数は切り捨てる
-    { text: '191K', size: 39 },
-    { text: 'DL', size: 20 },
+    { text: '謎', size: 47 },
+    { text: '検', size: 47 },
+    { text: '2', size: 58 },
+    { text: '級', size: 47 },
   ],
 };
 
