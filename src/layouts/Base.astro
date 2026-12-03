@@ -14,9 +14,19 @@ interface Props {
   publishedTime?: string;
   /** 同じ内容の Markdown 版の URL */
   markdownUrl?: string;
+  /** トップページ用。著者サイドバーのない全幅レイアウトにし、代わりにヘッダーへ名前を出す */
+  home?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, image = AUTHOR.avatar, type = 'website', publishedTime, markdownUrl } = Astro.props;
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  image = AUTHOR.avatar,
+  type = 'website',
+  publishedTime,
+  markdownUrl,
+  home = false,
+} = Astro.props;
 
 const fullTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
 // build.format: 'file' だとビルド時の pathname が /posts.html や /index.html になるので、配信される URL に揃える
@@ -63,7 +73,9 @@ const hasAside = Astro.slots.has('aside');
     <a class="skip-link" href="#main">本文へスキップ</a>
     <header class="masthead">
       <div class="masthead__inner">
-        <a class="site-title" href="/">{SITE_TITLE}</a>
+        <a class="site-title" href="/">
+          {home ? AUTHOR.name : SITE_TITLE}
+        </a>
         <nav class="site-nav" aria-label="メイン">
           {
             NAV.map((item) => (
@@ -79,21 +91,27 @@ const hasAside = Astro.slots.has('aside');
       </div>
     </header>
 
-    <div class:list={['layout', { 'layout--with-aside': hasAside }]}>
-      <aside class="layout__author">
-        <AuthorProfile />
-      </aside>
-      {
-        hasAside && (
-          <aside class="layout__aside">
-            <slot name="aside" />
+    {
+      home ? (
+        <main id="main">
+          <slot />
+        </main>
+      ) : (
+        <div class:list={['layout', { 'layout--with-aside': hasAside }]}>
+          <aside class="layout__author">
+            <AuthorProfile />
           </aside>
-        )
-      }
-      <main id="main" class="layout__main">
-        <slot />
-      </main>
-    </div>
+          {hasAside && (
+            <aside class="layout__aside">
+              <slot name="aside" />
+            </aside>
+          )}
+          <main id="main" class="layout__main">
+            <slot />
+          </main>
+        </div>
+      )
+    }
 
     <footer class="site-footer">
       <div class="site-footer__inner">

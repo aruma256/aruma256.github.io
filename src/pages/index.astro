@@ -1,12 +1,57 @@
 ---
-import PostSummary from '../components/PostSummary.astro';
+import '../styles/home.css';
+import Highlights from '../components/Highlights.astro';
+import Icon from '../components/Icon.astro';
+import { AUTHOR } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
 
-const posts = await getPosts();
+const RECENT_POST_COUNT = 5;
+const recentPosts = (await getPosts()).slice(0, RECENT_POST_COUNT);
+
+// GitHub を先頭に出す
+const links = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') - Number(a.icon === 'github'));
 ---
 
-<Base>
-  <h1 class="page-title">Recent Posts</h1>
-  {posts.map((post) => <PostSummary post={post} />)}
+<Base home>
+  <section class="hero">
+    <div class="home-container hero__inner">
+      <div class="hero__main">
+        <img class="hero__logo" src="/assets/images/aruma_logo.svg" alt="aruma のロゴ" width="4096" height="1681" />
+        <h1 class="hero__title">
+          <span>楽しい</span><span>ショートカットを</span><span>作る</span>
+        </h1>
+        <div class="hero__actions">
+          <a class="button button--primary" href="/profile">プロフィールを見る</a>
+          {
+            links.map((link) => (
+              <a class="button" href={link.url} rel="me">
+                <Icon name={link.icon} />
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <Highlights />
+    </div>
+  </section>
+
+  <section class="home-container home-section home-section--last" aria-labelledby="recent-posts-title">
+    <div class="home-section__header">
+      <h2 class="home-section__title" id="recent-posts-title">最近の記事</h2>
+      <a class="home-section__more" href="/posts">すべての記事 →</a>
+    </div>
+    <ul class="recent-posts">
+      {
+        recentPosts.map((post) => (
+          <li class="recent-post">
+            <time datetime={post.date}>{post.date}</time>
+            <a href={post.url}>{post.title}</a>
+            {post.isLink && <span class="recent-post__host">{new URL(post.url).host}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
