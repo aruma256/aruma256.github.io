@@ -7,6 +7,7 @@
   --home-button-border: #c9cfd4;
   --home-claude: #d97757;
   --home-atcoder-cyan: #7fdfdf;
+  --home-stamp: #d0312d;
 }
 
 .home-container {
@@ -317,10 +318,21 @@
   font-size: calc(var(--line-size) * 1cqi);
 }
 
-.highlights__line--sub {
-  margin-top: 5cqb;
-  font-weight: 700;
+/* 合格印。丸で囲んだ朱色の文字を、少し傾けて右端に押す */
+.highlights__line--stamp {
+  display: flex;
+  align-self: flex-end;
+  align-items: center;
+  justify-content: center;
+  width: 2.7em;
+  height: 2.7em;
+  /* 上の行に少しかけて、押した判子らしくする。右は面の縁に貼り付かないよう少し離す */
+  margin: -0.8em 0.2em 0 0;
+  border: 0.14em solid currentcolor;
+  border-radius: 50%;
+  color: var(--home-stamp);
   line-height: 1;
+  transform: rotate(-12deg);
 }
 
 /* 意味のある色の背景を敷く。上の行の g などの下がりに背景がくっつかないよう、少し離す */
