@@ -5,6 +5,7 @@
   --home-subtle: #5c656b;
   --home-band: #f5f7f8;
   --home-button-border: #c9cfd4;
+  --home-claude: #d97757;
 }
 
 .home-container {
@@ -271,18 +272,6 @@
   transform: rotateY(calc(var(--face) * 90deg)) translateZ(calc(var(--size) / 2));
 }
 
-.highlights__face--bottom {
-  align-items: center;
-  justify-content: center;
-}
-
-.highlights__logo {
-  width: 78%;
-  height: auto;
-  /* ドラッグで回すときに画像として掴まれないようにする */
-  pointer-events: none;
-}
-
 .highlights__face--top {
   transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
 }
@@ -331,6 +320,14 @@
   margin-top: 5cqb;
   font-weight: 700;
   line-height: 1;
+}
+
+/* 推しの名前に、推し (Claude) の色の背景を敷く */
+.highlights__line--mark {
+  margin-top: 4cqb;
+  padding: 0.08em 0.2em 0.14em;
+  border-radius: 0.14em;
+  background: var(--home-claude);
 }
 
 .highlights__nav {
