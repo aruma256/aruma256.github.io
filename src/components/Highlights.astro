@@ -1,0 +1,287 @@
+---
+// アピールしたい情報 (資格・スコアなど) を立方体の各面に1件ずつ載せ、回して見せるパネル (トップページ用)
+import Icon from './Icon.astro';
+
+interface Highlight {
+  /** 面の中の組み方。stack: 行を上下中央に積む (center で左右も中央) / grid: 2×2 のマスに1文字ずつ置く */
+  layout: 'stack' | 'center' | 'grid';
+  /**
+   * 面に置く言葉 (stack・center は1要素 = 1行、grid は1要素 = 1マス)。
+   * size は文字の大きさで、面の内側の幅に対する % (全角 N 文字をちょうど幅いっぱいにするなら 100 / N)。
+   * stamp は朱色のハンコ風に囲んで右下に置く、mark は意味のある色の背景を敷いて目立たせる (色は home.css で決める)
+   */
+  lines: { text: string; size: number; stamp?: boolean; mark?: 'claude' | 'atcoder-cyan' }[];
+}
+
+// 側面 (地球でいう赤道上の4面) に載せるので、ちょうど4件にする
+// 面は小さいので、少ない言葉を面いっぱいに大きく置く。組み方は面ごとに変えてよい (回したときの楽しさになる)
+// 細かい説明は載せない (詳細はプロフィールページで)。資格・スコアの内容は src/pages/profile/index.md と揃える
+const sides: (Highlight & {
+  /** 切り替えボタンの読み上げに使う名前 */
+  name: string;
+})[] = [
+  {
+    name: 'ネットワークスペシャリスト',
+    layout: 'stack',
+    lines: [
+      { text: 'ネットワーク', size: 16.6 },
+      { text: 'スペシャリスト', size: 14.2 },
+    ],
+  },
+  {
+    // 登録はしていないので「情報処理安全確保支援士」とは書かず、試験合格までにとどめる
+    // 主役は試験名。「合格」は空けておいた4行目の右端に、3行目へ少しかかる合格印として押す
+    name: '情報処理安全確保支援士試験 合格',
+    layout: 'stack',
+    lines: [
+      { text: '情報処理', size: 20 },
+      { text: '安全確保', size: 20 },
+      { text: '支援士試験', size: 20 },
+      { text: '合格', size: 12, stamp: true },
+    ],
+  },
+  {
+    name: 'Minecraft Mod 191K DL',
+    layout: 'center',
+    lines: [
+      { text: 'Minecraft Mod', size: 13 },
+      // 2026年12月時点で 191.3K。面いっぱいに大きく見せるため、小数は切り捨てる
+      { text: '191K', size: 39 },
+      { text: 'DL', size: 20 },
+    ],
+  },
+  {
+    name: 'AtCoder Highest 1449',
+    layout: 'center',
+    lines: [
+      { text: 'AtCoder', size: 22 },
+      { text: 'Highest', size: 22 },
+      // 最高レーティングの色 (水色) を敷く
+      { text: '1449', size: 34, mark: 'atcoder-cyan' },
+    ],
+  },
+];
+
+// 上の面。縦に回した人だけが正面から見られる (ドットや自動回転では切り替わらない)
+const top: Highlight = {
+  layout: 'grid',
+  // 半角の数字は漢字より背が低いので、大きめにして高さを揃える
+  lines: [
+    { text: '謎', size: 47 },
+    { text: '検', size: 47 },
+    { text: '2', size: 58 },
+    { text: '級', size: 47 },
+  ],
+};
+
+// 下の面。上の面と同じく、縦に回した人だけが見られる
+const bottom: Highlight = {
+  layout: 'center',
+  lines: [
+    { text: '推しAI', size: 27 },
+    { text: 'Claude', size: 24, mark: 'claude' },
+  ],
+};
+
+const faces = [
+  ...sides.map((side, i) => ({ ...side, class: undefined, style: `--face: ${i}` })),
+  { ...top, class: 'highlights__face--top', style: undefined },
+  { ...bottom, class: 'highlights__face--bottom', style: undefined },
+];
+---
+
+<section class="highlights" aria-label="ハイライト" data-highlights>
+  <div class="highlights__scene" data-highlights-scene>
+    <span class="highlights__shadow" aria-hidden="true"></span>
+    <div class="highlights__cube" data-highlights-cube>
+      <ul class="highlights__faces">
+        {
+          faces.map((face) => (
+            <li class:list={['highlights__face', face.class]} style={face.style}>
+              <span class={`highlights__lines highlights__lines--${face.layout}`}>
+                {face.lines.map((line) => (
+                  <span
+                    class:list={[
+                      'highlights__line',
+                      { 'highlights__line--stamp': line.stamp },
+                      line.mark && ['highlights__line--mark', `highlights__line--mark-${line.mark}`],
+                    ]}
+                    style={`--line-size: ${line.size}`}
+                  >
+                    {line.text}
+                  </span>
+                ))}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlights__nav">
+    <button type="button" class="highlights__step" aria-label="前のハイライト" data-highlights-step="-1">
+      <Icon name="chevron-left" />
+    </button>
+    <div class="highlights__dots">
+      {
+        sides.map((side, i) => (
+          <button
+            type="button"
+            class="highlights__dot"
+            aria-label={`${side.name}を表示`}
+            aria-current={i === 0 ? 'true' : 'false'}
+            data-highlights-dot
+          >
+            <span />
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="highlights__step" aria-label="次のハイライト" data-highlights-step="1">
+      <Icon name="chevron-right" />
+    </button>
+  </div>
+</section>
+
+<script>
+  const SIDES = 4;
+  /** 自動回転: 1面をゆっくり見せる時間と、次の面へくるっと回る時間 */
+  const DWELL_MS = 3600;
+  const TURN_MS = 650;
+  /** 自動回転: 1面を見せている間に流れる角度 */
+  const DRIFT_DEG = 10;
+  /** 少し上から見下ろして、立方体だと分かるようにする */
+  const TILT_DEG = 10;
+  /** 指を離したあと、面に落ち着くまでの時間 */
+  const SETTLE_MS = 560;
+  const DEG_PER_PX = 0.45;
+  /** はじいた勢い (px/ms) をどれだけ先の角度として扱うか */
+  const FLICK_MS = 160;
+
+  const mod = (n: number, m: number) => ((n % m) + m) % m;
+  const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+  const easeInOutCubic = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2);
+  /** 少しだけ行き過ぎて戻る (カチッと止まる感じ) */
+  const easeOutBack = (u: number) => 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-highlights]')) {
+    const scene = root.querySelector<HTMLElement>('[data-highlights-scene]')!;
+    const cube = root.querySelector<HTMLElement>('[data-highlights-cube]')!;
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-highlights-dot]')];
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-highlights-step]')];
+
+    // yaw: 横回転 (側面 i が手前に来るのは -90 * i 度)、pitch: 縦回転 (-90 度で上の面が手前)
+    let yaw = DRIFT_DEG / 2;
+    let pitch = -TILT_DEG;
+
+    // auto: 触られる前の自動回転 / drag: ドラッグ中 / settle: 面へ落ち着く途中 / rest: 静止
+    // TODO: 「視覚効果を減らす」設定の利用者向けの見せ方を決める (今は自動回転を止めるだけ)
+    let mode: 'auto' | 'drag' | 'settle' | 'rest' = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'rest'
+      : 'auto';
+    let clock = 0;
+    let settle = { yaw: 0, pitch: 0, toYaw: 0, toPitch: 0, start: 0 };
+    let drag = { x: 0, y: 0, yaw: 0, pitch: 0, lastX: 0, lastTime: 0, velocity: 0 };
+    let frame = 0;
+    let lastTime = 0;
+
+    const render = () => {
+      cube.style.transform = `translateZ(calc(var(--size) / -2)) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+      const onPole = Math.abs(pitch) > 45;
+      const front = mod(Math.round(-yaw / 90), SIDES);
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(!onPole && i === front)));
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - lastTime, 100);
+      lastTime = now;
+      if (mode === 'auto') {
+        clock += dt;
+        const period = DWELL_MS + TURN_MS;
+        const k = Math.floor(clock / period);
+        const t = clock - k * period;
+        yaw =
+          t < DWELL_MS
+            ? -90 * k + DRIFT_DEG / 2 - DRIFT_DEG * (t / DWELL_MS)
+            : -90 * k - DRIFT_DEG / 2 - (90 - DRIFT_DEG) * easeInOutCubic((t - DWELL_MS) / TURN_MS);
+        pitch = -TILT_DEG;
+      } else if (mode === 'settle') {
+        const u = Math.min(1, (now - settle.start) / SETTLE_MS);
+        const e = easeOutBack(u);
+        yaw = settle.yaw + (settle.toYaw - settle.yaw) * e;
+        pitch = settle.pitch + (settle.toPitch - settle.pitch) * e;
+        if (u >= 1) mode = 'rest';
+      }
+      render();
+      frame = mode === 'auto' || mode === 'settle' ? requestAnimationFrame(tick) : 0;
+    };
+
+    const run = () => {
+      if (frame) return;
+      lastTime = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const settleTo = (toYaw: number, toPitch: number) => {
+      settle = { yaw, pitch, toYaw, toPitch, start: performance.now() };
+      mode = 'settle';
+      run();
+    };
+
+    /** 上下の面は、文字が正立する向き (yaw が 360 の倍数) で見せる */
+    const settleToPole = (up: boolean) => settleTo(360 * Math.round(yaw / 360), up ? -90 : 90);
+
+    scene.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      mode = 'drag';
+      drag = { x: e.clientX, y: e.clientY, yaw, pitch, lastX: e.clientX, lastTime: performance.now(), velocity: 0 };
+      scene.setPointerCapture(e.pointerId);
+      root.classList.add('is-dragging');
+    });
+
+    scene.addEventListener('pointermove', (e) => {
+      if (mode !== 'drag') return;
+      const now = performance.now();
+      const v = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastTime);
+      drag.velocity = drag.velocity * 0.6 + v * 0.4;
+      drag.lastX = e.clientX;
+      drag.lastTime = now;
+      yaw = drag.yaw + (e.clientX - drag.x) * DEG_PER_PX;
+      pitch = clamp(drag.pitch - (e.clientY - drag.y) * DEG_PER_PX, -100, 100);
+      render();
+    });
+
+    const release = () => {
+      if (mode !== 'drag') return;
+      root.classList.remove('is-dragging');
+      if (Math.abs(pitch) > 45) {
+        settleToPole(pitch < 0);
+        return;
+      }
+      // はじいた勢いを少しだけ加味する (最大1面先まで)
+      const nearest = Math.round(yaw / 90) * 90;
+      const flicked = Math.round((yaw + drag.velocity * FLICK_MS) / 90) * 90;
+      settleTo(clamp(flicked, nearest - 90, nearest + 90), -TILT_DEG);
+    };
+    scene.addEventListener('pointerup', release);
+    scene.addEventListener('pointercancel', release);
+
+    for (const step of steps) {
+      step.addEventListener('click', () => {
+        // 上下の面にいるときは、側面へ戻りながら送る
+        settleTo(Math.round(yaw / 90) * 90 - 90 * Number(step.dataset.highlightsStep), -TILT_DEG);
+      });
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        const base = -90 * i;
+        settleTo(base + 360 * Math.round((yaw - base) / 360), -TILT_DEG);
+      });
+    });
+
+    render();
+    if (mode === 'auto') run();
+  }
+</script>
