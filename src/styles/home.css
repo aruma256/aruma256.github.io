@@ -6,6 +6,7 @@
   --home-band: #f5f7f8;
   --home-button-border: #c9cfd4;
   --home-claude: #d97757;
+  --home-atcoder-cyan: #7fdfdf;
 }
 
 .home-container {
@@ -322,12 +323,21 @@
   line-height: 1;
 }
 
-/* 推しの名前に、推し (Claude) の色の背景を敷く */
+/* 意味のある色の背景を敷く。上の行の g などの下がりに背景がくっつかないよう、少し離す */
 .highlights__line--mark {
-  margin-top: 4cqb;
+  margin-top: 6cqb;
   padding: 0.08em 0.2em 0.14em;
   border-radius: 0.14em;
+}
+
+/* 推し (Claude) の色 */
+.highlights__line--mark-claude {
   background: var(--home-claude);
+}
+
+/* AtCoder の水色ランクの色。本来の #00c0c0 では黒文字が沈むので、明るくする */
+.highlights__line--mark-atcoder-cyan {
+  background: var(--home-atcoder-cyan);
 }
 
 .highlights__nav {
