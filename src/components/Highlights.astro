@@ -8,9 +8,9 @@ interface Highlight {
   /**
    * 面に置く言葉 (stack・center は1要素 = 1行、grid は1要素 = 1マス)。
    * size は文字の大きさで、面の内側の幅に対する % (全角 N 文字をちょうど幅いっぱいにするなら 100 / N)。
-   * sub は添え書き (少し離して細めに置く)、mark は推し色の背景を敷いて目立たせる
+   * sub は添え書き (少し離して細めに置く)、mark は意味のある色の背景を敷いて目立たせる (色は home.css で決める)
    */
-  lines: { text: string; size: number; sub?: boolean; mark?: boolean }[];
+  lines: { text: string; size: number; sub?: boolean; mark?: 'claude' | 'atcoder-cyan' }[];
 }
 
 // 側面 (地球でいう赤道上の4面) に載せるので、ちょうど4件にする
@@ -56,7 +56,8 @@ const sides: (Highlight & {
     lines: [
       { text: 'AtCoder', size: 22 },
       { text: 'Highest', size: 22 },
-      { text: '1449', size: 38 },
+      // 最高レーティングの色 (水色) を敷く
+      { text: '1449', size: 34, mark: 'atcoder-cyan' },
     ],
   },
 ];
@@ -78,7 +79,7 @@ const bottom: Highlight = {
   layout: 'center',
   lines: [
     { text: '推しAI', size: 27 },
-    { text: 'Claude', size: 24, mark: true },
+    { text: 'Claude', size: 24, mark: 'claude' },
   ],
 };
 
@@ -100,7 +101,11 @@ const faces = [
               <span class={`highlights__lines highlights__lines--${face.layout}`}>
                 {face.lines.map((line) => (
                   <span
-                    class:list={['highlights__line', { 'highlights__line--sub': line.sub, 'highlights__line--mark': line.mark }]}
+                    class:list={[
+                      'highlights__line',
+                      { 'highlights__line--sub': line.sub },
+                      line.mark && ['highlights__line--mark', `highlights__line--mark-${line.mark}`],
+                    ]}
                     style={`--line-size: ${line.size}`}
                   >
                     {line.text}
