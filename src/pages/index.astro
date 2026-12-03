@@ -11,15 +11,6 @@ const recentPosts = (await getPosts()).slice(0, RECENT_POST_COUNT);
 
 // GitHub を先頭に出す
 const links = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') - Number(a.icon === 'github'));
-
-// TODO: 仮の内容。紹介する実績が決まったら差し替える
-const works = [1, 2, 3].map((n) => ({
-  category: '[カテゴリ]',
-  title: `[タイトル ${n}]`,
-  summary: '[概要テキスト。何を作り、どんな成果があったかを 2〜3 行で書きます。]',
-  linkLabel: '[リンク]',
-  url: '/posts',
-}));
 ---
 
 <Base home>
@@ -44,24 +35,6 @@ const works = [1, 2, 3].map((n) => ({
       </div>
       <Highlights />
     </div>
-  </section>
-
-  <section class="home-container home-section" aria-labelledby="works-title">
-    <h2 class="home-section__title" id="works-title">つくったもの・実績</h2>
-    <ul class="works">
-      {
-        works.map((work) => (
-          <li class="work">
-            <span class="work__category">{work.category}</span>
-            <h3 class="work__title">{work.title}</h3>
-            <p class="work__summary">{work.summary}</p>
-            <a class="work__link" href={work.url}>
-              {work.linkLabel} →
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
   <section class="home-container home-section home-section--last" aria-labelledby="recent-posts-title">
