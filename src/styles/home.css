@@ -19,21 +19,23 @@
 /* ---------- ヒーロー ---------- */
 
 .hero {
+  /* 配置の切り替えは画面幅ではなくヒーロー自身の幅で決める */
+  container: hero / inline-size;
   border-bottom: 1px solid var(--color-border);
   background: var(--home-band);
 }
 
+/* 広い画面では、見出し (左) とハイライト (右) を 3:2 で横に並べる */
 .hero__inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   align-items: center;
-  gap: 2.5rem 3.5rem;
+  gap: 2.5rem clamp(2rem, 5cqi, 3.5rem);
   padding-block: 2.5rem;
 }
 
 .hero__main {
   display: flex;
-  flex: 1.5 1 520px;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
@@ -48,7 +50,7 @@
 .hero__title {
   margin: 0;
   color: var(--home-ink);
-  font-size: clamp(2.25rem, 4vw, 3.625rem);
+  font-size: clamp(2.25rem, 4cqi, 3.625rem);
   font-weight: 900;
   line-height: 1.25;
   letter-spacing: 0.01em;
@@ -74,7 +76,7 @@
  * 狭い画面では見出しを全幅で置き、その下にハイライト (左) とボタン (右) を横に並べる
  * (左から右へ「それを裏付ける実績 → プロフィールを見る」と読めるように)
  */
-@media (max-width: 1023px) {
+@container hero (width < 720px) {
   .hero__inner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -82,7 +84,6 @@
       'logo logo'
       'title title'
       'highlights actions';
-    align-items: center;
     gap: 0 0.875rem;
     padding-block: 1.5rem 1.75rem;
   }
@@ -101,10 +102,9 @@
   .hero__title {
     grid-area: title;
     margin-bottom: 1.25rem;
-    font-size: clamp(1.75rem, 8.4vw, 2.75rem);
+    font-size: clamp(1.75rem, 8.4cqi, 2.75rem);
   }
 
-  /* flex などの指定は、後ろにあるハイライトの節で上書きしている */
   .highlights {
     grid-area: highlights;
   }
@@ -124,7 +124,7 @@
 }
 
 /* ボタンの列が「プロフィールを見る」の幅を取れない画面では、ハイライトとボタンを縦に積む */
-@media (max-width: 359px) {
+@container hero (width < 360px) {
   .hero__inner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -181,7 +181,6 @@
 
 .highlights {
   display: flex;
-  flex: 1 1 380px;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
@@ -207,9 +206,8 @@
 }
 
 /* 狭い画面ではボタンと横に並べるので、小さめの固定サイズにする */
-@media (max-width: 1023px) {
+@container hero (width < 720px) {
   .highlights {
-    flex: none;
     gap: 0;
     width: 162px;
   }
