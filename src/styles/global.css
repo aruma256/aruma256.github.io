@@ -1,22 +1,3 @@
-:root {
-  --color-text: #3d4144;
-  --color-muted: #7a8288;
-  --color-heading: #494e52;
-  --color-link: #2f7f93;
-  --color-link-hover: #1f5666;
-  --color-border: #e6e8ea;
-  --color-border-light: #f2f3f3;
-  --color-bg: #fff;
-  --color-code-bg: #f6f8fa;
-  --color-inline-code-bg: #f2f3f4;
-  --color-quote: #6f777d;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
-    'Noto Sans JP', Meiryo, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --layout-max: 1280px;
-  --gutter: 16px;
-}
-
 *,
 *::before,
 *::after {
@@ -74,7 +55,7 @@ video {
 /* ---------- ヘッダー ---------- */
 
 .masthead {
-  border-bottom: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .masthead__inner {
@@ -102,7 +83,7 @@ video {
 }
 
 .site-nav a {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
   text-decoration: none;
 }
@@ -182,7 +163,7 @@ video {
   display: block;
   width: 56px;
   height: 56px;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 50%;
 }
 
@@ -204,7 +185,7 @@ video {
 
 .author__bio {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
 }
 
 .author__more {
@@ -225,7 +206,7 @@ video {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
@@ -298,7 +279,7 @@ video {
   align-items: center;
   gap: 0.4em;
   margin: 0 0 0.5rem;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: 0.8125rem;
 }
 
@@ -329,14 +310,14 @@ video {
 }
 
 .term-index .count {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: 0.8125rem;
 }
 
 .archive-group h2 {
   margin: 2.5rem 0 0.75rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-subtle);
   color: var(--color-heading);
   font-size: 1.25rem;
 }
@@ -356,7 +337,7 @@ video {
 
 .post-link time {
   flex-shrink: 0;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -387,8 +368,8 @@ video {
   gap: 0.5rem;
   margin-top: 3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-border-light);
-  color: var(--color-muted);
+  border-top: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
 }
 
 .tag-list {
@@ -427,7 +408,7 @@ video {
 
 .pager__link span {
   display: block;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
 }
 
@@ -446,7 +427,7 @@ video {
 
 .toc summary {
   padding: 0.5rem 0.9rem;
-  background: var(--color-code-bg);
+  background: var(--color-bg-code);
   border-radius: 6px;
   color: var(--color-heading);
   font-weight: 700;
@@ -542,16 +523,16 @@ video {
 .prose :not(pre) > code {
   padding: 0.15em 0.4em;
   border-radius: 4px;
-  background: var(--color-inline-code-bg);
+  background: var(--color-bg-code-inline);
   font-family: var(--font-mono);
   font-size: 0.875em;
 }
 
 .prose pre {
   padding: 1em 1.2em;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 6px;
-  background-color: var(--color-code-bg) !important;
+  background-color: var(--color-bg-code) !important;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.6;
@@ -577,7 +558,7 @@ video {
 }
 
 .prose th {
-  background: var(--color-code-bg);
+  background: var(--color-bg-code);
 }
 
 .prose .video-embed {
@@ -611,9 +592,9 @@ video {
 /* ---------- フッター ---------- */
 
 .site-footer {
-  border-top: 1px solid var(--color-border-light);
-  background: #f8f9f9;
-  color: var(--color-muted);
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-footer);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
 }
 
@@ -633,7 +614,7 @@ video {
 }
 
 .site-footer a {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
