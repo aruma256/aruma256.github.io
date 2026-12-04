@@ -6,22 +6,20 @@
 :root {
   /* ---------- 背景 ---------- */
   --color-bg: #fff;
-  /* ヒーローなど、地の色から一段区切りたい帯 */
-  --color-bg-band: #f5f7f8;
-  --color-bg-footer: #f8f9f9;
-  --color-bg-code: #f6f8fa;
-  --color-bg-code-inline: #f2f3f4;
+  /* 地の色から一段区切りたい面 (ヒーローの帯、フッター、コード、表の見出し) */
+  --color-bg-subtle: #f5f7f8;
 
   /* ---------- 文字 ---------- */
-  --color-text: #3d4144;
-  --color-text-muted: #7a8288;
-  --color-heading: #494e52;
-  --color-quote: #6f777d;
-  /* トップページの見出しやボタンに使う、いちばん濃い色 */
+  /* 墨色。見出しやボタンなど、いちばん強い文字と面に使う */
   --color-ink: #15181a;
-  --color-ink-muted: #5c656b;
+  /* --color-ink の面にカーソルを載せたとき */
+  --color-ink-hover: color-mix(in srgb, var(--color-ink) 82%, var(--color-bg));
   /* --color-ink で塗った面に載せる文字 */
   --color-on-ink: #fff;
+  /* 本文。長く読むので墨色よりわずかに柔らかくする */
+  --color-text: #2b3034;
+  /* 日付や補足など。白地でコントラスト比 4.5:1 以上を保つ */
+  --color-text-muted: #5c656b;
 
   /* ---------- リンク ---------- */
   --color-link: #2f7f93;
