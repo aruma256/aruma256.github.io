@@ -28,8 +28,12 @@
   --color-text-muted: light-dark(#5c656b, #9aa3a9);
 
   /* ---------- リンク ---------- */
-  --color-link: light-dark(#2f7f93, #6cc4d6);
-  --color-link-hover: light-dark(#1f5666, #a4dce7);
+  /*
+   * アクセント色の藍。リンクだと分かりやすい青にし、キューブの色 (オレンジ・水色・朱) と離す。
+   * 本文の文字との明暗差は小さいので、本文中のリンクは下線を付けて見分けられるようにする
+   */
+  --color-link: light-dark(#2b4ea2, #93abff);
+  --color-link-hover: light-dark(#1e3a80, #bccbff);
 
   /* ---------- 線 ---------- */
   --color-border: light-dark(#e6e8ea, #2c3135);
