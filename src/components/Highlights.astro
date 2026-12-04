@@ -46,7 +46,8 @@ const sides: (Highlight & {
     lines: [
       { text: 'Minecraft Mod', size: 13 },
       // 2026年12月時点で 191.3K。面いっぱいに大きく見せるため、小数は切り捨てる
-      { text: '191K', size: 39 },
+      // 数と単位がくっついて読みにくいので間にスペースを入れ、そのぶん面からはみ出さないよう少し小さくする
+      { text: '191 K', size: 35 },
       { text: 'DL', size: 20 },
     ],
   },
