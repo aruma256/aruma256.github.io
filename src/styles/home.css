@@ -1,15 +1,5 @@
 /* トップページ専用のスタイル (index.astro からだけ読み込む) */
 
-:root {
-  --home-ink: #15181a;
-  --home-subtle: #5c656b;
-  --home-band: #f5f7f8;
-  --home-button-border: #c9cfd4;
-  --home-claude: #d97757;
-  --home-atcoder-cyan: #7fdfdf;
-  --home-stamp: #d0312d;
-}
-
 .home-container {
   max-width: var(--layout-max);
   margin: 0 auto;
@@ -22,7 +12,7 @@
   /* 配置の切り替えは画面幅ではなくヒーロー自身の幅で決める */
   container: hero / inline-size;
   border-bottom: 1px solid var(--color-border);
-  background: var(--home-band);
+  background: var(--color-bg-band);
 }
 
 /* 広い画面では、見出し (左) とハイライト (右) を 3:2 で横に並べる */
@@ -49,7 +39,7 @@
 
 .hero__title {
   margin: 0;
-  color: var(--home-ink);
+  color: var(--color-ink);
   font-size: clamp(2.25rem, 4cqi, 3.625rem);
   font-weight: 900;
   line-height: 1.25;
@@ -150,31 +140,31 @@
   gap: 0.5rem;
   height: 3rem;
   padding: 0 1.25rem;
-  border: 1px solid var(--home-button-border);
+  border: 1px solid var(--color-border-control);
   border-radius: 8px;
   background: var(--color-bg);
-  color: var(--home-ink);
+  color: var(--color-ink);
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .button:hover {
-  border-color: var(--home-ink);
-  color: var(--home-ink);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
 }
 
 .button--primary {
   padding: 0 1.625rem;
-  border-color: var(--home-ink);
-  background: var(--home-ink);
-  color: #fff;
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .button--primary:hover {
   border-color: var(--color-text);
   background: var(--color-text);
-  color: #fff;
+  color: var(--color-on-ink);
 }
 
 /* ---------- ハイライト (回せる立方体) ---------- */
@@ -185,7 +175,7 @@
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
-  color: var(--home-ink);
+  color: var(--color-ink);
   container-type: inline-size;
 }
 
@@ -233,7 +223,7 @@
   width: calc(var(--size) * 0.75);
   height: calc(var(--size) * 0.08);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(21 24 26 / 16%), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ink) 16%, transparent), transparent);
   transform: translateX(-50%);
 }
 
@@ -264,7 +254,7 @@
   /* 面が小さいので、余白は控えめにして文字を大きく取る */
   padding: calc(var(--size) * 0.05);
   /* 辺をはっきり描いて、立方体だと分かるようにする */
-  border: 2px solid var(--home-ink);
+  border: 2px solid var(--color-ink);
   border-radius: 3px;
   background: var(--color-bg);
   overflow: hidden;
@@ -328,7 +318,7 @@
   margin: -0.8em 0.2em 0 0;
   border: 0.14em solid currentcolor;
   border-radius: 50%;
-  color: var(--home-stamp);
+  color: var(--color-mark-stamp);
   line-height: 1;
   transform: rotate(-12deg);
 }
@@ -340,14 +330,12 @@
   border-radius: 0.14em;
 }
 
-/* 推し (Claude) の色 */
 .highlights__line--mark-claude {
-  background: var(--home-claude);
+  background: var(--color-mark-claude);
 }
 
-/* AtCoder の水色ランクの色。本来の #00c0c0 では黒文字が沈むので、明るくする */
 .highlights__line--mark-atcoder-cyan {
-  background: var(--home-atcoder-cyan);
+  background: var(--color-mark-atcoder-cyan);
 }
 
 .highlights__nav {
@@ -363,16 +351,16 @@
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--home-button-border);
+  border: 1px solid var(--color-border-control);
   border-radius: 50%;
   background: var(--color-bg);
-  color: var(--home-ink);
+  color: var(--color-ink);
   font-size: 1rem;
   cursor: pointer;
 }
 
 .highlights__step:hover {
-  border-color: var(--home-ink);
+  border-color: var(--color-ink);
 }
 
 .highlights__dots {
@@ -395,7 +383,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--home-button-border);
+  background: var(--color-border-control);
   transition:
     width 0.3s ease,
     background 0.3s ease;
@@ -403,7 +391,7 @@
 
 .highlights__dot[aria-current='true'] span {
   width: 22px;
-  background: var(--home-ink);
+  background: var(--color-ink);
 }
 
 /* ---------- セクション共通 ---------- */
@@ -428,7 +416,7 @@
 
 .home-section__title {
   margin: 0 0 1.25rem;
-  color: var(--home-ink);
+  color: var(--color-ink);
   font-size: 1.375rem;
   line-height: 2rem;
 }
@@ -479,7 +467,7 @@
 
 .work__title {
   margin: 0;
-  color: var(--home-ink);
+  color: var(--color-ink);
   font-size: 1.1875rem;
   line-height: 1.5;
 }
@@ -520,7 +508,7 @@
 
 .recent-post time {
   flex: 0 0 6rem;
-  color: var(--home-subtle);
+  color: var(--color-ink-muted);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -537,6 +525,6 @@
   padding: 0 0.5em;
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  color: var(--home-subtle);
+  color: var(--color-ink-muted);
   font-size: 0.75rem;
 }

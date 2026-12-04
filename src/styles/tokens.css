@@ -1,0 +1,52 @@
+/*
+ * デザイントークン。色・書体・寸法はここでだけ値を決め、ほかのファイルは var() で参照する。
+ * 色は用途で名付ける (何色かではなく、何に使うか)。
+ */
+
+:root {
+  /* ---------- 背景 ---------- */
+  --color-bg: #fff;
+  /* ヒーローなど、地の色から一段区切りたい帯 */
+  --color-bg-band: #f5f7f8;
+  --color-bg-footer: #f8f9f9;
+  --color-bg-code: #f6f8fa;
+  --color-bg-code-inline: #f2f3f4;
+
+  /* ---------- 文字 ---------- */
+  --color-text: #3d4144;
+  --color-text-muted: #7a8288;
+  --color-heading: #494e52;
+  --color-quote: #6f777d;
+  /* トップページの見出しやボタンに使う、いちばん濃い色 */
+  --color-ink: #15181a;
+  --color-ink-muted: #5c656b;
+  /* --color-ink で塗った面に載せる文字 */
+  --color-on-ink: #fff;
+
+  /* ---------- リンク ---------- */
+  --color-link: #2f7f93;
+  --color-link-hover: #1f5666;
+
+  /* ---------- 線 ---------- */
+  --color-border: #e6e8ea;
+  --color-border-subtle: #f2f3f3;
+  /* ボタンなど、押せるものの枠 */
+  --color-border-control: #c9cfd4;
+
+  /* ---------- 意味のある色 (ライト/ダークで変えない) ---------- */
+  /* 推し (Claude) の色 */
+  --color-mark-claude: #d97757;
+  /* AtCoder の水色ランクの色。本来の #00c0c0 では黒文字が沈むので、明るくする */
+  --color-mark-atcoder-cyan: #7fdfdf;
+  /* 合格印の朱色 */
+  --color-mark-stamp: #d0312d;
+
+  /* ---------- 書体 ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Noto Sans JP', Meiryo, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* ---------- 寸法 ---------- */
+  --layout-max: 1280px;
+  --gutter: 16px;
+}
