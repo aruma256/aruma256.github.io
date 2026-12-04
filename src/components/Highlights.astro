@@ -84,6 +84,13 @@ const bottom: Highlight = {
   ],
 };
 
+/**
+ * 行と行の間に半角スペースが要るか。面の中は flex / grid なのでスペースは画面に出ないが、
+ * CSS なしでテキストとして読まれたとき (AI や検索エンジンなど) に「AtCoderHighest」のように英数字がくっつかないようにする。
+ * 日本語どうしは詰めたままのほうが自然なので、両側が英数字のときだけ入れる
+ */
+const needsSpace = (before: string, after: string) => /[0-9A-Za-z]$/.test(before) && /^[0-9A-Za-z]/.test(after);
+
 const faces = [
   ...sides.map((side, i) => ({ ...side, class: undefined, style: `--face: ${i}` })),
   { ...top, class: 'highlights__face--top', style: undefined },
@@ -100,17 +107,20 @@ const faces = [
           faces.map((face) => (
             <li class:list={['highlights__face', face.class]} style={face.style}>
               <span class={`highlights__lines highlights__lines--${face.layout}`}>
-                {face.lines.map((line) => (
-                  <span
-                    class:list={[
-                      'highlights__line',
-                      { 'highlights__line--stamp': line.stamp },
-                      line.mark && ['highlights__line--mark', `highlights__line--mark-${line.mark}`],
-                    ]}
-                    style={`--line-size: ${line.size}`}
-                  >
-                    {line.text}
-                  </span>
+                {face.lines.map((line, i) => (
+                  <>
+                    {i > 0 && needsSpace(face.lines[i - 1].text, line.text) && ' '}
+                    <span
+                      class:list={[
+                        'highlights__line',
+                        { 'highlights__line--stamp': line.stamp },
+                        line.mark && ['highlights__line--mark', `highlights__line--mark-${line.mark}`],
+                      ]}
+                      style={`--line-size: ${line.size}`}
+                    >
+                      {line.text}
+                    </span>
+                  </>
                 ))}
               </span>
             </li>
