@@ -3,7 +3,8 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import AuthorProfile from '../components/AuthorProfile.astro';
 import Icon from '../components/Icon.astro';
-import { AUTHOR, GA_MEASUREMENT_ID, NAV, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { AUTHOR, GA_MEASUREMENT_ID, NAV, SITE_DESCRIPTION, SITE_TITLE, THEME_STORAGE_KEY } from '../consts';
 
 interface Props {
   /** 省略時はサイト名のみ */
@@ -41,6 +42,17 @@ const hasAside = Astro.slots.has('aside');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      描画の前に配色を決めて、ちらつきを防ぐ。保存した選択があればそれを、なければライトを使う。
+      data-theme が付くのは JavaScript が動くときだけで、切り替えボタンもそのときだけ出す
+    -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      let saved = null;
+      try {
+        saved = localStorage.getItem(key);
+      } catch {}
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -88,6 +100,7 @@ const hasAside = Astro.slots.has('aside');
           <a class="site-nav__search" href="/search" aria-label="検索">
             <Icon name="search" />
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

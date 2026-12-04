@@ -98,6 +98,42 @@ video {
   font-size: 1.375rem !important;
 }
 
+/* JavaScript が動かないと切り替えられないので、そのときは出さない */
+.theme-toggle {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 1.375rem;
+  cursor: pointer;
+}
+
+:root[data-theme] .theme-toggle {
+  display: inline-flex;
+}
+
+.theme-toggle:hover {
+  color: var(--color-ink);
+}
+
+/* 押すと切り替わる先の配色を表すアイコンを出す */
+:root[data-theme='dark'] .theme-toggle__icon--to-dark,
+:root:not([data-theme='dark']) .theme-toggle__icon--to-light {
+  display: none;
+}
+
+.theme-toggle__icon {
+  display: inline-flex;
+}
+
+/* 配色の切り替え。新旧の画面のクロスフェードを、既定 (0.25 秒) よりゆっくりにする */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: ease;
+}
+
 /* ---------- レイアウト ---------- */
 
 .layout {
@@ -532,7 +568,7 @@ video {
   padding: 1em 1.2em;
   border: 1px solid var(--color-border-subtle);
   border-radius: 6px;
-  background-color: var(--color-bg-subtle) !important;
+  background: var(--color-bg-subtle);
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.6;
@@ -541,6 +577,12 @@ video {
 
 .prose pre code {
   font-family: inherit;
+}
+
+/* シンタックスハイライト。Shiki が両テーマの色を CSS 変数で出すので、color-scheme に合わせて選ぶ */
+.astro-code,
+.astro-code span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 .prose table {

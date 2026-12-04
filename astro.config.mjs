@@ -20,7 +20,9 @@ export default defineConfig({
       smartypants: false,
     }),
     shikiConfig: {
-      theme: 'github-light',
+      // 色を CSS 変数 (--shiki-light / --shiki-dark) で出し、どちらを使うかは global.css で決める
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
     },
   },
 });

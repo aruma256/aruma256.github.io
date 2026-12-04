@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+---
+
+<!-- 押すたびにライトとダークを入れ替える。いまの配色は <html data-theme> にある -->
+<button class="theme-toggle" type="button" aria-label="ダークモード" aria-pressed="false">
+  <span class="theme-toggle__icon theme-toggle__icon--to-dark"><Icon name="moon" /></span>
+  <span class="theme-toggle__icon theme-toggle__icon--to-light"><Icon name="sun" /></span>
+</button>
+
+<script>
+  import { THEME_STORAGE_KEY } from '../consts';
+
+  const root = document.documentElement;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.theme-toggle')) {
+    button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // 保存できなくても、このページの配色は切り替える
+      }
+      const apply = () => {
+        root.dataset.theme = next;
+        button.setAttribute('aria-pressed', String(next === 'dark'));
+      };
+      // 新旧の画面をクロスフェードして、色が時間をかけて移り変わるように見せる
+      if (document.startViewTransition) {
+        document.startViewTransition(apply);
+      } else {
+        apply();
+      }
+    });
+  }
+</script>
