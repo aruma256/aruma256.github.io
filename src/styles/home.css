@@ -35,6 +35,9 @@
 .hero__logo {
   display: block;
   width: 280px;
+  height: auto;
+  /* 線の色は currentColor。ダークモードでは白く描く */
+  color: var(--color-ink);
 }
 
 .hero__title {
@@ -182,6 +185,10 @@
 .highlights__scene {
   /* 立方体の一辺。狭い画面では列の幅に合わせて縮める */
   --size: min(300px, 76cqi);
+
+  /* 立方体はダークモードでもライトと同じ見た目 (白い面に墨の文字) にする */
+  color-scheme: light;
+  color: var(--color-ink);
 
   position: relative;
   display: grid;

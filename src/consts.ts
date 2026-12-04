@@ -18,3 +18,6 @@ export const NAV = [
 ] as const;
 
 export const GA_MEASUREMENT_ID = 'G-Q0KBBGX3BJ';
+
+/** 切り替えボタンで選んだ配色 ('light' | 'dark') を localStorage に保存するキー */
+export const THEME_STORAGE_KEY = 'theme';

@@ -1,7 +1,18 @@
 ---
 // 使うアイコンだけをインライン SVG で持つ (アイコンフォントは読み込まない)
 interface Props {
-  name: 'x' | 'github' | 'rss' | 'search' | 'link' | 'calendar' | 'tag' | 'chevron-left' | 'chevron-right';
+  name:
+    | 'x'
+    | 'github'
+    | 'rss'
+    | 'search'
+    | 'link'
+    | 'calendar'
+    | 'tag'
+    | 'chevron-left'
+    | 'chevron-right'
+    | 'sun'
+    | 'moon';
   label?: string;
 }
 
@@ -22,6 +33,8 @@ const paths: Record<Props['name'], string> = {
     '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/>',
   'chevron-right':
     '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/>',
+  sun: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g>',
+  moon: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
 };
 ---
 

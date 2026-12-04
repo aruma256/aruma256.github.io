@@ -1,5 +1,6 @@
 ---
 import '../styles/home.css';
+import ArumaLogo from '../assets/aruma_logo.svg';
 import Highlights from '../components/Highlights.astro';
 import Icon from '../components/Icon.astro';
 import { AUTHOR } from '../consts';
@@ -17,7 +18,7 @@ const links = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') - Num
   <section class="hero">
     <div class="home-container hero__inner">
       <div class="hero__main">
-        <img class="hero__logo" src="/assets/images/aruma_logo.svg" alt="aruma のロゴ" width="4096" height="1681" />
+        <ArumaLogo class="hero__logo" role="img" aria-label="aruma のロゴ" />
         <h1 class="hero__title">
           <span>楽しい</span><span>ショートカットを</span><span>作る</span>
         </h1>
