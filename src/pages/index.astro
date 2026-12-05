@@ -3,6 +3,7 @@ import '../styles/home.css';
 import ArumaLogo from '../assets/aruma_logo.svg';
 import Highlights from '../components/Highlights.astro';
 import Icon from '../components/Icon.astro';
+import PostLink from '../components/PostLink.astro';
 import { AUTHOR } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
@@ -43,14 +44,10 @@ const links = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') - Num
       <h2 class="home-section__title" id="recent-posts-title">最近の記事</h2>
       <a class="home-section__more" href="/posts">すべての記事 →</a>
     </div>
-    <ul class="recent-posts">
+    <ul class="post-links">
       {
         recentPosts.map((post) => (
-          <li class="recent-post">
-            <time datetime={post.date}>{post.date}</time>
-            <a href={post.url}>{post.title}</a>
-            {post.isLink && <span class="recent-post__host">{new URL(post.url).host}</span>}
-          </li>
+          <PostLink post={post} />
         ))
       }
     </ul>
