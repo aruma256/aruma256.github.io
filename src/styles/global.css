@@ -330,23 +330,6 @@ video {
   font-size: 1.375rem;
 }
 
-.post-summary {
-  margin: 0 0 2.75rem;
-}
-
-.post-summary__title {
-  margin: 0 0 0.4rem;
-  font-size: 1.5rem;
-  line-height: 1.45;
-}
-
-.post-summary__title .icon,
-.post-link .icon {
-  margin-left: 0.3em;
-  color: var(--color-link);
-  opacity: 0.55;
-}
-
 .post-meta {
   display: flex;
   flex-wrap: wrap;
@@ -355,19 +338,6 @@ video {
   margin: 0 0 0.5rem;
   color: var(--color-text-muted);
   font-size: 0.8125rem;
-}
-
-.post-meta__host {
-  margin-left: 0.6em;
-  padding: 0 0.5em;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-}
-
-.post-summary__excerpt {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.75;
 }
 
 .term-index {
@@ -390,30 +360,56 @@ video {
 
 .archive-group h2 {
   margin: 2.5rem 0 0.75rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--color-border-subtle);
   color: var(--color-ink);
   font-size: 1.25rem;
 }
 
+/*
+ * 記事一覧。1行に日付・タイトル・(外部記事なら) 掲載先を並べ、行のあいだに線を引く。
+ * 一覧の中なのでリンクだと分かるため、タイトルに下線は付けない
+ */
 .post-links {
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--color-border);
   list-style: none;
 }
 
 .post-link {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 1rem;
-  padding: 0.35rem 0;
+  gap: 0.25rem 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .post-link time {
-  flex-shrink: 0;
+  flex: 0 0 6rem;
   color: var(--color-text-muted);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* 狭い画面では日付の下に回り込む */
+.post-link a {
+  flex: 1 1 320px;
+  min-width: 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.post-link a:hover {
+  text-decoration: underline;
+}
+
+.post-link__host {
+  flex: none;
+  padding: 0 0.5em;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
 }
 
 /* ---------- 記事 ---------- */
@@ -699,6 +695,8 @@ video {
 #search {
   --pagefind-ui-primary: var(--color-link);
   --pagefind-ui-text: var(--color-text);
+  --pagefind-ui-background: var(--color-bg);
+  --pagefind-ui-tag: var(--color-bg-subtle);
   --pagefind-ui-border: var(--color-border);
   --pagefind-ui-border-radius: 6px;
   --pagefind-ui-font: var(--font-sans);
