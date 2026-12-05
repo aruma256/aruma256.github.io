@@ -162,12 +162,19 @@ video {
   min-width: 0;
 }
 
-@media (min-width: 1024px) {
+/*
+ * 中くらいの幅 (840px〜) では2列にする。左の列にプロフィールと目次を縦に積み、目次は画面に留める
+ * 'aside' の行を 1fr にして本文の高さいっぱいまで伸ばし、その中で目次を sticky にする
+ */
+@media (min-width: 840px) {
   .layout {
-    grid-template-columns: 240px minmax(0, 720px) minmax(0, 1fr);
-    grid-template-areas: 'author main aside';
-    gap: 3.5rem;
-    padding-top: 1.5rem;
+    /* 本文は 1 行が長くなりすぎないよう 720px で止める */
+    grid-template-columns: 200px minmax(0, 720px);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'author main'
+      'aside main';
+    gap: 2rem 2.5rem;
   }
 
   .layout__aside {
@@ -176,6 +183,24 @@ video {
     align-self: start;
     max-height: calc(100vh - 3rem);
     overflow-y: auto;
+  }
+}
+
+/*
+ * 広い幅 (1240px〜) では3列にする。目次の列には最低 180px を確保する。
+ * これより狭いと、3列にしたとき本文が2列のときより狭くなってしまう
+ * (以前は 0 まで縮められたので、1024〜1250px くらいで目次が見えなくなっていた)
+ */
+@media (min-width: 1240px) {
+  .layout {
+    grid-template-columns: minmax(180px, 240px) minmax(0, 720px) minmax(180px, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 'author main aside';
+    gap: 3.5rem;
+  }
+
+  /* 本文のタイトルと高さをそろえる */
+  .layout__aside {
     padding-top: 3.5rem;
   }
 }
@@ -250,7 +275,8 @@ video {
   color: var(--color-ink);
 }
 
-@media (min-width: 1024px) {
+/* 横に並べるときは、プロフィールを縦に組む */
+@media (min-width: 840px) {
   .author {
     display: block;
     position: sticky;
