@@ -258,6 +258,7 @@ video {
 .author__bio {
   margin: 0;
   color: var(--color-text-muted);
+  word-break: auto-phrase;
 }
 
 .author__more {
@@ -435,6 +436,18 @@ video {
   line-height: 1.4;
 }
 
+/*
+ * 見出しの組み方。文節の途中で改行しない (auto-phrase) ・行の長さをそろえる (balance) ・
+ * かなを詰める (palt) ことで、大きな文字でもまとまって見えるようにする
+ */
+.post__title,
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-feature-settings: 'palt';
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
 .post__footer {
   display: flex;
   align-items: center;
@@ -516,6 +529,8 @@ video {
 .toc li {
   padding: 0.2rem 0;
   line-height: 1.5;
+  /* 列が狭いので、単語や文節の途中で折り返さないようにする */
+  word-break: auto-phrase;
 }
 
 .toc a {
@@ -538,6 +553,19 @@ video {
 .prose {
   font-size: 1rem;
   line-height: 1.85;
+  /* 字間をわずかに空けて、漢字とかなが詰まって見えないようにする */
+  letter-spacing: 0.03em;
+  /* 漢字・かなと英数字のあいだに、少し (約 1/8 文字) 隙間を入れる。手で入れたスペースには足さない */
+  text-autospace: normal;
+}
+
+/* 段落の最後の行に1〜2文字だけ残らないようにする */
+.prose :is(p, li) {
+  text-wrap: pretty;
+}
+
+.prose strong {
+  color: var(--color-ink);
 }
 
 .prose :is(h1, h2, h3, h4, h5, h6) {
@@ -562,6 +590,10 @@ video {
 
 .prose :is(p, ul, ol, table, blockquote, pre, details, figure) {
   margin: 0 0 1.3em;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.5em;
 }
 
 .prose li + li,
@@ -591,6 +623,10 @@ video {
 
 .prose img {
   display: inline-block;
+}
+
+.prose code {
+  letter-spacing: normal;
 }
 
 .prose :not(pre) > code {
