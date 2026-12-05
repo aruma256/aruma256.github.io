@@ -51,7 +51,14 @@ const hasAside = Astro.slots.has('aside');
       try {
         saved = localStorage.getItem(key);
       } catch {}
-      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      const theme = saved === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      // X の埋め込み (widgets.js) は、読み込んだときのこの指定で配色を決める。
+      // 描いたあとは切り替えに追従しないので、ボタンで切り替えたページでは再読み込みまで元の配色のまま
+      const tweetTheme = document.createElement('meta');
+      tweetTheme.name = 'twitter:widgets:theme';
+      tweetTheme.content = theme;
+      document.head.append(tweetTheme);
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
