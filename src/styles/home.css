@@ -195,7 +195,7 @@
   place-items: center;
   width: 100%;
   height: calc(var(--size) * 1.25);
-  perspective: calc(var(--size) * 4);
+  /* 平行投影で描く (perspective を付けない)。奥の辺も手前の辺も同じ長さに見え、図面のような端正な立方体になる */
   /* 縦のドラッグでも回せるよう、立方体の上ではスクロールしない */
   touch-action: none;
   user-select: none;
