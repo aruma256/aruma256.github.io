@@ -196,6 +196,13 @@
   width: 100%;
   height: calc(var(--size) * 1.25);
   perspective: calc(var(--size) * 4);
+  /*
+   * 立方体を傾けるのではなく、見る位置を上にずらして上の面を見せる。
+   * 傾けると縦の辺が画面上でわずかに斜めになり、回るたびに辺のギザギザが這うようにちらつく。
+   * 見る位置をずらすだけなら縦の辺は真っすぐ縦のまま。
+   * --rise (0〜1) は上下の面を正面から見せられるよう、縦に回すほど JS で 0 に寄せる
+   */
+  perspective-origin: 50% calc(50% - var(--size) * 0.8 * var(--rise, 1));
   /* 縦のドラッグでも回せるよう、立方体の上ではスクロールしない */
   touch-action: none;
   user-select: none;
@@ -243,7 +250,7 @@
 }
 
 .highlights__cube {
-  transform: translateZ(calc(var(--size) / -2)) rotateX(-10deg);
+  transform: translateZ(calc(var(--size) / -2));
 }
 
 .highlights__faces {
@@ -261,7 +268,7 @@
   /* 面が小さいので、余白は控えめにして文字を大きく取る */
   padding: calc(var(--size) * 0.05);
   /* 辺をはっきり描いて、立方体だと分かるようにする */
-  border: 2px solid var(--color-ink);
+  border: 3px solid var(--color-ink);
   border-radius: 3px;
   background: var(--color-bg);
   overflow: hidden;

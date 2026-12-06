@@ -162,8 +162,6 @@ const faces = [
   const TURN_MS = 650;
   /** 自動回転: 1面を見せている間に流れる角度 */
   const DRIFT_DEG = 10;
-  /** 少し上から見下ろして、立方体だと分かるようにする */
-  const TILT_DEG = 10;
   /** 指を離したあと、面に落ち着くまでの時間 */
   const SETTLE_MS = 560;
   const DEG_PER_PX = 0.45;
@@ -184,7 +182,7 @@ const faces = [
 
     // yaw: 横回転 (側面 i が手前に来るのは -90 * i 度)、pitch: 縦回転 (-90 度で上の面が手前)
     let yaw = DRIFT_DEG / 2;
-    let pitch = -TILT_DEG;
+    let pitch = 0;
 
     // auto: 触られる前の自動回転 / drag: ドラッグ中 / settle: 面へ落ち着く途中 / rest: 静止
     // TODO: 「視覚効果を減らす」設定の利用者向けの見せ方を決める (今は自動回転を止めるだけ)
@@ -199,6 +197,8 @@ const faces = [
 
     const render = () => {
       cube.style.transform = `translateZ(calc(var(--size) / -2)) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+      // 側面は少し上から見下ろし、上下の面は正面から見られるよう、縦に回すほど見る位置を真ん中へ戻す
+      scene.style.setProperty('--rise', String(Math.max(0, 1 - Math.abs(pitch) / 90)));
       const onPole = Math.abs(pitch) > 45;
       const front = mod(Math.round(-yaw / 90), SIDES);
       dots.forEach((dot, i) => dot.setAttribute('aria-current', String(!onPole && i === front)));
@@ -216,7 +216,7 @@ const faces = [
           t < DWELL_MS
             ? -90 * k + DRIFT_DEG / 2 - DRIFT_DEG * (t / DWELL_MS)
             : -90 * k - DRIFT_DEG / 2 - (90 - DRIFT_DEG) * easeInOutCubic((t - DWELL_MS) / TURN_MS);
-        pitch = -TILT_DEG;
+        pitch = 0;
       } else if (mode === 'settle') {
         const u = Math.min(1, (now - settle.start) / SETTLE_MS);
         const e = easeOutBack(u);
@@ -273,7 +273,7 @@ const faces = [
       // はじいた勢いを少しだけ加味する (最大1面先まで)
       const nearest = Math.round(yaw / 90) * 90;
       const flicked = Math.round((yaw + drag.velocity * FLICK_MS) / 90) * 90;
-      settleTo(clamp(flicked, nearest - 90, nearest + 90), -TILT_DEG);
+      settleTo(clamp(flicked, nearest - 90, nearest + 90), 0);
     };
     scene.addEventListener('pointerup', release);
     scene.addEventListener('pointercancel', release);
@@ -281,14 +281,14 @@ const faces = [
     for (const step of steps) {
       step.addEventListener('click', () => {
         // 上下の面にいるときは、側面へ戻りながら送る
-        settleTo(Math.round(yaw / 90) * 90 - 90 * Number(step.dataset.highlightsStep), -TILT_DEG);
+        settleTo(Math.round(yaw / 90) * 90 - 90 * Number(step.dataset.highlightsStep), 0);
       });
     }
 
     dots.forEach((dot, i) => {
       dot.addEventListener('click', () => {
         const base = -90 * i;
-        settleTo(base + 360 * Math.round((yaw - base) / 360), -TILT_DEG);
+        settleTo(base + 360 * Math.round((yaw - base) / 360), 0);
       });
     });
 
