@@ -7,12 +7,15 @@ import PostLink from '../components/PostLink.astro';
 import { AUTHOR } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
+import { getWorks, workUrl } from '../lib/works';
 
 const RECENT_POST_COUNT = 5;
 const recentPosts = (await getPosts()).slice(0, RECENT_POST_COUNT);
 
 // GitHub を先頭に出す
 const links = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') - Number(a.icon === 'github'));
+
+const works = await getWorks();
 ---
 
 <Base home>
@@ -37,6 +40,22 @@ const links = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') - Num
       </div>
       <Highlights />
     </div>
+  </section>
+
+  <section class="home-container home-section" aria-labelledby="works-title">
+    <h2 class="home-section__title" id="works-title">つくったもの・実績</h2>
+    <ul class="works">
+      {
+        works.map((work) => (
+          <li>
+            <a class="work" href={workUrl(work)}>
+              <h3 class="work__title">{work.data.title}</h3>
+              <p class="work__summary">{work.data.summary}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="home-container home-section home-section--last" aria-labelledby="recent-posts-title">

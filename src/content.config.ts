@@ -20,4 +20,16 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const works = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/works' }),
+  schema: z.object({
+    title: z.string(),
+    // カードや一覧に出す一言
+    summary: z.string(),
+    year: z.number(),
+    // 作品の正規ページ (配布先・掲載先)
+    link: z.url(),
+  }),
+});
+
+export const collections = { posts, works };
