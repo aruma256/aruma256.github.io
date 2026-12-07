@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getWorks, type Work } from '../../lib/works';
+
+export async function getStaticPaths() {
+  return (await getWorks()).map((work) => ({ params: { slug: work.id }, props: { work } }));
+}
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const { title, summary, year, link } = work.data;
+const { Content } = await render(work);
+const host = new URL(link).host.replace(/^www\./, '');
+---
+
+<Base title={title} description={summary}>
+  <article class="post">
+    <header class="post__header">
+      <h1 class="post__title">{title}</h1>
+      <p class="post-meta">{year} ・ {summary}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="post__footer">
+      <a href={link}>{host} で見る →</a>
+    </footer>
+  </article>
+</Base>

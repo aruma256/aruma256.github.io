@@ -462,21 +462,19 @@
 .work {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 0.75rem;
-  padding: 1.5rem 1.5rem 0.75rem;
+  height: 100%;
+  padding: 1.5rem;
   border: 1px solid var(--color-border);
   border-radius: 12px;
+  color: var(--color-text);
+  text-decoration: none;
 }
 
-.work__category {
-  padding: 0.125rem 0.625rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-link) 10%, var(--color-bg));
-  color: var(--color-link-hover);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.25rem;
+.work:hover {
+  border-color: var(--color-link);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
 }
 
 .work__title {
@@ -490,14 +488,4 @@
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.75;
-}
-
-.work__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: auto;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
 }
