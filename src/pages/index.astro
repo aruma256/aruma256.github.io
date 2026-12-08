@@ -1,5 +1,6 @@
 ---
 import '../styles/home.css';
+import '../styles/work-transition.css';
 import ArumaLogo from '../assets/aruma_logo.svg';
 import Highlights from '../components/Highlights.astro';
 import Icon from '../components/Icon.astro';
@@ -7,7 +8,7 @@ import PostLink from '../components/PostLink.astro';
 import { AUTHOR } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
-import { getWorks, workUrl } from '../lib/works';
+import { getWorks, workTransitionName, workUrl } from '../lib/works';
 
 const RECENT_POST_COUNT = 5;
 const recentPosts = (await getPosts()).slice(0, RECENT_POST_COUNT);
@@ -49,7 +50,9 @@ const works = await getWorks();
         works.map((work) => (
           <li>
             <a class="work" href={workUrl(work)}>
-              <h3 class="work__title">{work.data.title}</h3>
+              <h3 class="work__title work-transition-title" style={`view-transition-name: ${workTransitionName(work)}`}>
+                {work.data.title}
+              </h3>
               <p class="work__summary">{work.data.summary}</p>
             </a>
           </li>

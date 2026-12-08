@@ -1,0 +1,23 @@
+/*
+ * トップのカードと作品ページの間を移るとき、タイトルがカードからページ見出しへ動いて見えるようにする。
+ * 両方のページがこのファイルを読み込み、同じ view-transition-name を付けたタイトル同士がつながる
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: work;
+  }
+}
+
+/* 配色切り替え用のゆっくりしたクロスフェード (global.css) より速くする */
+html:active-view-transition-type(work)::view-transition-group(*),
+html:active-view-transition-type(work)::view-transition-old(*),
+html:active-view-transition-type(work)::view-transition-new(*) {
+  animation-duration: 0.3s;
+}
+
+/* 見出しの箱を文字幅に合わせ、拡大縮小したときに文字が伸び縮みしないようにする */
+.work-transition-title {
+  width: fit-content;
+}

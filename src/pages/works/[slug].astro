@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getWorks, type Work } from '../../lib/works';
+import '../../styles/work-transition.css';
+import { getWorks, workTransitionName, type Work } from '../../lib/works';
 
 export async function getStaticPaths() {
   return (await getWorks()).map((work) => ({ params: { slug: work.id }, props: { work } }));
@@ -20,7 +21,9 @@ const host = new URL(link).host.replace(/^www\./, '');
 <Base title={title} description={summary}>
   <article class="post">
     <header class="post__header">
-      <h1 class="post__title">{title}</h1>
+      <h1 class="post__title work-transition-title" style={`view-transition-name: ${workTransitionName(work)}`}>
+        {title}
+      </h1>
       <p class="post-meta">{year} ・ {summary}</p>
     </header>
     <div class="prose">

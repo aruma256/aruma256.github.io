@@ -10,3 +10,8 @@ export async function getWorks(): Promise<Work[]> {
 export function workUrl(work: Work): string {
   return `/works/${work.id}`;
 }
+
+/** トップのカードと作品ページで、同じ作品のタイトルをつなぐための名前 */
+export function workTransitionName(work: Work): string {
+  return `work-title-${work.id}`;
+}
