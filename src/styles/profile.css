@@ -69,3 +69,112 @@
   font-size: 1.375rem;
   line-height: 2rem;
 }
+
+/* ---------- あゆみ (年表) ---------- */
+
+/* 左から「年」「線と点」「項目」の3列。線は年表全体を貫く1本を ::before で引く */
+.timeline {
+  --timeline-year: 3.5rem;
+  --timeline-rail: 2rem;
+  --timeline-line-x: calc(var(--timeline-year) + var(--timeline-rail) / 2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: calc(var(--timeline-line-x) - 1px);
+  width: 2px;
+  background: var(--color-border);
+}
+
+.timeline__year {
+  display: grid;
+  grid-template-columns: var(--timeline-year) minmax(0, 1fr);
+  column-gap: var(--timeline-rail);
+}
+
+.timeline__label {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* その年が作品で始まるときは、年をカードの見出しの高さまで下げる */
+.timeline__year:has(.timeline__item--work:first-child) .timeline__label {
+  padding-top: 1.0625rem;
+}
+
+.timeline__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  line-height: 1.6;
+}
+
+/* 点。項目の左端から、線の位置まで戻して置く */
+.timeline__item::before {
+  --dot: 9px;
+  content: '';
+  position: absolute;
+  top: calc(0.8em - var(--dot) / 2);
+  left: calc(var(--timeline-rail) / -2 - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+/* 作品は大きな色付きの点で、カードの見出しの高さに合わせる */
+.timeline__item--work::before {
+  --dot: 13px;
+  top: calc(1rem + 0.8em - var(--dot) / 2);
+  background: var(--color-link);
+  box-shadow: 0 0 0 3px var(--color-bg);
+}
+
+.timeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.timeline-card:hover {
+  border-color: var(--color-link);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.timeline-card__title {
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.timeline-card__summary {
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
