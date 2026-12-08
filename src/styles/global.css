@@ -320,6 +320,41 @@ video {
   }
 }
 
+/* ---------- ボタン ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.button--primary {
+  padding: 0 1.625rem;
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.button--primary:hover {
+  border-color: var(--color-ink-hover);
+  background: var(--color-ink-hover);
+  color: var(--color-on-ink);
+}
+
 /* ---------- 一覧 ---------- */
 
 .page-title {

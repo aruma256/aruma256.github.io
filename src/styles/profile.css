@@ -1,0 +1,71 @@
+/* プロフィールページ専用のスタイル (profile/index.astro からだけ読み込む) */
+
+.profile-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- 導入 ---------- */
+
+.profile-intro {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-subtle);
+}
+
+.profile-intro__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding-block: 3rem;
+}
+
+.profile-intro__avatar {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.profile-intro__body {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.profile-intro__name {
+  margin: 0 0 0.5rem;
+  color: var(--color-ink);
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+.profile-intro__bio {
+  margin: 0;
+}
+
+.profile-intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- セクション ---------- */
+
+.profile-section {
+  padding-top: 3rem;
+}
+
+.profile-section:last-child {
+  padding-bottom: 4rem;
+}
+
+.profile-section__title {
+  margin: 0 0 1.25rem;
+  color: var(--color-ink);
+  font-size: 1.375rem;
+  line-height: 2rem;
+}
