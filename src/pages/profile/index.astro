@@ -1,0 +1,109 @@
+---
+import '../../styles/profile.css';
+import Icon from '../../components/Icon.astro';
+import { AUTHOR } from '../../consts';
+import Base from '../../layouts/Base.astro';
+
+const accounts = [
+  { service: 'ブログ', label: 'aruma256のブログ', url: 'https://aruma256.dev/', note: '(ここです)' },
+  { service: 'GitHub', label: 'aruma256', url: 'https://github.com/aruma256' },
+  { service: 'AtCoder', label: 'Aruma256', url: 'https://atcoder.jp/users/Aruma256' },
+  { service: 'X', label: '@aruma256', url: 'https://x.com/aruma256' },
+  { service: 'Qiita', label: 'aruma256', url: 'https://qiita.com/aruma256' },
+  { service: 'SUZURI', label: 'aruma256', url: 'https://suzuri.jp/aruma256' },
+  { service: 'BOOTH', label: 'aruma256', url: 'https://aruma256.booth.pm/' },
+];
+---
+
+<Base title="Profile" bare>
+  <header class="profile-intro">
+    <div class="profile-container profile-intro__inner">
+      <img class="profile-intro__avatar" src={AUTHOR.avatar} alt="" width="120" height="120" />
+      <div class="profile-intro__body">
+        <h1 class="profile-intro__name">{AUTHOR.name}</h1>
+        <p class="profile-intro__bio">{AUTHOR.bio}</p>
+        <p class="profile-intro__bio">aruma256 というハンドルネームで活動しています。</p>
+        <div class="profile-intro__links">
+          {
+            AUTHOR.links.map((link) => (
+              <a class="button" href={link.url} rel="me">
+                <Icon name={link.icon} />
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="profile-container">
+    <section class="profile-section" aria-labelledby="accounts-title">
+      <h2 class="profile-section__title" id="accounts-title">アカウント</h2>
+      <div class="prose">
+        <table>
+          <thead>
+            <tr><th>サービス</th><th>アカウント/リンク</th></tr>
+          </thead>
+          <tbody>
+            {
+              accounts.map((account) => (
+                <tr>
+                  <td>{account.service}</td>
+                  <td>
+                    <a href={account.url}>{account.label}</a>
+                    {account.note && ` ${account.note}`}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="profile-section" aria-labelledby="certifications-title">
+      <h2 class="profile-section__title" id="certifications-title">資格・検定・ランク類</h2>
+      <div class="prose">
+        <h3>IT関連</h3>
+        <p>IPA（情報処理推進機構）の国家試験</p>
+        <ul>
+          <li>情報処理安全確保支援士試験 合格（2025年）</li>
+          <li>ネットワークスペシャリスト試験 合格（2024年）</li>
+          <li>応用情報技術者試験 合格（2017年）</li>
+          <li>基本情報技術者試験 合格（2016年）</li>
+          <li>ITパスポート試験 合格（2018年）</li>
+        </ul>
+        <p>競技プログラミング</p>
+        <ul>
+          <li>
+            AtCoder
+            <ul>
+              <li>Algorithm Rating 最高値 1449（水色）（2017年）</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>その他</h3>
+        <p>日商簿記検定</p>
+        <ul>
+          <li>3級 合格（2018年）</li>
+        </ul>
+        <p>謎解き能力検定（謎検）</p>
+        <ul>
+          <li>
+            謎解き能力検定 2026秋: 準2級
+            <ul>
+              <li>705位 / 4957人中</li>
+            </ul>
+          </li>
+          <li>
+            第3回日本謎解き能力検定: 2級
+            <ul>
+              <li>1276位 / 4395人中</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>
