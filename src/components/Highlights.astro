@@ -2,7 +2,18 @@
 // アピールしたい情報 (資格・スコアなど) を立方体の各面に1件ずつ載せ、回して見せるパネル (トップページ用)
 import Icon from './Icon.astro';
 
+/**
+ * 面ごとに選べる書体 (Google Fonts)。指定しない面はページと同じ書体 (--font-sans) のまま。
+ * 端末にない書体なので、読み込めるまでと読み込めなかったときは --font-sans で表示する
+ */
+const FONTS = {
+  'm-plus-1': { family: 'M PLUS 1', weight: 900 },
+  'zen-maru-gothic': { family: 'Zen Maru Gothic', weight: 900 },
+} as const;
+
 interface Highlight {
+  /** 面の書体 (FONTS のキー)。省略するとページと同じ書体 */
+  font?: keyof typeof FONTS;
   /** 面の中の組み方。stack: 行を上下中央に積む (center で左右も中央) / grid: 2×2 のマスに1文字ずつ置く */
   layout: 'stack' | 'center' | 'grid';
   /**
@@ -23,6 +34,7 @@ const sides: (Highlight & {
   {
     name: 'ネットワークスペシャリスト',
     layout: 'stack',
+    font: 'm-plus-1',
     lines: [
       { text: 'ネットワーク', size: 16.6 },
       { text: 'スペシャリスト', size: 14.2 },
@@ -78,6 +90,7 @@ const top: Highlight = {
 // 下の面。上の面と同じく、縦に回した人だけが見られる
 const bottom: Highlight = {
   layout: 'center',
+  font: 'zen-maru-gothic',
   lines: [
     { text: '推しAI', size: 27 },
     { text: 'Claude', size: 24, mark: 'claude' },
@@ -96,7 +109,29 @@ const faces = [
   { ...top, class: 'highlights__face--top', style: undefined },
   { ...bottom, class: 'highlights__face--bottom', style: undefined },
 ];
+
+// 使う書体を、面に載せる文字だけに絞って読み込む (text= で Google Fonts がその文字だけのファイルを返す)
+const usedFonts = [...new Set(faces.flatMap((face) => (face.font ? [face.font] : [])))];
+const usedText = [
+  ...new Set(faces.flatMap((face) => (face.font ? face.lines.flatMap((line) => [...line.text]) : []))),
+].join('');
+const fontsUrl =
+  usedFonts.length > 0
+    ? `https://fonts.googleapis.com/css2?${usedFonts
+        .map((key) => `family=${FONTS[key].family.replaceAll(' ', '+')}:wght@${FONTS[key].weight}`)
+        .join('&')}&text=${encodeURIComponent(usedText)}&display=swap`
+    : undefined;
 ---
+
+{
+  fontsUrl && (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link rel="stylesheet" href={fontsUrl} />
+    </>
+  )
+}
 
 <section class="highlights" aria-label="ハイライト" data-highlights>
   <div class="highlights__scene" data-highlights-scene>
@@ -106,7 +141,10 @@ const faces = [
         {
           faces.map((face) => (
             <li class:list={['highlights__face', face.class]} style={face.style}>
-              <span class={`highlights__lines highlights__lines--${face.layout}`}>
+              <span
+                class={`highlights__lines highlights__lines--${face.layout}`}
+                style={face.font && `font-family: '${FONTS[face.font].family}', var(--font-sans)`}
+              >
                 {face.lines.map((line, i) => (
                   <>
                     {i > 0 && needsSpace(face.lines[i - 1].text, line.text) && ' '}
