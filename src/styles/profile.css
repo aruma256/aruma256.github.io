@@ -127,6 +127,15 @@
 .timeline__item {
   position: relative;
   line-height: 1.6;
+  /* 狭い画面で「専攻」などの途中で折り返さない */
+  word-break: auto-phrase;
+}
+
+/* 項目の下に添える補足 */
+.timeline__note {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
 }
 
 /* 点。項目の左端から、線の位置まで戻して置く */
