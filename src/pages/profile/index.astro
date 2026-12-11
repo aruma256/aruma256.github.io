@@ -6,16 +6,20 @@ import { AUTHOR } from '../../consts';
 import Base from '../../layouts/Base.astro';
 import { getWorks, workTransitionName, workUrl, type Work } from '../../lib/works';
 
-// 年表に載せる、作品以外の出来事
-const milestones = [
+type Milestone = { year: number; text: string; note?: string };
+
+// 年表に載せる、作品以外の出来事。同じ年の中ではこの順に並ぶ
+const milestones: Milestone[] = [
   { year: 2016, text: '基本情報技術者試験 合格' },
   { year: 2017, text: '応用情報技術者試験 合格' },
-  { year: 2017, text: 'AtCoder 水色 (最高レーティング 1449)' },
+  { year: 2018, text: '首都大学東京 大学院 電気電子工学専攻 修了', note: '現・東京都立大学' },
+  { year: 2018, text: 'BUFFALO INC. 入社', note: '法人向け NAS TeraStation シリーズの開発に従事' },
+  { year: 2022, text: 'GMO Pepabo, Inc. 入社' },
   { year: 2024, text: 'ネットワークスペシャリスト試験 合格' },
   { year: 2025, text: '情報処理安全確保支援士試験 合格' },
 ];
 
-type TimelineItem = { year: number } & ({ text: string } | { work: Work });
+type TimelineItem = Milestone | { year: number; work: Work };
 
 // 古い順。同じ年の中では出来事を先に、作品をあとに並べる
 const timeline: TimelineItem[] = [
@@ -80,7 +84,10 @@ const accounts = [
                       </a>
                     </li>
                   ) : (
-                    <li class="timeline__item">{item.text}</li>
+                    <li class="timeline__item">
+                      {item.text}
+                      {item.note && <span class="timeline__note">{item.note}</span>}
+                    </li>
                   ),
                 )}
               </ul>
