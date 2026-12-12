@@ -449,6 +449,8 @@
   color: var(--color-ink);
   font-size: 1.1875rem;
   line-height: 1.5;
+  /* 「開発」などの途中で折り返さない */
+  word-break: auto-phrase;
 }
 
 .work__summary {
