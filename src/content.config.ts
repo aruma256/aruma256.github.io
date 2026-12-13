@@ -29,6 +29,15 @@ const works = defineCollection({
     year: z.number(),
     // 作品の正規ページ (配布先・掲載先)
     link: z.url(),
+    // 本文の後ろにカードで出すリンク (詳しく書いた記事など)。タイトルはリンク先のものをそのまま使う
+    linkCard: z
+      .object({
+        title: z.string(),
+        url: z.url(),
+        // リンク先の OG 画像の URL。リポジトリには置かず、掲載先から直接読み込む
+        image: z.url().optional(),
+      })
+      .optional(),
   }),
 });
 

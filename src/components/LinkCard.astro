@@ -1,0 +1,21 @@
+---
+// 外部ページへのリンクカード。作品ページで、詳しく書いた記事などを本文の後ろに示す
+interface Props {
+  title: string;
+  url: string;
+  /** リンク先の OG 画像。掲載先から直接読み込む */
+  image?: string;
+}
+
+const { title, url, image } = Astro.props;
+const host = new URL(url).host.replace(/^www\./, '');
+---
+
+<a class="link-card" href={url}>
+  {/* タイトルは隣に文字で出すので、画像は飾りとして読み上げない */}
+  {image && <img class="link-card__image" src={image} alt="" loading="lazy" decoding="async" />}
+  <span class="link-card__body">
+    <span class="link-card__title">{title}</span>
+    <span class="link-card__host">{host}</span>
+  </span>
+</a>
