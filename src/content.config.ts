@@ -27,8 +27,6 @@ const works = defineCollection({
     // カードや一覧に出す一言
     summary: z.string(),
     year: z.number(),
-    // 作品の正規ページ (配布先・掲載先)
-    link: z.url(),
     // 本文の後ろにカードで出すリンク (詳しく書いた記事など)。タイトルはリンク先のものをそのまま使う
     linkCard: z
       .object({

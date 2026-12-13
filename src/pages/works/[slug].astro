@@ -14,9 +14,8 @@ interface Props {
 }
 
 const { work } = Astro.props;
-const { title, summary, year, link, linkCard } = work.data;
+const { title, summary, year, linkCard } = work.data;
 const { Content } = await render(work);
-const host = new URL(link).host.replace(/^www\./, '');
 ---
 
 <Base title={title} description={summary}>
@@ -31,8 +30,5 @@ const host = new URL(link).host.replace(/^www\./, '');
       <Content />
     </div>
     {linkCard && <LinkCard {...linkCard} />}
-    <footer class="post__footer">
-      <a href={link}>{host} で見る →</a>
-    </footer>
   </article>
 </Base>
