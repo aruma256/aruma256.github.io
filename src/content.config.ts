@@ -27,6 +27,8 @@ const works = defineCollection({
     // カードや一覧に出す一言
     summary: z.string(),
     year: z.number(),
+    // 年表で同じ年の項目を並べるための月 (1〜12)。ページには表示しない
+    month: z.number().int().min(1).max(12),
     // 本文の後ろにカードで出すリンク (詳しく書いた記事など)。タイトルはリンク先のものをそのまま使う
     linkCard: z
       .object({
