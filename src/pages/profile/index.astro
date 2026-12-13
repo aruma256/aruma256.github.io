@@ -1,10 +1,9 @@
 ---
 import '../../styles/profile.css';
-import '../../styles/work-transition.css';
 import Icon from '../../components/Icon.astro';
 import { AUTHOR } from '../../consts';
 import Base from '../../layouts/Base.astro';
-import { getWorks, sortKey, workTransitionName, workUrl, type Work } from '../../lib/works';
+import { getWorks, sortKey, workUrl, type Work } from '../../lib/works';
 
 type Milestone = { year: number; month: number; text: string; note?: string };
 
@@ -75,12 +74,7 @@ const accounts = [
                   'work' in item ? (
                     <li class="timeline__item timeline__item--work">
                       <a class="timeline-card" href={workUrl(item.work)}>
-                        <span
-                          class="timeline-card__title work-transition-title"
-                          style={`view-transition-name: ${workTransitionName(item.work)}`}
-                        >
-                          {item.work.data.title}
-                        </span>
+                        <span class="timeline-card__title">{item.work.data.title}</span>
                         <span class="timeline-card__summary">{item.work.data.summary}</span>
                       </a>
                     </li>
