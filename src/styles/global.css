@@ -320,6 +320,41 @@ video {
   }
 }
 
+/* ---------- ボタン ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.button--primary {
+  padding: 0 1.625rem;
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.button--primary:hover {
+  border-color: var(--color-ink-hover);
+  background: var(--color-ink-hover);
+  color: var(--color-on-ink);
+}
+
 /* ---------- 一覧 ---------- */
 
 .page-title {
@@ -442,6 +477,67 @@ video {
   letter-spacing: 0.02em;
   text-wrap: balance;
   word-break: auto-phrase;
+}
+
+/*
+ * 外部ページへのリンクカード。OG 画像があれば左に、タイトルと掲載先を右に置く。
+ * 狭い画面では画像を上に回す
+ */
+.link-card {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.link-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+}
+
+.link-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem;
+}
+
+@media (min-width: 560px) {
+  .link-card {
+    flex-direction: row;
+  }
+
+  .link-card__image {
+    flex: 0 0 40%;
+    width: 40%;
+    border-right: 1px solid var(--color-border-subtle);
+  }
+}
+
+.link-card:hover {
+  border-color: var(--color-link);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.link-card__title {
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.6;
+  word-break: auto-phrase;
+}
+
+.link-card__host {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
 }
 
 .post__footer {

@@ -16,8 +16,10 @@ interface Props {
   publishedTime?: string;
   /** 同じ内容の Markdown 版の URL */
   markdownUrl?: string;
-  /** トップページ用。著者サイドバーのない全幅レイアウトにし、代わりにヘッダーへ名前を出す */
+  /** トップページ用。ヘッダーにサイト名の代わりに名前を出す */
   home?: boolean;
+  /** 著者サイドバーを付けず、レイアウトをページに任せる */
+  bare?: boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   publishedTime,
   markdownUrl,
   home = false,
+  bare = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
@@ -113,7 +116,7 @@ const hasAside = Astro.slots.has('aside');
     </header>
 
     {
-      home ? (
+      bare ? (
         <main id="main">
           <slot />
         </main>
