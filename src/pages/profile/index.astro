@@ -3,7 +3,7 @@ import '../../styles/profile.css';
 import Icon from '../../components/Icon.astro';
 import { AUTHOR } from '../../consts';
 import Base from '../../layouts/Base.astro';
-import { getWorks, sortKey, workUrl, type Work } from '../../lib/works';
+import { getWorks, sortKey, workUrl } from '../../lib/works';
 
 type Milestone = { year: number; month: number; text: string; note?: string };
 
@@ -13,19 +13,26 @@ const milestones: Milestone[] = [
   { year: 2017, month: 12, text: '応用情報技術者試験 合格' },
   { year: 2018, month: 3, text: '首都大学東京 大学院 電気電子工学専攻 修了', note: '現・東京都立大学' },
   { year: 2018, month: 4, text: 'BUFFALO INC. 入社', note: '法人向け NAS TeraStation シリーズの開発に従事' },
-  { year: 2020, month: 10, text: '後継の Minecraft Mod「LotTweaks」を公開' },
   { year: 2022, month: 2, text: 'GMO Pepabo, Inc. 入社' },
   { year: 2024, month: 7, text: 'ネットワークスペシャリスト試験 合格' },
   { year: 2025, month: 7, text: '情報処理安全確保支援士試験 合格' },
 ];
 
-type TimelineItem = Milestone | { year: number; month: number; work: Work };
+type WorkCard = { year: number; month: number; title: string; summary: string; url: string };
+type TimelineItem = Milestone | WorkCard;
+
+const workCards: WorkCard[] = (await getWorks()).flatMap((work) =>
+  (work.data.timeline ?? [work.data]).map(({ year, month, title, summary }) => ({
+    year,
+    month,
+    title,
+    summary,
+    url: workUrl(work),
+  })),
+);
 
 // 古い順。同じ年月の中では出来事を先に置く
-const timeline: TimelineItem[] = [
-  ...milestones,
-  ...(await getWorks()).map((work) => ({ year: work.data.year, month: work.data.month, work })),
-].sort((a, b) => sortKey(a) - sortKey(b));
+const timeline: TimelineItem[] = [...milestones, ...workCards].sort((a, b) => sortKey(a) - sortKey(b));
 const timelineByYear = Map.groupBy(timeline, (item) => item.year);
 
 const accounts = [
@@ -71,11 +78,11 @@ const accounts = [
               <span class="timeline__label">{year}</span>
               <ul class="timeline__items">
                 {items.map((item) =>
-                  'work' in item ? (
+                  'url' in item ? (
                     <li class="timeline__item timeline__item--work">
-                      <a class="timeline-card" href={workUrl(item.work)}>
-                        <span class="timeline-card__title">{item.work.data.title}</span>
-                        <span class="timeline-card__summary">{item.work.data.summary}</span>
+                      <a class="timeline-card" href={item.url}>
+                        <span class="timeline-card__title">{item.title}</span>
+                        <span class="timeline-card__summary">{item.summary}</span>
                       </a>
                     </li>
                   ) : (

@@ -29,6 +29,18 @@ const works = defineCollection({
     year: z.number(),
     // 年表で同じ年の項目を並べるための月 (1〜12)。ページには表示しない
     month: z.number().int().min(1).max(12),
+    // 年表に出すカード。省略すると year・month・title・summary でカードを 1 枚出す。
+    // 1 つの作品を、年ごとに別のカードとして年表に載せたいときに使う (リンク先はどれも作品ページ)
+    timeline: z
+      .array(
+        z.object({
+          year: z.number(),
+          month: z.number().int().min(1).max(12),
+          title: z.string(),
+          summary: z.string(),
+        }),
+      )
+      .optional(),
     // 本文の後ろにカードで出すリンク (詳しく書いた記事など)。タイトルはリンク先のものをそのまま使う
     linkCard: z
       .object({
