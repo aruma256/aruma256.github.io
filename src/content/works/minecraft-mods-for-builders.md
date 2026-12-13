@@ -2,7 +2,6 @@
 title: Minecraft の建築クリエイター支援 Mod の開発
 summary: 建築の手間を減らす Mod。後継の LotTweaks は 19 万ダウンロード超
 year: 2014
-link: https://www.curseforge.com/minecraft/mc-mods/lottweaks
 ---
 
 ## きっかけ：LotMetaBlockPack（2014 年）
