@@ -3,6 +3,15 @@ title: Minecraft の建築クリエイター支援 Mod の開発
 summary: 建築の手間を減らす Mod。後継の LotTweaks は 19 万ダウンロード超
 year: 2014
 month: 2
+timeline:
+  - year: 2014
+    month: 2
+    title: Minecraft の建築クリエイター支援 Mod の開発（LotMetaBlockPack）
+    summary: 建築の手間を減らす Mod。初めての配布物。
+  - year: 2020
+    month: 10
+    title: Minecraft の建築クリエイター支援 Mod の開発（LotTweaks）
+    summary: LotMetaBlockPack の後継。19 万ダウンロード超
 ---
 
 ## きっかけ：LotMetaBlockPack（2014 年）
