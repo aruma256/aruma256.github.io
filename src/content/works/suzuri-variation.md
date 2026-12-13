@@ -3,6 +3,10 @@ title: SUZURI のバリエーション販売機能の開発
 summary: 1 つの商品ページで、ファイルや価格の違う選択肢を別々に売れるようにした
 year: 2024
 link: https://suzuri.jp/media/variation-guide/
+linkCard:
+  title: 二重書き込みで実現した、新機能リリースのための無停止DBスキーマ移行
+  url: https://tech.pepabo.com/2025/12/26/db-migration-for-variation/
+  image: https://tech.pepabo.com/images/ogpimage.png
 ---
 
 ## 開発内容

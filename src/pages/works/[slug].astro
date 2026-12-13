@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import LinkCard from '../../components/LinkCard.astro';
 import '../../styles/work-transition.css';
 import { getWorks, workTransitionName, type Work } from '../../lib/works';
 
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const { work } = Astro.props;
-const { title, summary, year, link } = work.data;
+const { title, summary, year, link, linkCard } = work.data;
 const { Content } = await render(work);
 const host = new URL(link).host.replace(/^www\./, '');
 ---
@@ -29,6 +30,7 @@ const host = new URL(link).host.replace(/^www\./, '');
     <div class="prose">
       <Content />
     </div>
+    {linkCard && <LinkCard {...linkCard} />}
     <footer class="post__footer">
       <a href={link}>{host} で見る →</a>
     </footer>
