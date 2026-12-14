@@ -1,6 +1,7 @@
 ---
 import '../../styles/profile.css';
 import Icon from '../../components/Icon.astro';
+import WorkModal from '../../components/WorkModal.astro';
 import { AUTHOR } from '../../consts';
 import Base from '../../layouts/Base.astro';
 import { getWorks, sortKey, workUrl } from '../../lib/works';
@@ -80,7 +81,7 @@ const accounts = [
                 {items.map((item) =>
                   'url' in item ? (
                     <li class="timeline__item timeline__item--work">
-                      <a class="timeline-card" href={item.url}>
+                      <a class="timeline-card" href={item.url} data-work-modal>
                         <span class="timeline-card__title">{item.title}</span>
                         <span class="timeline-card__summary">{item.summary}</span>
                       </a>
@@ -167,4 +168,6 @@ const accounts = [
       </div>
     </section>
   </div>
+
+  <WorkModal />
 </Base>
