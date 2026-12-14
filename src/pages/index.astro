@@ -4,6 +4,7 @@ import ArumaLogo from '../assets/aruma_logo.svg';
 import Highlights from '../components/Highlights.astro';
 import Icon from '../components/Icon.astro';
 import PostLink from '../components/PostLink.astro';
+import WorkModal from '../components/WorkModal.astro';
 import { AUTHOR } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
@@ -48,7 +49,7 @@ const works = await getWorks();
       {
         works.map((work) => (
           <li>
-            <a class="work" href={workUrl(work)}>
+            <a class="work" href={workUrl(work)} data-work-modal>
               <h3 class="work__title">{work.data.title}</h3>
               <p class="work__summary">{work.data.summary}</p>
             </a>
@@ -71,4 +72,6 @@ const works = await getWorks();
       }
     </ul>
   </section>
+
+  <WorkModal />
 </Base>
