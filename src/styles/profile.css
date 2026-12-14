@@ -262,3 +262,30 @@
     padding: 0 var(--gutter) 2rem;
   }
 }
+
+/*
+ * 開くときはカードが広がってダイアログに、閉じるときはダイアログが縮んでカードに戻る
+ * (WorkModal.astro の View Transition)。
+ * 新旧の見た目は引き伸ばさず、左上を合わせて枠の大きさだけを変える
+ */
+::view-transition-group(work-modal) {
+  overflow: clip;
+  border-radius: 12px;
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(work-modal),
+::view-transition-new(work-modal) {
+  width: 100%;
+  height: 100%;
+  animation-duration: 0.3s;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* 背景の暗さは、形の変化と同じ速さで出し入れする */
+html[data-transition='work-modal']::view-transition-old(root),
+html[data-transition='work-modal']::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
