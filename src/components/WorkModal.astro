@@ -18,6 +18,8 @@ import Icon from './Icon.astro';
 <script>
   // 作品をダイアログで開いている履歴エントリーの目印。値は開いたカードの番号
   const STATE_KEY = 'workModal';
+  // その履歴エントリーで開いている作品ページのタイトル
+  const TITLE_KEY = 'workTitle';
   // カードとダイアログのあいだで形を変える View Transition の名前 (work-modal.css で動きを決める)
   const TRANSITION_NAME = 'work-modal';
 
@@ -30,18 +32,18 @@ import Icon from './Icon.astro';
   // いま開いている作品のカード。閉じるときは、ここへ縮めて戻す
   let openedLink: HTMLAnchorElement | undefined;
 
-  const isModalState = (state: unknown): state is { [STATE_KEY]: number } =>
+  const isModalState = (state: unknown): state is { [STATE_KEY]: number; [TITLE_KEY]: string } =>
     typeof state === 'object' && state !== null && STATE_KEY in state;
 
-  /** 作品ページを取ってきて、本文をダイアログに入れて開く関数を返す。取れなければ undefined */
-  async function load(url: string): Promise<(() => void) | undefined> {
+  /** 作品ページを取ってきて、そのタイトルと、本文をダイアログに入れて開く関数を返す。取れなければ undefined */
+  async function load(url: string): Promise<{ title: string; show: () => void } | undefined> {
     const response = await fetch(url);
     if (!response.ok) return undefined;
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     const article = page.querySelector('main article');
     if (!article) return undefined;
 
-    return () => {
+    const show = () => {
       body.replaceChildren(document.importNode(article, true));
       // 取ってきた HTML の <script> は実行されないので、作り直して実行させる (X の埋め込みなど)
       for (const original of body.querySelectorAll('script')) {
@@ -53,11 +55,11 @@ import Icon from './Icon.astro';
       // X の埋め込みの読み込みスクリプトがすでに動いていると、新しい埋め込みを探し直さないので頼む
       (window as { twttr?: { widgets?: { load(el: Element): void } } }).twttr?.widgets?.load(body);
 
-      document.title = page.title;
       dialog.setAttribute('aria-label', article.querySelector('h1')?.textContent ?? page.title);
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
     };
+    return { title: page.title, show };
   }
 
   /**
@@ -105,10 +107,12 @@ import Icon from './Icon.astro';
       if (loading) return;
       loading = true;
       try {
-        const show = await load(link.href);
-        if (show) {
-          history.pushState({ [STATE_KEY]: index }, '', link.href);
-          open(link, show);
+        const work = await load(link.href);
+        if (work) {
+          // Google アナリティクスは URL が変わったときのタイトルでページビューを記録するので、先に変える
+          document.title = work.title;
+          history.pushState({ [STATE_KEY]: index, [TITLE_KEY]: work.title }, '', link.href);
+          open(link, work.show);
         } else {
           location.href = link.href;
         }
@@ -144,13 +148,16 @@ import Icon from './Icon.astro';
 
   window.addEventListener('popstate', (event) => {
     if (isModalState(event.state)) {
-      // 「進む」で作品の履歴に戻ってきたときは、開き直す
+      // 「進む」で作品の履歴に戻ってきたときは、開き直す。タイトルは本文を取ってくるのを待たずに変える
+      document.title = event.state[TITLE_KEY];
       const link = links[event.state[STATE_KEY]];
       load(location.href).then(
-        (show) => (show ? open(link, show) : location.reload()),
+        (work) => (work ? open(link, work.show) : location.reload()),
         () => location.reload(),
       );
     } else {
+      // 「戻る」で閉じるときも、一覧のタイトルにはすぐ戻す (アニメーションの終わりを待たない)
+      document.title = pageTitle;
       hide();
     }
   });
