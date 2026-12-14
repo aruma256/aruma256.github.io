@@ -1,4 +1,5 @@
 ---
+import '../styles/work-modal.css';
 import Icon from './Icon.astro';
 ---
 
@@ -17,7 +18,7 @@ import Icon from './Icon.astro';
 <script>
   // 作品をダイアログで開いている履歴エントリーの目印。値は開いたカードの番号
   const STATE_KEY = 'workModal';
-  // カードとダイアログのあいだで形を変える View Transition の名前 (profile.css で動きを決める)
+  // カードとダイアログのあいだで形を変える View Transition の名前 (work-modal.css で動きを決める)
   const TRANSITION_NAME = 'work-modal';
 
   const dialog = document.querySelector<HTMLDialogElement>('.work-modal')!;

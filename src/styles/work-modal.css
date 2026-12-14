@@ -1,0 +1,101 @@
+/* 作品のダイアログのスタイル (WorkModal.astro からだけ読み込む) */
+
+.work-modal {
+  width: min(100% - 2rem, 760px);
+  max-width: none;
+  max-height: calc(100% - 4rem);
+  margin: 2rem auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.work-modal::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* 閉じるボタンは、本文をスクロールしても上に残す */
+.work-modal__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem;
+  background: var(--color-bg);
+}
+
+.work-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 1.375rem;
+  cursor: pointer;
+}
+
+.work-modal__close:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-ink);
+}
+
+.work-modal__body {
+  padding: 0 2rem 2.5rem;
+}
+
+.work-modal__body .post__header {
+  margin-top: 0;
+}
+
+/* 狭い画面では画面いっぱいに広げる */
+@media (max-width: 600px) {
+  .work-modal {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .work-modal__body {
+    padding: 0 var(--gutter) 2rem;
+  }
+}
+
+/*
+ * 開くときはカードが広がってダイアログに、閉じるときはダイアログが縮んでカードに戻る
+ * (WorkModal.astro の View Transition)。
+ * 新旧の見た目は引き伸ばさず、左上を合わせて枠の大きさだけを変える
+ */
+::view-transition-group(work-modal) {
+  overflow: clip;
+  border-radius: 12px;
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(work-modal),
+::view-transition-new(work-modal) {
+  width: 100%;
+  height: 100%;
+  animation-duration: 0.3s;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* 背景の暗さは、形の変化と同じ速さで出し入れする */
+html[data-transition='work-modal']::view-transition-old(root),
+html[data-transition='work-modal']::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
