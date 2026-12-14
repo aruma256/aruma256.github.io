@@ -15,44 +15,88 @@ import Icon from './Icon.astro';
 </dialog>
 
 <script>
-  // 作品をダイアログで開いている履歴エントリーの目印
+  // 作品をダイアログで開いている履歴エントリーの目印。値は開いたカードの番号
   const STATE_KEY = 'workModal';
+  // カードとダイアログのあいだで形を変える View Transition の名前 (profile.css で動きを決める)
+  const TRANSITION_NAME = 'work-modal';
 
   const dialog = document.querySelector<HTMLDialogElement>('.work-modal')!;
   const body = dialog.querySelector<HTMLElement>('.work-modal__body')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-work-modal]')];
   const pageTitle = document.title;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let loading = false;
+  // いま開いている作品のカード。閉じるときは、ここへ縮めて戻す
+  let openedLink: HTMLAnchorElement | undefined;
 
-  const isModalState = (state: unknown) =>
+  const isModalState = (state: unknown): state is { [STATE_KEY]: number } =>
     typeof state === 'object' && state !== null && STATE_KEY in state;
 
-  /** 作品ページを取ってきて、本文をダイアログに入れて開く。取れなければ false */
-  async function show(url: string): Promise<boolean> {
+  /** 作品ページを取ってきて、本文をダイアログに入れて開く関数を返す。取れなければ undefined */
+  async function load(url: string): Promise<(() => void) | undefined> {
     const response = await fetch(url);
-    if (!response.ok) return false;
+    if (!response.ok) return undefined;
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     const article = page.querySelector('main article');
-    if (!article) return false;
+    if (!article) return undefined;
 
-    body.replaceChildren(document.importNode(article, true));
-    // 取ってきた HTML の <script> は実行されないので、作り直して実行させる (X の埋め込みなど)
-    for (const original of body.querySelectorAll('script')) {
-      const script = document.createElement('script');
-      for (const { name, value } of original.attributes) script.setAttribute(name, value);
-      script.textContent = original.textContent;
-      original.replaceWith(script);
-    }
-    // X の埋め込みの読み込みスクリプトがすでに動いていると、新しい埋め込みを探し直さないので頼む
-    (window as { twttr?: { widgets?: { load(el: Element): void } } }).twttr?.widgets?.load(body);
+    return () => {
+      body.replaceChildren(document.importNode(article, true));
+      // 取ってきた HTML の <script> は実行されないので、作り直して実行させる (X の埋め込みなど)
+      for (const original of body.querySelectorAll('script')) {
+        const script = document.createElement('script');
+        for (const { name, value } of original.attributes) script.setAttribute(name, value);
+        script.textContent = original.textContent;
+        original.replaceWith(script);
+      }
+      // X の埋め込みの読み込みスクリプトがすでに動いていると、新しい埋め込みを探し直さないので頼む
+      (window as { twttr?: { widgets?: { load(el: Element): void } } }).twttr?.widgets?.load(body);
 
-    document.title = page.title;
-    dialog.setAttribute('aria-label', article.querySelector('h1')?.textContent ?? page.title);
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
-    return true;
+      document.title = page.title;
+      dialog.setAttribute('aria-label', article.querySelector('h1')?.textContent ?? page.title);
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+    };
   }
 
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-work-modal]')) {
+  /**
+   * from の見た目から to の見た目へ形を変えながら、update で画面を切り替える。
+   * View Transition が使えないときや、動きを減らす設定のときは、そのまま切り替える
+   */
+  async function morph(from: HTMLElement | undefined, to: HTMLElement | undefined, update: () => void) {
+    if (!document.startViewTransition || reducedMotion.matches) {
+      update();
+      return;
+    }
+    const root = document.documentElement;
+    root.dataset.transition = TRANSITION_NAME;
+    if (from) from.style.viewTransitionName = TRANSITION_NAME;
+    const transition = document.startViewTransition(() => {
+      if (from) from.style.viewTransitionName = '';
+      update();
+      if (to) to.style.viewTransitionName = TRANSITION_NAME;
+    });
+    try {
+      await transition.finished;
+    } finally {
+      if (to) to.style.viewTransitionName = '';
+      delete root.dataset.transition;
+    }
+  }
+
+  /** カードから広げてダイアログを開く */
+  function open(link: HTMLAnchorElement | undefined, show: () => void) {
+    openedLink = link;
+    morph(link, dialog, show);
+  }
+
+  /** ダイアログを、開いたカードへ縮めて閉じる */
+  function hide() {
+    if (!dialog.open) return;
+    morph(dialog, openedLink, () => dialog.close());
+  }
+
+  links.forEach((link, index) => {
     link.addEventListener('click', async (event) => {
       // 新しいタブやウィンドウで開く操作は、ブラウザに任せる
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -60,8 +104,10 @@ import Icon from './Icon.astro';
       if (loading) return;
       loading = true;
       try {
-        if (await show(link.href)) {
-          history.pushState({ [STATE_KEY]: true }, '', link.href);
+        const show = await load(link.href);
+        if (show) {
+          history.pushState({ [STATE_KEY]: index }, '', link.href);
+          open(link, show);
         } else {
           location.href = link.href;
         }
@@ -71,17 +117,25 @@ import Icon from './Icon.astro';
         loading = false;
       }
     });
-  }
+  });
 
-  dialog.querySelector('.work-modal__close')!.addEventListener('click', () => dialog.close());
+  dialog.querySelector('.work-modal__close')!.addEventListener('click', hide);
 
   // 本文の外 (背景) を押したら閉じる
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) hide();
   });
 
-  // ×・Esc・背景のどれで閉じても、作品ページの URL を履歴から戻して一覧の URL に揃える
+  // Esc でも縮めて閉じる。止められない Esc (連打など) は、ブラウザがそのまま閉じる
+  dialog.addEventListener('cancel', (event) => {
+    if (!event.cancelable) return;
+    event.preventDefault();
+    hide();
+  });
+
+  // どの方法で閉じても、作品ページの URL を履歴から戻して一覧の URL に揃える
   dialog.addEventListener('close', () => {
+    openedLink = undefined;
     document.title = pageTitle;
     body.replaceChildren();
     if (isModalState(history.state)) history.back();
@@ -90,12 +144,13 @@ import Icon from './Icon.astro';
   window.addEventListener('popstate', (event) => {
     if (isModalState(event.state)) {
       // 「進む」で作品の履歴に戻ってきたときは、開き直す
-      show(location.href).then(
-        (shown) => shown || location.reload(),
+      const link = links[event.state[STATE_KEY]];
+      load(location.href).then(
+        (show) => (show ? open(link, show) : location.reload()),
         () => location.reload(),
       );
-    } else if (dialog.open) {
-      dialog.close();
+    } else {
+      hide();
     }
   });
 </script>
