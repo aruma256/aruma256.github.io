@@ -14,8 +14,13 @@
   color: var(--color-text);
 }
 
+/*
+ * 後ろの一覧は暗くするだけでなく、ぼかして読めなくする。
+ * ダークモードでは背景がもともと暗く、暗さの差だけでは手前と奥が分かれにくいため
+ */
 .work-modal::backdrop {
   background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
 }
 
 /* 閉じるボタンは、本文をスクロールしても上に残す */
