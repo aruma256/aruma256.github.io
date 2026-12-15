@@ -458,3 +458,12 @@
   font-size: 0.875rem;
   line-height: 1.75;
 }
+
+/*
+ * 本文の長さが違っても、同じ行のカードでタグの位置をそろえる。
+ * global.css の .tags (margin: 0) より後から読まれるとは限らないので、詳細度を上げて確実に効かせる
+ */
+.work .work__tags {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}

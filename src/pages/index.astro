@@ -52,6 +52,13 @@ const works = await getWorks();
             <a class="work" href={workUrl(work)} data-work-modal>
               <h3 class="work__title">{work.data.title}</h3>
               <p class="work__summary">{work.data.summary}</p>
+              {work.data.tags.length > 0 && (
+                <ul class="tags work__tags" aria-label="タグ">
+                  {work.data.tags.map((tag) => (
+                    <li class="tag">{tag}</li>
+                  ))}
+                </ul>
+              )}
             </a>
           </li>
         ))
