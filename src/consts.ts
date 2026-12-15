@@ -1,5 +1,5 @@
-export const SITE_TITLE = 'arumaのブログ';
-export const SITE_DESCRIPTION = 'arumaのブログです';
+export const SITE_TITLE = 'aruma256';
+export const SITE_DESCRIPTION = 'Webエンジニア aruma256 のサイト。つくったものや実績、技術ブログ';
 
 export const AUTHOR = {
   name: 'aruma256',
