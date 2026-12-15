@@ -7,5 +7,7 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // ブランチ push 時の `npx wrangler preview` (プレビューURLの発行) に必要。中身は空でよい
+  "previews": {}
 }
