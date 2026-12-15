@@ -70,6 +70,13 @@ const hasAside = Astro.slots.has('aside');
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/feed.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+    <!-- 本文の書体 (--font-sans の先頭)。可変フォントで、使っている太さ (400〜900) を1本でまかなう -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&display=swap"
+    />
 
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:locale" content="ja_JP" />
