@@ -110,25 +110,6 @@ const links = [
       </ol>
     </section>
 
-    <section class="profile-section" aria-labelledby="links-title">
-      <h2 class="profile-section__title" id="links-title">リンク</h2>
-      <ul class="profile-links">
-        {
-          links.map((link) => (
-            <li>
-              <a class="profile-link" href={link.url} rel={link.url.startsWith('/') ? undefined : 'me'}>
-                <Icon name={link.icon} />
-                <span class="profile-link__text">
-                  <span class="profile-link__service">{link.service}</span>
-                  <span class="profile-link__label">{link.label}</span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
     <section class="profile-section" aria-labelledby="certifications-title">
       <h2 class="profile-section__title" id="certifications-title">資格・検定・ランク類</h2>
       <div class="prose">
@@ -171,6 +152,25 @@ const links = [
           </li>
         </ul>
       </div>
+    </section>
+
+    <section class="profile-section" aria-labelledby="links-title">
+      <h2 class="profile-section__title" id="links-title">リンク</h2>
+      <ul class="profile-links">
+        {
+          links.map((link) => (
+            <li>
+              <a class="profile-link" href={link.url} rel={link.url.startsWith('/') ? undefined : 'me'}>
+                <Icon name={link.icon} />
+                <span class="profile-link__text">
+                  <span class="profile-link__service">{link.service}</span>
+                  <span class="profile-link__label">{link.label}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
   </div>
 
