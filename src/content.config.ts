@@ -40,6 +40,8 @@ const works = defineCollection({
           month: z.number().int().min(1).max(12),
           title: z.string(),
           summary: z.string(),
+          // このカードに出すタグ。省略すると作品の tags を使う
+          tags: z.array(z.string()).optional(),
         }),
       )
       .optional(),
