@@ -50,8 +50,9 @@
   --color-mark-stamp: #d0312d;
 
   /* ---------- 書体 ---------- */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
-    'Noto Sans JP', Meiryo, sans-serif;
+  /* Noto Sans JP は Base.astro で Google Fonts から読み込む。後ろは読み込めるまで・読み込めなかったときの代わりで、
+     欧文と和文で書体が混ざらないよう和文書体だけを並べる */
+  --font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* ---------- 寸法 ---------- */
