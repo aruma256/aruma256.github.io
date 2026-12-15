@@ -38,15 +38,16 @@ const workCards: WorkCard[] = (await getWorks()).flatMap((work) =>
 const timeline: TimelineItem[] = [...milestones, ...workCards].sort((a, b) => sortKey(a) - sortKey(b));
 const timelineByYear = Map.groupBy(timeline, (item) => item.year);
 
-const accounts = [
-  { service: 'ブログ', label: 'aruma256のブログ', url: 'https://aruma256.dev/', note: '(ここです)' },
-  { service: 'GitHub', label: 'aruma256', url: 'https://github.com/aruma256' },
-  { service: 'AtCoder', label: 'Aruma256', url: 'https://atcoder.jp/users/Aruma256' },
-  { service: 'X', label: '@aruma256', url: 'https://x.com/aruma256' },
-  { service: 'Qiita', label: 'aruma256', url: 'https://qiita.com/aruma256' },
-  { service: 'SUZURI', label: 'aruma256', url: 'https://suzuri.jp/aruma256' },
-  { service: 'BOOTH', label: 'aruma256', url: 'https://aruma256.booth.pm/' },
-];
+// アイコン付きのリンク一覧。icon は Icon.astro にあるものだけ。専用のアイコンがないサービスは link を使う
+const links = [
+  { service: 'ブログ', label: '記事一覧', url: '/posts', icon: 'link' },
+  { service: 'GitHub', label: 'aruma256', url: 'https://github.com/aruma256', icon: 'github' },
+  { service: 'X', label: '@aruma256', url: 'https://x.com/aruma256', icon: 'x' },
+  { service: 'AtCoder', label: 'Aruma256', url: 'https://atcoder.jp/users/Aruma256', icon: 'link' },
+  { service: 'Qiita', label: 'aruma256', url: 'https://qiita.com/aruma256', icon: 'link' },
+  { service: 'SUZURI', label: 'aruma256', url: 'https://suzuri.jp/aruma256', icon: 'link' },
+  { service: 'BOOTH', label: 'aruma256', url: 'https://aruma256.booth.pm/', icon: 'link' },
+] as const;
 ---
 
 <Base title="プロフィール" bare>
@@ -109,28 +110,23 @@ const accounts = [
       </ol>
     </section>
 
-    <section class="profile-section" aria-labelledby="accounts-title">
-      <h2 class="profile-section__title" id="accounts-title">アカウント</h2>
-      <div class="prose">
-        <table>
-          <thead>
-            <tr><th>サービス</th><th>アカウント/リンク</th></tr>
-          </thead>
-          <tbody>
-            {
-              accounts.map((account) => (
-                <tr>
-                  <td>{account.service}</td>
-                  <td>
-                    <a href={account.url}>{account.label}</a>
-                    {account.note && ` ${account.note}`}
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
+    <section class="profile-section" aria-labelledby="links-title">
+      <h2 class="profile-section__title" id="links-title">リンク</h2>
+      <ul class="profile-links">
+        {
+          links.map((link) => (
+            <li>
+              <a class="profile-link" href={link.url} rel={link.url.startsWith('/') ? undefined : 'me'}>
+                <Icon name={link.icon} />
+                <span class="profile-link__text">
+                  <span class="profile-link__service">{link.service}</span>
+                  <span class="profile-link__label">{link.label}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="profile-section" aria-labelledby="certifications-title">

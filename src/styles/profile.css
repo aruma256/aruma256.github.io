@@ -192,3 +192,60 @@
 .timeline-card .timeline-card__tags {
   margin-top: 0.375rem;
 }
+
+/* ---------- リンク ---------- */
+
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  height: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.profile-link:hover {
+  border-color: var(--color-link);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.profile-link .icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-ink);
+}
+
+.profile-link__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-link__service {
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.profile-link__label {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
