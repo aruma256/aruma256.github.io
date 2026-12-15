@@ -29,6 +29,8 @@ const works = defineCollection({
     year: z.number(),
     // 年表で同じ年の項目を並べるための月 (1〜12)。ページには表示しない
     month: z.number().int().min(1).max(12),
+    // トップページのカードに出すラベル (使った技術や、作品の特徴など)。書いた順に並べる
+    tags: z.array(z.string()).default([]),
     // 年表に出すカード。省略すると year・month・title・summary でカードを 1 枚出す。
     // 1 つの作品を、年ごとに別のカードとして年表に載せたいときに使う (リンク先はどれも作品ページ)
     timeline: z
@@ -38,6 +40,8 @@ const works = defineCollection({
           month: z.number().int().min(1).max(12),
           title: z.string(),
           summary: z.string(),
+          // このカードに出すタグ。省略すると作品の tags を使う
+          tags: z.array(z.string()).optional(),
         }),
       )
       .optional(),
