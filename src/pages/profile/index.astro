@@ -19,15 +19,17 @@ const milestones: Milestone[] = [
   { year: 2025, month: 7, text: '情報処理安全確保支援士試験 合格' },
 ];
 
-type WorkCard = { year: number; month: number; title: string; summary: string; url: string };
+type WorkCard = { year: number; month: number; title: string; summary: string; tags: string[]; url: string };
 type TimelineItem = Milestone | WorkCard;
 
 const workCards: WorkCard[] = (await getWorks()).flatMap((work) =>
-  (work.data.timeline ?? [work.data]).map(({ year, month, title, summary }) => ({
+  (work.data.timeline ?? [work.data]).map(({ year, month, title, summary, tags }) => ({
     year,
     month,
     title,
     summary,
+    // 年表の項目にタグがなければ、作品のタグを使う
+    tags: tags ?? work.data.tags,
     url: workUrl(work),
   })),
 );
@@ -84,6 +86,13 @@ const accounts = [
                       <a class="timeline-card" href={item.url} data-work-modal>
                         <span class="timeline-card__title">{item.title}</span>
                         <span class="timeline-card__summary">{item.summary}</span>
+                        {item.tags.length > 0 && (
+                          <ul class="tags timeline-card__tags" aria-label="タグ">
+                            {item.tags.map((tag) => (
+                              <li class="tag">{tag}</li>
+                            ))}
+                          </ul>
+                        )}
                       </a>
                     </li>
                   ) : (

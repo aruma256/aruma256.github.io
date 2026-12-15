@@ -187,3 +187,8 @@
   font-size: 0.875rem;
   line-height: 1.75;
 }
+
+/* global.css の .tags (margin: 0) に負けないよう、詳細度を上げる */
+.timeline-card .timeline-card__tags {
+  margin-top: 0.375rem;
+}
