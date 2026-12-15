@@ -1,7 +1,6 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
-import AuthorProfile from '../components/AuthorProfile.astro';
 import Icon from '../components/Icon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { AUTHOR, GA_MEASUREMENT_ID, NAV, SITE_DESCRIPTION, SITE_TITLE, THEME_STORAGE_KEY } from '../consts';
@@ -16,9 +15,7 @@ interface Props {
   publishedTime?: string;
   /** 同じ内容の Markdown 版の URL */
   markdownUrl?: string;
-  /** トップページ用。ヘッダーにサイト名の代わりに名前を出す */
-  home?: boolean;
-  /** 著者サイドバーを付けず、レイアウトをページに任せる */
+  /** 本文の列を付けず、レイアウトをページに任せる */
   bare?: boolean;
 }
 
@@ -29,7 +26,6 @@ const {
   type = 'website',
   publishedTime,
   markdownUrl,
-  home = false,
   bare = false,
 } = Astro.props;
 
@@ -103,13 +99,14 @@ const hasAside = Astro.slots.has('aside');
     <a class="skip-link" href="#main">本文へスキップ</a>
     <header class="masthead">
       <div class="masthead__inner">
-        <a class="site-title" href="/">
-          {home ? AUTHOR.name : SITE_TITLE}
-        </a>
+        <a class="site-title" href="/">{AUTHOR.name}</a>
         <nav class="site-nav" aria-label="メイン">
           {
             NAV.map((item) => (
-              <a href={item.url} aria-current={Astro.url.pathname.startsWith(item.url) ? 'page' : undefined}>
+              <a
+                href={item.url}
+                aria-current={item.match.some((path) => Astro.url.pathname.startsWith(path)) ? 'page' : undefined}
+              >
                 {item.title}
               </a>
             ))
@@ -129,9 +126,6 @@ const hasAside = Astro.slots.has('aside');
         </main>
       ) : (
         <div class:list={['layout', { 'layout--with-aside': hasAside }]}>
-          <aside class="layout__author">
-            <AuthorProfile />
-          </aside>
           {hasAside && (
             <aside class="layout__aside">
               <slot name="aside" />

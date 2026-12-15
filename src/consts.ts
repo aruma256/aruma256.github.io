@@ -11,10 +11,10 @@ export const AUTHOR = {
   ],
 } as const;
 
+/** match: このパスで始まるページを開いているとき、その項目を現在地として示す */
 export const NAV = [
-  { title: 'Profile', url: '/profile' },
-  { title: 'Tags', url: '/tags' },
-  { title: 'Posts', url: '/posts' },
+  { title: 'プロフィール', url: '/profile', match: ['/profile'] },
+  { title: 'ブログ', url: '/posts', match: ['/posts', '/tags'] },
 ] as const;
 
 export const GA_MEASUREMENT_ID = 'G-Q0KBBGX3BJ';

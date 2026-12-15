@@ -1,0 +1,22 @@
+---
+// 記事一覧 (年別) とタグ別の記事を行き来する切り替え
+interface Props {
+  current: 'year' | 'tag';
+}
+
+const { current } = Astro.props;
+const items = [
+  { key: 'year', label: '年別', url: '/posts' },
+  { key: 'tag', label: 'タグ別', url: '/tags' },
+] as const;
+---
+
+<nav class="archive-switch" aria-label="記事の並べ方">
+  {
+    items.map((item) => (
+      <a href={item.url} aria-current={item.key === current ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>
