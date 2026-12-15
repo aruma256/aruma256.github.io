@@ -1,4 +1,5 @@
 ---
+import ArchiveSwitch from '../../components/ArchiveSwitch.astro';
 import PostLink from '../../components/PostLink.astro';
 import Base from '../../layouts/Base.astro';
 import { getPosts } from '../../lib/posts';
@@ -7,8 +8,9 @@ const posts = await getPosts();
 const years = Map.groupBy(posts, (post) => post.date.slice(0, 4));
 ---
 
-<Base title="Posts by Year">
-  <h1 class="page-title">Posts by Year</h1>
+<Base title="記事一覧">
+  <h1 class="page-title">記事一覧</h1>
+  <ArchiveSwitch current="year" />
   <ul class="term-index">
     {
       [...years].map(([year, items]) => (

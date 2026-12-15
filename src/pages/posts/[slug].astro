@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import AuthorProfile from '../../components/AuthorProfile.astro';
 import Icon from '../../components/Icon.astro';
 import Toc from '../../components/Toc.astro';
 import Base from '../../layouts/Base.astro';
@@ -61,6 +62,7 @@ const { toc, image } = post.entry.data;
       )
     }
   </article>
+  <AuthorProfile />
   <nav class="pager" aria-label="前後の記事">
     {
       older ? (

@@ -1,4 +1,5 @@
 ---
+import ArchiveSwitch from '../../components/ArchiveSwitch.astro';
 import PostLink from '../../components/PostLink.astro';
 import Base from '../../layouts/Base.astro';
 import { getPosts, tagSlug } from '../../lib/posts';
@@ -9,8 +10,9 @@ const tags = [...Map.groupBy(posts.flatMap((post) => post.tags.map((tag) => ({ t
   .sort((a, b) => b.posts.length - a.posts.length || a.tag.localeCompare(b.tag));
 ---
 
-<Base title="Posts by Tag">
-  <h1 class="page-title">Posts by Tag</h1>
+<Base title="タグ別の記事">
+  <h1 class="page-title">タグ別の記事</h1>
+  <ArchiveSwitch current="tag" />
   <ul class="term-index">
     {
       tags.map(({ tag, posts }) => (

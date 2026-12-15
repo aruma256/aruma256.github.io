@@ -147,21 +147,21 @@ video {
 
 /* ---------- レイアウト ---------- */
 
+/*
+ * 本文の列を中央に置く。本文は 1 行が長くなりすぎないよう 720px で止める。
+ * 目次があるページでは、狭い画面では本文の上に、広い画面では本文の右に置く
+ */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 720px);
   grid-template-areas:
-    'author'
     'aside'
     'main';
+  justify-content: center;
   gap: 1.5rem;
   max-width: var(--layout-max);
   margin: 0 auto;
   padding: 1.5rem var(--gutter) 3rem;
-}
-
-.layout__author {
-  grid-area: author;
 }
 
 .layout__aside {
@@ -173,19 +173,12 @@ video {
   min-width: 0;
 }
 
-/*
- * 中くらいの幅 (840px〜) では2列にする。左の列にプロフィールと目次を縦に積み、目次は画面に留める
- * 'aside' の行を 1fr にして本文の高さいっぱいまで伸ばし、その中で目次を sticky にする
- */
+/* 中くらいの幅 (840px〜) では、目次を本文の右に並べて画面に留める */
 @media (min-width: 840px) {
-  .layout {
-    /* 本文は 1 行が長くなりすぎないよう 720px で止める */
-    grid-template-columns: 200px minmax(0, 720px);
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      'author main'
-      'aside main';
-    gap: 2rem 2.5rem;
+  .layout--with-aside {
+    grid-template-columns: minmax(0, 720px) 200px;
+    grid-template-areas: 'main aside';
+    gap: 2.5rem;
   }
 
   .layout__aside {
@@ -194,56 +187,68 @@ video {
     align-self: start;
     max-height: calc(100vh - 3rem);
     overflow-y: auto;
+    /* 本文のタイトルと高さをそろえる */
+    padding-top: 1.5rem;
   }
 }
 
 /*
- * 広い幅 (1240px〜) では3列にする。目次の列には最低 180px を確保する。
- * これより狭いと、3列にしたとき本文が2列のときより狭くなってしまう
- * (以前は 0 まで縮められたので、1024〜1250px くらいで目次が見えなくなっていた)
+ * 広い幅 (1240px〜) では、目次と同じ幅の空きを左にも取り、本文を画面の中央に置く。
+ * 目次の列には最低 180px を確保する
  */
 @media (min-width: 1240px) {
-  .layout {
-    grid-template-columns: minmax(180px, 240px) minmax(0, 720px) minmax(180px, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: 'author main aside';
+  .layout--with-aside {
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 720px) minmax(180px, 1fr);
+    grid-template-areas: '. main aside';
     gap: 3.5rem;
-  }
-
-  /* 本文のタイトルと高さをそろえる */
-  .layout__aside {
-    padding-top: 3.5rem;
   }
 }
 
-/* ---------- 著者プロフィール ---------- */
+/* ---------- 著者紹介 (ブログ記事の末尾) ---------- */
 
 .author {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0 1rem;
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 12px;
+  background: var(--color-bg-subtle);
   font-size: 0.9375rem;
 }
 
+.author__heading {
+  margin: 0 0 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.author__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
 .author__avatar-link {
+  flex: none;
   display: block;
-  width: fit-content;
 }
 
 .author__avatar {
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border: 1px solid var(--color-border-subtle);
   border-radius: 50%;
+}
+
+.author__content {
+  min-width: 0;
 }
 
 .author__name {
   margin: 0;
   color: var(--color-ink);
-  font-weight: 700;
   font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .author__name a {
@@ -256,22 +261,18 @@ video {
 }
 
 .author__bio {
-  margin: 0;
+  margin: 0.25rem 0 0;
   color: var(--color-text-muted);
   word-break: auto-phrase;
 }
 
-.author__more {
-  margin: 0.25rem 0 0;
-  font-size: 0.875rem;
-}
-
 .author__links {
-  grid-column: 1 / -1;
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   margin: 0.75rem 0 0;
   padding: 0;
+  font-size: 0.875rem;
   list-style: none;
 }
 
@@ -279,45 +280,11 @@ video {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  color: var(--color-text-muted);
   text-decoration: none;
 }
 
 .author__links a:hover {
-  color: var(--color-ink);
-}
-
-/* 横に並べるときは、プロフィールを縦に組む */
-@media (min-width: 840px) {
-  .author {
-    display: block;
-    position: sticky;
-    top: 1.5rem;
-  }
-
-  .author__avatar {
-    width: 110px;
-    height: 110px;
-  }
-
-  .author__name {
-    margin-top: 1rem;
-    font-size: 1.25rem;
-  }
-
-  .author__bio {
-    margin-top: 0.75rem;
-  }
-
-  .author__more {
-    margin-top: 0.5rem;
-  }
-
-  .author__links {
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-  }
+  text-decoration: underline;
 }
 
 /* ---------- ボタン ---------- */
@@ -415,6 +382,29 @@ video {
 .term-index .count {
   color: var(--color-text-muted);
   font-size: 0.8125rem;
+}
+
+/* 記事一覧の年別・タグ別の切り替え。選んでいる方を墨色の文字にし、もう一方はリンクにする */
+.archive-switch {
+  display: flex;
+  gap: 1.25rem;
+  margin: -0.75rem 0 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.archive-switch a {
+  text-decoration: none;
+}
+
+.archive-switch a:hover {
+  text-decoration: underline;
+}
+
+.archive-switch a[aria-current='page'] {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+  pointer-events: none;
 }
 
 .archive-group h2 {

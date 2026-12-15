@@ -1,28 +1,32 @@
 ---
+// ブログ記事の末尾に置く著者紹介。読み終えた人が「書いた人」を知り、プロフィールへ進めるようにする
 import { AUTHOR } from '../consts';
 import Icon from './Icon.astro';
 ---
 
-<div class="author">
-  {/* 名前のリンクと行き先が同じなので、アバターはタブ移動・読み上げの対象から外す */}
-  <a class="author__avatar-link" href="/profile" tabindex="-1" aria-hidden="true">
-    <img class="author__avatar" src={AUTHOR.avatar} alt="" width="110" height="110" />
-  </a>
-  <div class="author__content">
-    <p class="author__name"><a href="/profile">{AUTHOR.name}</a></p>
-    <p class="author__bio">{AUTHOR.bio}</p>
-    <p class="author__more"><a href="/profile">プロフィールを見る →</a></p>
+<section class="author" aria-labelledby="author-heading">
+  <h2 class="author__heading" id="author-heading">この記事を書いた人</h2>
+  <div class="author__body">
+    {/* 名前のリンクと行き先が同じなので、アバターはタブ移動・読み上げの対象から外す */}
+    <a class="author__avatar-link" href="/profile" tabindex="-1" aria-hidden="true">
+      <img class="author__avatar" src={AUTHOR.avatar} alt="" width="64" height="64" />
+    </a>
+    <div class="author__content">
+      <p class="author__name"><a href="/profile">{AUTHOR.name}</a></p>
+      <p class="author__bio">{AUTHOR.bio}</p>
+      <ul class="author__links">
+        <li><a href="/profile">プロフィールを見る →</a></li>
+        {
+          AUTHOR.links.map((link) => (
+            <li>
+              <a href={link.url} rel="me">
+                <Icon name={link.icon} />
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
-  <ul class="author__links">
-    {
-      AUTHOR.links.map((link) => (
-        <li>
-          <a href={link.url} rel="me">
-            <Icon name={link.icon} />
-            <span>{link.label}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</div>
+</section>
