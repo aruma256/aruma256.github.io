@@ -123,11 +123,16 @@
   margin-bottom: 0;
 }
 
+/* 質問の見出し。ブログ記事の大見出し (.prose h2) と同じ大きさにそろえる */
 .profile-section__title {
   margin: 0 0 1.25rem;
   color: var(--color-ink);
-  font-size: 1.375rem;
-  line-height: 2rem;
+  font-size: 1.5rem;
+  font-feature-settings: 'palt';
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 
 /* ---------- あゆみ (年表) ---------- */
