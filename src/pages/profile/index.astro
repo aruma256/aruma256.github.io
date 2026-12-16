@@ -1,6 +1,7 @@
 ---
 import '../../styles/profile.css';
 import Icon from '../../components/Icon.astro';
+import Toc from '../../components/Toc.astro';
 import WorkModal from '../../components/WorkModal.astro';
 import { AUTHOR } from '../../consts';
 import Base from '../../layouts/Base.astro';
@@ -48,6 +49,19 @@ const links = [
   { service: 'SUZURI', label: 'aruma256', url: 'https://suzuri.jp/aruma256', icon: 'link' },
   { service: 'BOOTH', label: 'aruma256', url: 'https://aruma256.booth.pm/', icon: 'link' },
 ] as const;
+
+// 各節の質問。見出しと目次の両方に使う
+const sections = {
+  about: '何をしている人？何が得意？',
+  timeline: 'これまでどんなことを？',
+  certifications: '保有資格は？',
+  games: '好きなゲームは？',
+  holiday: '休みの日は何してる？',
+  links: 'どの辺に生息してる？',
+} as const;
+const tocHeadings = Object.entries(sections).map(([slug, text]) => ({ depth: 2, slug, text }));
+
+const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ ザ キングダム'];
 ---
 
 <Base title="プロフィール" bare>
@@ -56,7 +70,6 @@ const links = [
       <img class="profile-intro__avatar" src={AUTHOR.avatar} alt="" width="120" height="120" />
       <div class="profile-intro__body">
         <h1 class="profile-intro__name">{AUTHOR.name}</h1>
-        <p class="profile-intro__bio">{AUTHOR.bio}</p>
         <p class="profile-intro__bio">aruma256 というハンドルネームで活動しています。</p>
         <div class="profile-intro__links">
           {
@@ -72,106 +85,144 @@ const links = [
     </div>
   </header>
 
-  <div class="profile-container">
-    <section class="profile-section" aria-labelledby="timeline-title">
-      <h2 class="profile-section__title" id="timeline-title">あゆみ</h2>
-      <ol class="timeline">
-        {
-          [...timelineByYear].map(([year, items]) => (
-            <li class="timeline__year">
-              <span class="timeline__label">{year}</span>
-              <ul class="timeline__items">
-                {items.map((item) =>
-                  'url' in item ? (
-                    <li class="timeline__item timeline__item--work">
-                      <a class="timeline-card" href={item.url} data-work-modal>
-                        <span class="timeline-card__title">{item.title}</span>
-                        <span class="timeline-card__summary">{item.summary}</span>
-                        {item.tags.length > 0 && (
-                          <ul class="tags timeline-card__tags" aria-label="タグ">
-                            {item.tags.map((tag) => (
-                              <li class="tag">{tag}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </a>
-                    </li>
-                  ) : (
-                    <li class="timeline__item">
-                      {item.text}
-                      {item.note && <span class="timeline__note">{item.note}</span>}
-                    </li>
-                  ),
-                )}
+  <div class="profile-body">
+    <p class="profile-body__lead">プロフィールを一問一答形式でご紹介します。</p>
+
+    <aside class="profile-body__aside">
+      <Toc headings={tocHeadings} />
+    </aside>
+
+    <div class="profile-body__main">
+      <section class="profile-section" aria-labelledby="about">
+        <h2 class="profile-section__title" id="about">{sections.about}</h2>
+        <div class="prose">
+          <p>「楽しいショートカットを作る」がモットーです。<br />現職は Web エンジニアです。</p>
+          <p>
+            生成AI以前は、主に Rails のバックエンドを担当していました。クラウド移行や、競技プログラミングの経験を活かしたアルゴリズム改善にも取り組みました。
+          </p>
+          <p>
+            生成AI以降は、Rails や Go のバックエンドを中心に、新サービスの立ち上げ、フロントエンド、セキュリティ対応まで幅広く手がけています。展示会や商談に同行・同席し、そこで得た気づきから機能改善を提案することもあります（正直、話すのは得意ではないのですが、「こんな機能があれば良いのでは…！」となったものを作るのは最高です）。
+          </p>
+          <p>開発環境やフローを AI と一緒に働きやすく整えることが好きです。今の推しAIは Claude です。</p>
+        </div>
+      </section>
+
+      <section class="profile-section" aria-labelledby="timeline">
+        <h2 class="profile-section__title" id="timeline">{sections.timeline}</h2>
+        <ol class="timeline">
+          {
+            [...timelineByYear].map(([year, items]) => (
+              <li class="timeline__year">
+                <span class="timeline__label">{year}</span>
+                <ul class="timeline__items">
+                  {items.map((item) =>
+                    'url' in item ? (
+                      <li class="timeline__item timeline__item--work">
+                        <a class="timeline-card" href={item.url} data-work-modal>
+                          <span class="timeline-card__title">{item.title}</span>
+                          <span class="timeline-card__summary">{item.summary}</span>
+                          {item.tags.length > 0 && (
+                            <ul class="tags timeline-card__tags" aria-label="タグ">
+                              {item.tags.map((tag) => (
+                                <li class="tag">{tag}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </a>
+                      </li>
+                    ) : (
+                      <li class="timeline__item">
+                        {item.text}
+                        {item.note && <span class="timeline__note">{item.note}</span>}
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="profile-section" aria-labelledby="certifications">
+        <h2 class="profile-section__title" id="certifications">{sections.certifications}</h2>
+        <div class="prose">
+          <h3>IT関連</h3>
+          <p>IPA（情報処理推進機構）の国家試験</p>
+          <ul>
+            <li>情報処理安全確保支援士試験 合格（2025年）</li>
+            <li>ネットワークスペシャリスト試験 合格（2024年）</li>
+            <li>応用情報技術者試験 合格（2017年）</li>
+            <li>基本情報技術者試験 合格（2016年）</li>
+            <li>ITパスポート試験 合格（2018年）</li>
+          </ul>
+          <p>競技プログラミング</p>
+          <ul>
+            <li>
+              AtCoder
+              <ul>
+                <li>Algorithm Rating 最高値 1449（水色）（2017年）</li>
               </ul>
             </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section class="profile-section" aria-labelledby="certifications-title">
-      <h2 class="profile-section__title" id="certifications-title">資格・検定・ランク類</h2>
-      <div class="prose">
-        <h3>IT関連</h3>
-        <p>IPA（情報処理推進機構）の国家試験</p>
-        <ul>
-          <li>情報処理安全確保支援士試験 合格（2025年）</li>
-          <li>ネットワークスペシャリスト試験 合格（2024年）</li>
-          <li>応用情報技術者試験 合格（2017年）</li>
-          <li>基本情報技術者試験 合格（2016年）</li>
-          <li>ITパスポート試験 合格（2018年）</li>
-        </ul>
-        <p>競技プログラミング</p>
-        <ul>
-          <li>
-            AtCoder
-            <ul>
-              <li>Algorithm Rating 最高値 1449（水色）（2017年）</li>
-            </ul>
-          </li>
-        </ul>
-        <h3>その他</h3>
-        <p>日商簿記検定</p>
-        <ul>
-          <li>3級 合格（2018年）</li>
-        </ul>
-        <p>謎解き能力検定（謎検）</p>
-        <ul>
-          <li>
-            謎解き能力検定 2026秋: 準2級
-            <ul>
-              <li>705位 / 4957人中</li>
-            </ul>
-          </li>
-          <li>
-            第3回日本謎解き能力検定: 2級
-            <ul>
-              <li>1276位 / 4395人中</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="profile-section" aria-labelledby="links-title">
-      <h2 class="profile-section__title" id="links-title">リンク</h2>
-      <ul class="profile-links">
-        {
-          links.map((link) => (
+          </ul>
+          <h3>その他</h3>
+          <p>日商簿記検定</p>
+          <ul>
+            <li>3級 合格（2018年）</li>
+          </ul>
+          <p>謎解き能力検定（謎検）</p>
+          <ul>
             <li>
-              <a class="profile-link" href={link.url} rel={link.url.startsWith('/') ? undefined : 'me'}>
-                <Icon name={link.icon} />
-                <span class="profile-link__text">
-                  <span class="profile-link__service">{link.service}</span>
-                  <span class="profile-link__label">{link.label}</span>
-                </span>
-              </a>
+              謎解き能力検定 2026秋: 準2級
+              <ul>
+                <li>705位 / 4957人中</li>
+              </ul>
             </li>
-          ))
-        }
-      </ul>
-    </section>
+            <li>
+              第3回日本謎解き能力検定: 2級
+              <ul>
+                <li>1276位 / 4395人中</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="profile-section" aria-labelledby="games">
+        <h2 class="profile-section__title" id="games">{sections.games}</h2>
+        <div class="prose">
+          <ul>
+            {games.map((game) => <li>{game}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="profile-section" aria-labelledby="holiday">
+        <h2 class="profile-section__title" id="holiday">{sections.holiday}</h2>
+        <div class="prose">
+          <p>何かしら作ってみたり、過去に作った Mod やツールのメンテをしたり、妻と謎解きをしたりゲームをしたりしています。</p>
+        </div>
+      </section>
+
+      <section class="profile-section" aria-labelledby="links">
+        <h2 class="profile-section__title" id="links">{sections.links}</h2>
+        <ul class="profile-links">
+          {
+            links.map((link) => (
+              <li>
+                <a class="profile-link" href={link.url} rel={link.url.startsWith('/') ? undefined : 'me'}>
+                  <Icon name={link.icon} />
+                  <span class="profile-link__text">
+                    <span class="profile-link__service">{link.service}</span>
+                    <span class="profile-link__label">{link.label}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
   </div>
 
   <WorkModal />
