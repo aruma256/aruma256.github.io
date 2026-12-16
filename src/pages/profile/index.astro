@@ -52,12 +52,12 @@ const links = [
 
 // 各節の質問。見出しと目次の両方に使う
 const sections = {
-  about: '何をしている人？何が得意？',
-  timeline: 'これまでどんなことを？',
-  certifications: '保有資格は？',
-  games: '好きなゲームは？',
-  holiday: '休みの日は何してる？',
-  links: 'どの辺に生息してる？',
+  about: 'Q. 何をしている人？何が得意？',
+  timeline: 'Q. これまでどんなことを？',
+  certifications: 'Q. 保有資格は？',
+  games: 'Q. 好きなゲームは？',
+  holiday: 'Q. 休みの日は何してる？',
+  links: 'Q. どの辺に生息してる？',
 } as const;
 const tocHeadings = Object.entries(sections).map(([slug, text]) => ({ depth: 2, slug, text }));
 
