@@ -48,6 +48,8 @@ const links = [
   { service: 'SUZURI', label: 'aruma256', url: 'https://suzuri.jp/aruma256', icon: 'link' },
   { service: 'BOOTH', label: 'aruma256', url: 'https://aruma256.booth.pm/', icon: 'link' },
 ] as const;
+
+const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ ザ キングダム'];
 ---
 
 <Base title="プロフィール" bare>
@@ -56,7 +58,6 @@ const links = [
       <img class="profile-intro__avatar" src={AUTHOR.avatar} alt="" width="120" height="120" />
       <div class="profile-intro__body">
         <h1 class="profile-intro__name">{AUTHOR.name}</h1>
-        <p class="profile-intro__bio">{AUTHOR.bio}</p>
         <p class="profile-intro__bio">aruma256 というハンドルネームで活動しています。</p>
         <div class="profile-intro__links">
           {
@@ -73,8 +74,22 @@ const links = [
   </header>
 
   <div class="profile-container">
+    <section class="profile-section" aria-labelledby="about-title">
+      <h2 class="profile-section__title" id="about-title">何をしている人？何が得意？</h2>
+      <div class="prose">
+        <p>「楽しいショートカットを作る」がモットーです。<br />現職は Web エンジニアです。</p>
+        <p>
+          生成AI以前は、主に Rails のバックエンドを担当していました。クラウド移行や、競技プログラミングの経験を活かしたアルゴリズム改善にも取り組みました。
+        </p>
+        <p>
+          生成AI以降は、Rails や Go のバックエンドを中心に、新サービスの立ち上げ、フロントエンド、セキュリティ対応まで幅広く手がけています。展示会や商談に同行・同席し、そこで得た気づきから機能改善を提案することもあります（正直、話すのは得意ではないのですが、「こんな機能があれば良いのでは…！」となったものを作るのは最高です）。
+        </p>
+        <p>開発環境やフローを AI と一緒に働きやすく整えることが好きです。今の推しAIは Claude です。</p>
+      </div>
+    </section>
+
     <section class="profile-section" aria-labelledby="timeline-title">
-      <h2 class="profile-section__title" id="timeline-title">あゆみ</h2>
+      <h2 class="profile-section__title" id="timeline-title">これまでどんなことを？</h2>
       <ol class="timeline">
         {
           [...timelineByYear].map(([year, items]) => (
@@ -111,7 +126,7 @@ const links = [
     </section>
 
     <section class="profile-section" aria-labelledby="certifications-title">
-      <h2 class="profile-section__title" id="certifications-title">資格・検定・ランク類</h2>
+      <h2 class="profile-section__title" id="certifications-title">保有資格は？</h2>
       <div class="prose">
         <h3>IT関連</h3>
         <p>IPA（情報処理推進機構）の国家試験</p>
@@ -154,8 +169,24 @@ const links = [
       </div>
     </section>
 
+    <section class="profile-section" aria-labelledby="games-title">
+      <h2 class="profile-section__title" id="games-title">好きなゲームは？</h2>
+      <div class="prose">
+        <ul>
+          {games.map((game) => <li>{game}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="profile-section" aria-labelledby="holiday-title">
+      <h2 class="profile-section__title" id="holiday-title">休みの日は何してる？</h2>
+      <div class="prose">
+        <p>何かしら作ってみたり、過去に作った Mod やツールのメンテをしたり、妻と謎解きをしたりゲームをしたりしています。</p>
+      </div>
+    </section>
+
     <section class="profile-section" aria-labelledby="links-title">
-      <h2 class="profile-section__title" id="links-title">リンク</h2>
+      <h2 class="profile-section__title" id="links-title">どの辺に生息してる？</h2>
       <ul class="profile-links">
         {
           links.map((link) => (
