@@ -53,6 +53,61 @@
   margin-top: 1.25rem;
 }
 
+/* ---------- 本文と目次 ---------- */
+
+/*
+ * 本文の列は導入と同じ幅 (880px) で中央に置く。目次は狭い画面では本文の上に、
+ * 本文の両脇に空きが取れる広い画面では右の空きに置いて画面に留める
+ */
+.profile-body {
+  display: grid;
+  grid-template-columns: minmax(0, 880px);
+  grid-template-areas:
+    'lead'
+    'aside'
+    'main';
+  justify-content: center;
+}
+
+.profile-body__lead {
+  grid-area: lead;
+  margin: 0;
+  padding: 2rem var(--gutter) 0;
+}
+
+.profile-body__aside {
+  grid-area: aside;
+  padding: 2rem var(--gutter) 0;
+}
+
+.profile-body__main {
+  grid-area: main;
+  min-width: 0;
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 1360px) {
+  .profile-body {
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 880px) minmax(180px, 1fr);
+    grid-template-areas:
+      '. lead aside'
+      '. main aside';
+    /* 目次は導入文と本文の2行にまたがって留まるので、導入文の行は内容の高さにする */
+    grid-template-rows: auto 1fr;
+  }
+
+  .profile-body__aside {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-width: 240px;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    /* 導入文と高さをそろえる */
+    padding: 2rem 0 0;
+  }
+}
+
 /* ---------- セクション ---------- */
 
 .profile-section {
@@ -61,6 +116,11 @@
 
 .profile-section:last-child {
   padding-bottom: 4rem;
+}
+
+/* 回答の文章の下に余白を残さない。セクション同士の間隔は .profile-section が持つ */
+.profile-section .prose > :last-child {
+  margin-bottom: 0;
 }
 
 .profile-section__title {
