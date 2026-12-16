@@ -53,6 +53,50 @@
   margin-top: 1.25rem;
 }
 
+/* ---------- 本文と目次 ---------- */
+
+/*
+ * 本文の列は導入と同じ幅 (880px) で中央に置く。目次は狭い画面では本文の上に、
+ * 本文の両脇に空きが取れる広い画面では右の空きに置いて画面に留める
+ */
+.profile-body {
+  display: grid;
+  grid-template-columns: minmax(0, 880px);
+  grid-template-areas:
+    'aside'
+    'main';
+  justify-content: center;
+}
+
+.profile-body__aside {
+  grid-area: aside;
+  padding: 2rem var(--gutter) 0;
+}
+
+.profile-body__main {
+  grid-area: main;
+  min-width: 0;
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 1360px) {
+  .profile-body {
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 880px) minmax(180px, 1fr);
+    grid-template-areas: '. main aside';
+  }
+
+  .profile-body__aside {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-width: 240px;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    /* 最初の質問の見出しと高さをそろえる */
+    padding: 3rem 0 0;
+  }
+}
+
 /* ---------- セクション ---------- */
 
 .profile-section {
