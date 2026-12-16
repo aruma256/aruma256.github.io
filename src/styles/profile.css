@@ -63,6 +63,11 @@
   padding-bottom: 4rem;
 }
 
+/* 回答の文章の下に余白を残さない。セクション同士の間隔は .profile-section が持つ */
+.profile-section .prose > :last-child {
+  margin-bottom: 0;
+}
+
 .profile-section__title {
   margin: 0 0 1.25rem;
   color: var(--color-ink);
