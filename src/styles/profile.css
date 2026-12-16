@@ -63,9 +63,16 @@
   display: grid;
   grid-template-columns: minmax(0, 880px);
   grid-template-areas:
+    'lead'
     'aside'
     'main';
   justify-content: center;
+}
+
+.profile-body__lead {
+  grid-area: lead;
+  margin: 0;
+  padding: 2rem var(--gutter) 0;
 }
 
 .profile-body__aside {
@@ -82,7 +89,11 @@
 @media (min-width: 1360px) {
   .profile-body {
     grid-template-columns: minmax(180px, 1fr) minmax(0, 880px) minmax(180px, 1fr);
-    grid-template-areas: '. main aside';
+    grid-template-areas:
+      '. lead aside'
+      '. main aside';
+    /* 目次は導入文と本文の2行にまたがって留まるので、導入文の行は内容の高さにする */
+    grid-template-rows: auto 1fr;
   }
 
   .profile-body__aside {
@@ -92,8 +103,8 @@
     max-width: 240px;
     max-height: calc(100vh - 3rem);
     overflow-y: auto;
-    /* 最初の質問の見出しと高さをそろえる */
-    padding: 3rem 0 0;
+    /* 導入文と高さをそろえる */
+    padding: 2rem 0 0;
   }
 }
 
