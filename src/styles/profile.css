@@ -139,7 +139,8 @@
 
 /* 左から「年」「線と点」「項目」の3列。線は年表全体を貫く1本を ::before で引く */
 .timeline {
-  --timeline-year: 3.5rem;
+  /* 年は常に4桁なので、数字4文字ぶんの幅にして年と点の間を空けすぎない */
+  --timeline-year: 4ch;
   --timeline-rail: 2rem;
   --timeline-line-x: calc(var(--timeline-year) + var(--timeline-rail) / 2);
   position: relative;
