@@ -19,6 +19,13 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  /* 漢字・かなと英数字のあいだに、少し (約 1/8 文字) 隙間を入れる。手で入れたスペースには足さない */
+  text-autospace: normal;
+}
+
+/* 等幅の桁がずれないよう、コードには隙間を入れない */
+:is(code, kbd, samp, pre) {
+  text-autospace: no-autospace;
 }
 
 a {
@@ -661,8 +668,6 @@ video {
   line-height: 1.85;
   /* 字間をわずかに空けて、漢字とかなが詰まって見えないようにする */
   letter-spacing: 0.03em;
-  /* 漢字・かなと英数字のあいだに、少し (約 1/8 文字) 隙間を入れる。手で入れたスペースには足さない */
-  text-autospace: normal;
 }
 
 /* 段落の最後の行に1〜2文字だけ残らないようにする */
