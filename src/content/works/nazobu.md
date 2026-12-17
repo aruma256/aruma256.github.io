@@ -4,6 +4,10 @@ summary: 謎解き仲間向けの身内 Web アプリを、本業で使うこと
 year: 2026
 month: 4
 tags: [Go, TypeScript, 16人が使用]
+linkCard:
+  title: aruma256/nazobu
+  url: https://github.com/aruma256/nazobu
+  image: https://opengraph.githubassets.com/1/aruma256/nazobu
 ---
 
 ## どんなアプリか
@@ -18,10 +22,10 @@ tags: [Go, TypeScript, 16人が使用]
 
 <img class="framed" src="/assets/works/nazobu/tickets.webp" width="560" height="594" alt="謎部のチケット一覧画面。公演ごとに日付、価格、公演名、集合・開場・開演の時刻、定員、参加者（自分以外は黒塗り）が並んでいる" />
 
-## 作った背景
+## 開発と運用
 
-本業で新しいサービスを立ち上げることになり、その構成が Go + Connect RPC（protobuf）+ TypeScript でした。その練習も兼ねて作ったのがこのアプリです。
+本業で使うことになった Go + Connect RPC + TypeScript 構成の練習とキャッチアップを兼ねて開発しました。
 
-## 動かし方と公開
+ユーザー認証は Discord の OpenID Connect（OIDC）を使い、さらに許可リスト式で部外者を弾いています。アプリ本体は自宅サーバーで動かし、Cloudflare Tunnel を通して公開しています。
 
-アプリ本体は自宅サーバーで動かしていて、Discord 認証で仲間だけが入れるようにしています。ソースコードは [GitHub](https://github.com/aruma256/nazobu) で公開しています。
+今も MCP 対応など、機能拡張を続けています。
