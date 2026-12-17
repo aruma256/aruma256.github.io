@@ -736,6 +736,11 @@ video {
   display: inline-block;
 }
 
+/* 白っぽいスクリーンショットなど、背景になじんで端が見えにくい画像に枠を付ける (本文では <img class="framed"> と書く) */
+.prose img.framed {
+  border: 1px solid var(--color-border);
+}
+
 .prose code {
   letter-spacing: normal;
 }
