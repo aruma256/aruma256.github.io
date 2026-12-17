@@ -16,6 +16,8 @@ tags: [Go, TypeScript, 16人が使用]
 
 などの機能があります。今では 16 人が登録して使っています。
 
+<img class="framed" src="/assets/works/nazobu/tickets.webp" width="560" height="594" alt="謎部のチケット一覧画面。公演ごとに日付、価格、公演名、集合・開場・開演の時刻、定員、参加者（自分以外は黒塗り）が並んでいる" />
+
 ## 作った背景
 
 本業で新しいサービスを立ち上げることになり、その構成が Go + Connect RPC（protobuf）+ TypeScript でした。その練習も兼ねて作ったのがこのアプリです。
