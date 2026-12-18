@@ -55,6 +55,16 @@
   --font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
+  /*
+   * 本文と見出しの文字の大きさの段階。見出しはこのどれかにそろえ、「わずかに違う」大きさを作らない。
+   * (日付や補足などの小さい文字、トップのキャッチコピーと立方体、アイコンは別)
+   */
+  --text-base: 1rem; /* 16px 本文 */
+  --text-md: 1.125rem; /* 18px カードの見出し・記事の h4 */
+  --text-lg: 1.25rem; /* 20px 小見出し (記事の h3 など) */
+  --text-xl: 1.5rem; /* 24px 節の見出し (記事の h2、トップの各節など) */
+  --text-2xl: 1.875rem; /* 30px 記事のタイトル */
+
   /* ---------- 寸法 ---------- */
   --layout-max: 1280px;
   --gutter: 16px;

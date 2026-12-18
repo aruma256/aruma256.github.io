@@ -16,7 +16,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
   /* px で固定せず、ブラウザの文字サイズ設定に従う */
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.6;
   overflow-wrap: anywhere;
   /* 漢字・かなと英数字のあいだに、少し (約 1/8 文字) 隙間を入れる。手で入れたスペースには足さない */
@@ -254,7 +254,7 @@ video {
 .author__name {
   margin: 0;
   color: var(--color-ink);
-  font-size: 1.125rem;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 
@@ -360,7 +360,7 @@ video {
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--color-border);
   color: var(--color-ink);
-  font-size: 1.375rem;
+  font-size: var(--text-xl);
 }
 
 .post-meta {
@@ -417,7 +417,7 @@ video {
 .archive-group h2 {
   margin: 2.5rem 0 0.75rem;
   color: var(--color-ink);
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
 }
 
 /*
@@ -484,7 +484,7 @@ video {
 .post__title {
   margin: 0 0 0.5rem;
   color: var(--color-ink);
-  font-size: 1.875rem;
+  font-size: var(--text-2xl);
   line-height: 1.4;
 }
 
@@ -664,7 +664,7 @@ video {
 /* ---------- 本文 ---------- */
 
 .prose {
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.85;
   /* 字間をわずかに空けて、漢字とかなが詰まって見えないようにする */
   letter-spacing: 0.03em;
@@ -688,15 +688,15 @@ video {
 .prose :is(h1, h2) {
   padding-bottom: 0.3em;
   border-bottom: 1px solid var(--color-border);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
 }
 
 .prose h3 {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
 }
 
 .prose h4 {
-  font-size: 1.0625rem;
+  font-size: var(--text-md);
 }
 
 .prose :is(p, ul, ol, table, blockquote, pre, details, figure) {

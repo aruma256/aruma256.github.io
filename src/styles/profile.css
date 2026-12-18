@@ -15,7 +15,7 @@
 .profile-section__title {
   margin: 0 0 1.25rem;
   color: var(--color-ink);
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-feature-settings: 'palt';
   letter-spacing: 0.02em;
   line-height: 1.45;
@@ -132,7 +132,7 @@
 
 .timeline-card__title {
   color: var(--color-ink);
-  font-size: 1.0625rem;
+  font-size: var(--text-md);
   font-weight: 700;
   line-height: 1.6;
 }
