@@ -23,6 +23,18 @@
   backdrop-filter: blur(4px);
 }
 
+/*
+ * 作品の URL を開いたとき、HTML に入っている開いた状態のダイアログ。
+ * JavaScript が動けばすぐ普通のダイアログ (:modal) に開き直すが、それまでの一瞬や JavaScript が動かないときも、
+ * 同じ位置に同じ見た目で、後ろを暗くして出す
+ */
+.work-modal[open]:not(:modal) {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.5);
+}
+
 /* 閉じるボタンは、本文をスクロールしても上に残す */
 .work-modal__bar {
   position: sticky;
@@ -64,7 +76,8 @@
 
 /* 狭い画面では画面いっぱいに広げる */
 @media (max-width: 600px) {
-  .work-modal {
+  .work-modal,
+  .work-modal[open]:not(:modal) {
     width: 100%;
     height: 100%;
     max-height: none;

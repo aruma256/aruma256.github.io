@@ -6,11 +6,15 @@ export function getStaticPaths() {
   return [{ params: { file: '_redirects' } }];
 }
 
-// 旧 URL (Jekyll / GitHub Pages 時代) から新 URL への恒久リダイレクト
+// 古い URL から新しい URL への恒久リダイレクト
 export async function GET() {
   const posts = (await getPosts()).filter((post) => !post.isLink);
   const rules = [
-    ...['profile', 'posts', 'tags', 'search'].map((page) => [`/${page}/`, `/${page}`]),
+    // プロフィールはトップページにまとめた。末尾スラッシュ付きは Jekyll / GitHub Pages 時代の URL
+    ['/profile', '/#profile'],
+    ['/profile/', '/#profile'],
+    // Jekyll / GitHub Pages 時代の URL
+    ...['posts', 'tags', 'search'].map((page) => [`/${page}/`, `/${page}`]),
     ...posts.map((post) => [legacyUrl(post), post.url]),
   ];
   const body = rules.map(([from, to]) => `${from} ${to} 301`).join('\n') + '\n';

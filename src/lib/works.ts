@@ -12,6 +12,13 @@ export async function getWorks(): Promise<Work[]> {
   return (await getCollection('works')).sort((a, b) => sortKey(b.data) - sortKey(a.data));
 }
 
+/** トップページにピン留めする作品。pin の順 */
+export async function getPinnedWorks(): Promise<Work[]> {
+  return (await getCollection('works'))
+    .filter((work) => work.data.pin !== undefined)
+    .sort((a, b) => a.data.pin! - b.data.pin!);
+}
+
 export function workUrl(work: Work): string {
   return `/works/${work.id}`;
 }

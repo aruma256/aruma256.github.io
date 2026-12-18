@@ -4,6 +4,7 @@ summary: 「スタッフだけが見える・使える」をプログラミン�
 year: 2024
 month: 1
 tags: [Unity, C#, 販売]
+pin: 2
 ---
 
 ## きっかけ

@@ -1,0 +1,18 @@
+---
+// 作品の本文だけの HTML (/works/<slug>/body)。カードから作品のダイアログを開くとき、WorkModal.astro が取ってくる。
+// 作品の URL はトップページ全体を返すので、それを取ってくるより軽い
+import WorkArticle from '../../../components/WorkArticle.astro';
+import { getWorks, type Work } from '../../../lib/works';
+
+export const partial = true;
+
+export async function getStaticPaths() {
+  return (await getWorks()).map((work) => ({ params: { slug: work.id }, props: { work } }));
+}
+
+interface Props {
+  work: Work;
+}
+---
+
+<WorkArticle work={Astro.props.work} />

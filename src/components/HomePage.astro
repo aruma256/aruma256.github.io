@@ -1,21 +1,42 @@
 ---
-import '../../styles/profile.css';
-import Icon from '../../components/Icon.astro';
-import Toc from '../../components/Toc.astro';
-import WorkModal from '../../components/WorkModal.astro';
-import { AUTHOR } from '../../consts';
-import Base from '../../layouts/Base.astro';
-import { getPosts, type Post } from '../../lib/posts';
-import { getWorks, sortKey, workUrl } from '../../lib/works';
+// トップページ。自己紹介 (一問一答のプロフィール) と作品、最近の記事を1ページにまとめる。
+// 作品の URL (/works/<slug>) でも同じページを出し、その作品のダイアログを開いた状態にする
+import '../styles/home.css';
+import '../styles/profile.css';
+import ArumaLogo from '../assets/aruma_logo.svg';
+import Highlights from './Highlights.astro';
+import Icon from './Icon.astro';
+import PostLink from './PostLink.astro';
+import Toc from './Toc.astro';
+import WorkModal from './WorkModal.astro';
+import { AUTHOR } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getPosts, type Post } from '../lib/posts';
+import { getPinnedWorks, getWorks, sortKey, workUrl, type Work } from '../lib/works';
+
+interface Props {
+  /** 開いた状態で出す作品 (作品の URL のとき) */
+  work?: Work;
+}
+
+const { work } = Astro.props;
 
 const posts = await getPosts();
+const RECENT_POST_COUNT = 5;
+const recentPosts = posts.slice(0, RECENT_POST_COUNT);
+
 // slug から記事を引く。記事がなくなったらビルドで気づけるようにする
 function findPost(slug: string): Post {
   const post = posts.find((p) => p.slug === slug);
-  if (!post) throw new Error(`プロフィールから参照している記事が見つかりません: ${slug}`);
+  if (!post) throw new Error(`トップページから参照している記事が見つかりません: ${slug}`);
   return post;
 }
 const nwPost = findPost('nw');
+
+// GitHub を先頭に出す
+const heroLinks = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') - Number(a.icon === 'github'));
+
+const pinnedWorks = await getPinnedWorks();
 
 // postLink があれば、補足の行に「label: 記事タイトル」のリンクを添える
 type Milestone = {
@@ -48,15 +69,16 @@ const milestones: Milestone[] = [
 type WorkCard = { year: number; month: number; title: string; summary: string; tags: string[]; url: string };
 type TimelineItem = Milestone | WorkCard;
 
-const workCards: WorkCard[] = (await getWorks()).flatMap((work) =>
-  (work.data.timeline ?? [work.data]).map(({ year, month, title, summary, tags }) => ({
+// 年表がすべての作品の置き場所。ピン留めしていない作品も、ここには必ず載る
+const workCards: WorkCard[] = (await getWorks()).flatMap((w) =>
+  (w.data.timeline ?? [w.data]).map(({ year, month, title, summary, tags }) => ({
     year,
     month,
     title,
     summary,
     // 年表の項目にタグがなければ、作品のタグを使う
-    tags: tags ?? work.data.tags,
-    url: workUrl(work),
+    tags: tags ?? w.data.tags,
+    url: workUrl(w),
   })),
 );
 
@@ -75,7 +97,7 @@ const links = [
   { service: 'BOOTH', label: 'aruma256', url: 'https://aruma256.booth.pm/', icon: 'link' },
 ] as const;
 
-// 各節の質問。見出しと目次の両方に使う
+// プロフィールの各節の質問。見出しと目次の両方に使う
 const sections = {
   about: 'Q. 何をしている人？何が得意？',
   timeline: 'Q. これまでどんなことを？',
@@ -89,16 +111,18 @@ const tocHeadings = Object.entries(sections).map(([slug, text]) => ({ depth: 2, 
 const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ ザ キングダム'];
 ---
 
-<Base title="プロフィール" bare>
-  <header class="profile-intro">
-    <div class="profile-container profile-intro__inner">
-      <img class="profile-intro__avatar" src={AUTHOR.avatar} alt="" width="120" height="120" />
-      <div class="profile-intro__body">
-        <h1 class="profile-intro__name">{AUTHOR.name}</h1>
-        <p class="profile-intro__bio">aruma256 というハンドルネームで活動しています。</p>
-        <div class="profile-intro__links">
+<Base title={work?.data.title} description={work?.data.summary} bare>
+  <section class="hero">
+    <div class="home-container hero__inner">
+      <div class="hero__main">
+        <ArumaLogo class="hero__logo" role="img" aria-label="aruma のロゴ" />
+        <h1 class="hero__title">
+          <span>楽しい</span><span>ショートカットを</span><span>作る</span>
+        </h1>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#profile">プロフィールを見る</a>
           {
-            AUTHOR.links.map((link) => (
+            heroLinks.map((link) => (
               <a class="button" href={link.url} rel="me">
                 <Icon name={link.icon} />
                 {link.label}
@@ -107,17 +131,43 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
           }
         </div>
       </div>
+      <Highlights />
     </div>
-  </header>
+  </section>
 
-  <div class="profile-body">
-    <p class="profile-body__lead">プロフィールを一問一答形式でご紹介します。</p>
+  <div class="home-body">
+    <section class="home-body__pins home-section" aria-labelledby="works">
+      <h2 class="home-section__title" id="works">主な作品・実績</h2>
+      <ul class="works">
+        {
+          pinnedWorks.map((w) => (
+            <li>
+              <a class="work" href={workUrl(w)} data-work-modal>
+                <h3 class="work__title">{w.data.title}</h3>
+                <p class="work__summary">{w.data.summary}</p>
+                {w.data.tags.length > 0 && (
+                  <ul class="tags work__tags" aria-label="タグ">
+                    {w.data.tags.map((tag) => (
+                      <li class="tag">{tag}</li>
+                    ))}
+                  </ul>
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-    <aside class="profile-body__aside">
+    <p class="home-body__lead" id="profile">
+      aruma256 というハンドルネームで活動しています。<br />プロフィールを一問一答形式でご紹介します。
+    </p>
+
+    <aside class="home-body__aside">
       <Toc headings={tocHeadings} />
     </aside>
 
-    <div class="profile-body__main">
+    <div class="home-body__main">
       <section class="profile-section" aria-labelledby="about">
         <h2 class="profile-section__title" id="about">{sections.about}</h2>
         <div class="prose">
@@ -260,7 +310,21 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
         </ul>
       </section>
     </div>
+
+    <section class="home-body__posts home-section home-section--last" aria-labelledby="recent-posts-title">
+      <div class="home-section__header">
+        <h2 class="home-section__title" id="recent-posts-title">最近の記事</h2>
+        <a class="home-section__more" href="/posts">すべての記事 →</a>
+      </div>
+      <ul class="post-links">
+        {
+          recentPosts.map((post) => (
+            <PostLink post={post} />
+          ))
+        }
+      </ul>
+    </section>
   </div>
 
-  <WorkModal />
+  <WorkModal work={work} />
 </Base>
