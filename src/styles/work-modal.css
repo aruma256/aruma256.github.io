@@ -117,3 +117,19 @@ html[data-transition='work-modal']::view-transition-old(root),
 html[data-transition='work-modal']::view-transition-new(root) {
   animation-duration: 0.3s;
 }
+
+/*
+ * 作品の URL を直接開いて閉じたとき、戻ってきたカードを少しのあいだ目立たせる (WorkModal.astro)。
+ * 見た目はカードにマウスを乗せたときと同じにして、少し置いてから元に戻す
+ */
+[data-work-returned] {
+  animation: work-returned 1.6s ease-out;
+}
+
+@keyframes work-returned {
+  0%,
+  40% {
+    border-color: var(--color-link);
+    background: var(--color-bg-subtle);
+  }
+}
