@@ -8,14 +8,14 @@ import Icon from './Icon.astro';
   <h2 class="author__heading" id="author-heading">この記事を書いた人</h2>
   <div class="author__body">
     {/* 名前のリンクと行き先が同じなので、アバターはタブ移動・読み上げの対象から外す */}
-    <a class="author__avatar-link" href="/profile" tabindex="-1" aria-hidden="true">
+    <a class="author__avatar-link" href="/#profile" tabindex="-1" aria-hidden="true">
       <img class="author__avatar" src={AUTHOR.avatar} alt="" width="64" height="64" />
     </a>
     <div class="author__content">
-      <p class="author__name"><a href="/profile">{AUTHOR.name}</a></p>
+      <p class="author__name"><a href="/#profile">{AUTHOR.name}</a></p>
       <p class="author__bio">{AUTHOR.bio}</p>
       <ul class="author__links">
-        <li><a href="/profile">プロフィールを見る →</a></li>
+        <li><a href="/#profile">プロフィールを見る →</a></li>
         {
           AUTHOR.links.map((link) => (
             <li>

@@ -6,7 +6,7 @@ import { getWorks, workUrl } from '../lib/works';
 export async function GET(context: APIContext) {
   const posts = (await getPosts()).filter((post) => !post.isLink);
   const works = await getWorks();
-  const pages = ['/', '/profile', '/posts', '/tags', ...works.map(workUrl), ...posts.map((post) => post.url)];
+  const pages = ['/', '/posts', '/tags', ...works.map(workUrl), ...posts.map((post) => post.url)];
   const lastmod = new Map(posts.map((post) => [post.url, post.date]));
   const urls = pages
     .map((path) => {

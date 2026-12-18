@@ -1,18 +1,33 @@
 ---
 import '../styles/work-modal.css';
+import { SITE_TITLE } from '../consts';
+import type { Work } from '../lib/works';
 import Icon from './Icon.astro';
+import WorkArticle from './WorkArticle.astro';
+
+interface Props {
+  /** 開いた状態で出す作品 (作品の URL のとき) */
+  work?: Work;
+}
+
+const { work } = Astro.props;
 ---
 
 <!--
-  data-work-modal を付けたリンクの作品ページを、ページ遷移せずにこのダイアログで開く。
-  開くと URL を作品ページのものに変え、ブラウザの「戻る」で閉じる。
+  data-work-modal を付けたリンクの作品を、ページ遷移せずにこのダイアログで開く。
+  開くと URL を作品のもの (/works/<slug>) に変え、ブラウザの「戻る」で閉じる。
+  作品の URL を直接開いたときや再読み込みしたときは、トップページの上にこのダイアログを開いた状態で出し、
+  閉じると URL を / に戻す。
   JavaScript が動かないときや、新しいタブで開くときは普通のリンクとして遷移する
+  (作品の URL では本文が HTML に入っていて、閉じるボタンも JavaScript なしで効く)
 -->
-<dialog class="work-modal">
-  <div class="work-modal__bar">
-    <button class="work-modal__close" type="button" aria-label="閉じる"><Icon name="close" /></button>
+<dialog class="work-modal" open={work !== undefined} data-home-title={SITE_TITLE} aria-label={work?.data.title}>
+  <form class="work-modal__bar" method="dialog">
+    <button class="work-modal__close" aria-label="閉じる"><Icon name="close" /></button>
+  </form>
+  <div class="work-modal__body">
+    {work && <WorkArticle work={work} />}
   </div>
-  <div class="work-modal__body"></div>
 </dialog>
 
 <script>
@@ -26,7 +41,9 @@ import Icon from './Icon.astro';
   const dialog = document.querySelector<HTMLDialogElement>('.work-modal')!;
   const body = dialog.querySelector<HTMLElement>('.work-modal__body')!;
   const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-work-modal]')];
-  const pageTitle = document.title;
+  // ダイアログを閉じたときのタイトル。作品の URL で開いたページでは、作品のタイトルになっているので使えない
+  const pageTitle = dialog.dataset.homeTitle!;
+  const HOME_URL = '/';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let loading = false;
   // いま開いている作品のカード。閉じるときは、ここへ縮めて戻す
@@ -35,13 +52,17 @@ import Icon from './Icon.astro';
   const isModalState = (state: unknown): state is { [STATE_KEY]: number; [TITLE_KEY]: string } =>
     typeof state === 'object' && state !== null && STATE_KEY in state;
 
-  /** 作品ページを取ってきて、そのタイトルと、本文をダイアログに入れて開く関数を返す。取れなければ undefined */
+  /**
+   * 作品の本文 (/works/<slug>/body) を取ってきて、そのタイトルと、本文をダイアログに入れて開く関数を返す。
+   * 取れなければ undefined
+   */
   async function load(url: string): Promise<{ title: string; show: () => void } | undefined> {
-    const response = await fetch(url);
+    const response = await fetch(`${new URL(url).pathname.replace(/\/$/, '')}/body`);
     if (!response.ok) return undefined;
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const article = page.querySelector('main article');
+    const article = page.querySelector<HTMLElement>('article[data-document-title]');
     if (!article) return undefined;
+    const title = article.dataset.documentTitle!;
 
     const show = () => {
       body.replaceChildren(document.importNode(article, true));
@@ -55,11 +76,11 @@ import Icon from './Icon.astro';
       // X の埋め込みの読み込みスクリプトがすでに動いていると、新しい埋め込みを探し直さないので頼む
       (window as { twttr?: { widgets?: { load(el: Element): void } } }).twttr?.widgets?.load(body);
 
-      dialog.setAttribute('aria-label', article.querySelector('h1')?.textContent ?? page.title);
+      dialog.setAttribute('aria-label', article.querySelector('h1')?.textContent ?? title);
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
     };
-    return { title: page.title, show };
+    return { title, show };
   }
 
   /**
@@ -124,7 +145,12 @@ import Icon from './Icon.astro';
     });
   });
 
-  dialog.querySelector('.work-modal__close')!.addEventListener('click', hide);
+  // 閉じるボタンは JavaScript なしでも閉じられるよう <form method="dialog"> にしてある。
+  // JavaScript が動くときは、その場で閉じずにカードへ縮めて閉じる
+  dialog.querySelector('.work-modal__close')!.addEventListener('click', (event) => {
+    event.preventDefault();
+    hide();
+  });
 
   // 本文の外 (背景) を押したら閉じる
   dialog.addEventListener('click', (event) => {
@@ -138,12 +164,20 @@ import Icon from './Icon.astro';
     hide();
   });
 
-  // どの方法で閉じても、作品ページの URL を履歴から戻して一覧の URL に揃える
+  // どの方法で閉じても、URL をトップページのものに揃える
   dialog.addEventListener('close', () => {
+    // 作品の URL で開いたダイアログを開き直したときの close (下の「作品の URL で開いたとき」) は無視する
+    if (dialog.open) return;
     openedLink = undefined;
     document.title = pageTitle;
     body.replaceChildren();
-    if (isModalState(history.state)) history.back();
+    if (isModalState(history.state)) {
+      // カードから開いたときは、開いたときに足した履歴を戻す
+      history.back();
+    } else if (location.pathname !== HOME_URL) {
+      // 作品の URL で開いたときは、戻る先の履歴がないので、いまの履歴の URL を書き換える
+      history.replaceState(null, '', HOME_URL);
+    }
   });
 
   window.addEventListener('popstate', (event) => {
@@ -161,4 +195,12 @@ import Icon from './Icon.astro';
       hide();
     }
   });
+
+  // 作品の URL で開いたとき: HTML には本文を入れたダイアログが開いた状態 (open 属性) で入っている。
+  // そのままだと後ろのページを操作できてしまうので、背景を暗くして操作をさえぎる、普通のダイアログとして開き直す
+  if (dialog.open && !dialog.matches(':modal')) {
+    dialog.removeAttribute('open');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
 </script>

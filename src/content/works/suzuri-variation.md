@@ -4,6 +4,7 @@ summary: 1 つの商品ページで、ファイルや価格の違う選択肢を
 year: 2024
 month: 12
 tags: [Rails, DB設計, 開発リード]
+pin: 3
 linkCard:
   title: 二重書き込みで実現した、新機能リリースのための無停止DBスキーマ移行
   url: https://tech.pepabo.com/2025/12/26/db-migration-for-variation/

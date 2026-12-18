@@ -1,4 +1,4 @@
-/* トップページ専用のスタイル (index.astro からだけ読み込む) */
+/* トップページ専用のスタイル (HomePage.astro からだけ読み込む) */
 
 .home-container {
   max-width: var(--layout-max);
@@ -375,6 +375,81 @@
   background: var(--color-ink);
 }
 
+/* ---------- ヒーローより下 ---------- */
+
+/*
+ * ヒーローより下も、ヒーローと同じ幅 (--layout-max) に置いて左端をそろえる。
+ * 上から「主な作品・実績」「プロフィール」「最近の記事」。作品と記事は幅いっぱいに使う。
+ * プロフィールの一問一答は、文章が長く横に伸びすぎないよう左の 880px の列に置き、
+ * 広い画面では右の空きに目次を置いて、プロフィールを読んでいるあいだ画面に留める。
+ * 狭い画面では、目次は一問一答の上に置く
+ */
+.home-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'pins'
+    'lead'
+    'aside'
+    'main'
+    'posts';
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.home-body > * {
+  min-width: 0;
+}
+
+.home-body__pins {
+  grid-area: pins;
+}
+
+.home-body__lead {
+  grid-area: lead;
+  margin: 0;
+  /* プロフィールの始まり。ページ内リンク (#profile) で飛んできたとき、上に少し余白を残す */
+  padding-top: 3.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.home-body__aside {
+  grid-area: aside;
+  padding-top: 2rem;
+}
+
+.home-body__main {
+  grid-area: main;
+}
+
+.home-body__posts {
+  grid-area: posts;
+}
+
+@media (min-width: 1100px) {
+  .home-body {
+    grid-template-columns: minmax(0, 880px) minmax(0, 1fr);
+    grid-template-areas:
+      'pins pins'
+      'lead aside'
+      'main aside'
+      'posts posts';
+    column-gap: 3rem;
+  }
+
+  .home-body__aside {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-width: 280px;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    /* 導入文と高さをそろえる */
+    padding-top: 3.5rem;
+  }
+}
+
 /* ---------- セクション共通 ---------- */
 
 .home-section {
@@ -415,7 +490,7 @@
   text-decoration: none;
 }
 
-/* ---------- つくったもの・実績 ---------- */
+/* ---------- 主な作品・実績 (ピン留め) ---------- */
 
 .works {
   display: grid;

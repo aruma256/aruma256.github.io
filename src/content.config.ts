@@ -31,6 +31,9 @@ const works = defineCollection({
     month: z.number().int().min(1).max(12),
     // トップページのカードに出すラベル (使った技術や、作品の特徴など)。書いた順に並べる
     tags: z.array(z.string()).default([]),
+    // トップページの「主な作品・実績」に載せる順番 (1 から)。GitHub のプロフィールのピン留めのように、代表的なものだけに付ける。
+    // 付けない作品も、年表には載る
+    pin: z.number().int().positive().optional(),
     // 年表に出すカード。省略すると year・month・title・summary でカードを 1 枚出す。
     // 1 つの作品を、年ごとに別のカードとして年表に載せたいときに使う (リンク先はどれも作品ページ)
     timeline: z

@@ -1,0 +1,26 @@
+---
+// 作品ページの本文。作品の URL で開くダイアログと、カードから開くときに取ってくる本文 (works/[slug]/body) の両方で使う
+import { render } from 'astro:content';
+import { SITE_TITLE } from '../consts';
+import type { Work } from '../lib/works';
+import LinkCard from './LinkCard.astro';
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const { title, year, linkCard } = work.data;
+const { Content } = await render(work);
+---
+
+<article class="post" data-document-title={`${title} - ${SITE_TITLE}`}>
+  <header class="post__header">
+    <h1 class="post__title">{title}</h1>
+    <p class="post-meta">{year}</p>
+  </header>
+  <div class="prose">
+    <Content />
+  </div>
+  {linkCard && <LinkCard {...linkCard} />}
+</article>

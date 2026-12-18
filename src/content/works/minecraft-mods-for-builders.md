@@ -4,6 +4,7 @@ summary: 建築の手間を減らす Mod。後継の LotTweaks は 19 万ダウ�
 year: 2014
 month: 2
 tags: [Java, 初めての配布物]
+pin: 1
 timeline:
   - year: 2014
     month: 2

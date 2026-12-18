@@ -1,7 +1,7 @@
 ---
-import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import LinkCard from '../../components/LinkCard.astro';
+// 作品の URL。トップページの上に、その作品のダイアログを開いた状態で表示する。
+// 閉じるとそのままトップページを読める (WorkModal.astro が URL を / に戻す)
+import HomePage from '../../components/HomePage.astro';
 import { getWorks, type Work } from '../../lib/works';
 
 export async function getStaticPaths() {
@@ -13,19 +13,6 @@ interface Props {
 }
 
 const { work } = Astro.props;
-const { title, summary, year, linkCard } = work.data;
-const { Content } = await render(work);
 ---
 
-<Base title={title} description={summary}>
-  <article class="post">
-    <header class="post__header">
-      <h1 class="post__title">{title}</h1>
-      <p class="post-meta">{year}</p>
-    </header>
-    <div class="prose">
-      <Content />
-    </div>
-    {linkCard && <LinkCard {...linkCard} />}
-  </article>
-</Base>
+<HomePage work={work} />
