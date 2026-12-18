@@ -5,9 +5,26 @@ import Toc from '../../components/Toc.astro';
 import WorkModal from '../../components/WorkModal.astro';
 import { AUTHOR } from '../../consts';
 import Base from '../../layouts/Base.astro';
+import { getPosts, type Post } from '../../lib/posts';
 import { getWorks, sortKey, workUrl } from '../../lib/works';
 
-type Milestone = { year: number; month: number; text: string; note?: string };
+const posts = await getPosts();
+// slug から記事を引く。記事がなくなったらビルドで気づけるようにする
+function findPost(slug: string): Post {
+  const post = posts.find((p) => p.slug === slug);
+  if (!post) throw new Error(`プロフィールから参照している記事が見つかりません: ${slug}`);
+  return post;
+}
+const nwPost = findPost('nw');
+
+// postLink があれば、補足の行に「label: 記事タイトル」のリンクを添える
+type Milestone = {
+  year: number;
+  month: number;
+  text: string;
+  note?: string;
+  postLink?: { label: string; post: Post };
+};
 
 // 年表に載せる、作品以外の出来事。month は並び順にだけ使う
 const milestones: Milestone[] = [
@@ -17,7 +34,12 @@ const milestones: Milestone[] = [
   { year: 2018, month: 4, text: 'BUFFALO INC. 入社', note: '法人向け NAS TeraStation シリーズの開発に従事' },
   { year: 2022, month: 2, text: 'GMO Pepabo, Inc. 入社' },
   { year: 2023, month: 6, text: 'GitHub Copilot を使い始める' },
-  { year: 2024, month: 7, text: 'ネットワークスペシャリスト試験 合格' },
+  {
+    year: 2024,
+    month: 7,
+    text: 'ネットワークスペシャリスト試験 合格',
+    postLink: { label: '合格体験記', post: nwPost },
+  },
   { year: 2024, month: 8, text: 'Cursor を使い始める' },
   { year: 2025, month: 6, text: 'Claude Code を使い始める' },
   { year: 2025, month: 7, text: '情報処理安全確保支援士試験 合格' },
@@ -137,6 +159,11 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
                       <li class="timeline__item">
                         {item.text}
                         {item.note && <span class="timeline__note">{item.note}</span>}
+                        {item.postLink && (
+                          <span class="timeline__note">
+                            {item.postLink.label}: <a href={item.postLink.post.url}>{item.postLink.post.title}</a>
+                          </span>
+                        )}
                       </li>
                     ),
                   )}
@@ -154,7 +181,14 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
           <p>IPA（情報処理推進機構）の国家試験</p>
           <ul>
             <li>情報処理安全確保支援士試験 合格（2025年）</li>
-            <li>ネットワークスペシャリスト試験 合格（2024年）</li>
+            <li>
+              ネットワークスペシャリスト試験 合格（2024年）
+              <ul>
+                <li>
+                  合格体験記: <a href={nwPost.url}>{nwPost.title}</a>
+                </li>
+              </ul>
+            </li>
             <li>応用情報技術者試験 合格（2017年）</li>
             <li>基本情報技術者試験 合格（2016年）</li>
             <li>ITパスポート試験 合格（2018年）</li>
