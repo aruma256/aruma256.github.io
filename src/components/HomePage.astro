@@ -151,13 +151,19 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
   </section>
 
   <div class="home-body">
-    <section class="home-body__pins home-section" aria-labelledby="works">
+    {/*
+      ピックアップから開いた作品の URL には #pickup が付く (WorkModal.astro)。
+      id="pickup" にすると、ブラウザがこの節の先頭へ自分でスクロールして、カードを中央に置く処理とぶつかるので、
+      data-pickup で目印を付ける
+    */}
+    <section class="home-body__pins home-section" data-pickup aria-labelledby="works">
       <h2 class="home-section__title" id="works">ピックアップ</h2>
       <ul class="works">
         {
           pinnedWorks.map((w) => (
             <li>
-              <a class="work" href={workUrl(w)} data-work-modal>
+              {/* #pickup は、直接開いて閉じたときにこのカードへ戻す目印 (WorkModal.astro) */}
+              <a class="work" href={`${workUrl(w)}#pickup`} data-work-modal>
                 <h3 class="work__title">{w.data.title}</h3>
                 <p class="work__summary">{w.data.summary}</p>
                 {w.data.tags.length > 0 && (
