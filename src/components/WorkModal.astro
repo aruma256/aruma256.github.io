@@ -17,10 +17,34 @@ const { work } = Astro.props;
   data-work-modal を付けたリンクの作品を、ページ遷移せずにこのダイアログで開く。
   開くと URL を作品のもの (/works/<slug>) に変え、ブラウザの「戻る」で閉じる。
   作品の URL を直接開いたときや再読み込みしたときは、トップページの上にこのダイアログを開いた状態で出し、
-  閉じると URL を / に戻す。
+  閉じると URL を / に戻す。このとき裏のページはその作品のカードの位置にスクロールしておき、閉じるとそのカードへ縮めて戻す。
   JavaScript が動かないときや、新しいタブで開くときは普通のリンクとして遷移する
   (作品の URL では本文が HTML に入っていて、閉じるボタンも JavaScript なしで効く)
 -->
+{
+  work && (
+    <script is:inline>
+      // 作品の URL を開いたとき、ダイアログの裏のページを、閉じたときに戻るカードの位置まで先にスクロールしておく。
+      // ページの最後 (ダイアログの直前) で同期的に動かし、表示されてから裏のページが跳ねないようにする。
+      // 戻るカードには data-work-return を付けて、下の <script> に渡す
+      (() => {
+        const trim = (path) => path.replace(/\/$/, '');
+        const here = trim(location.pathname);
+        const links = [...document.querySelectorAll('a[data-work-modal]')];
+        // カードから開いたあとに再読み込みしたときは、開いたカード (履歴に番号がある。下の STATE_KEY)
+        const state = history.state;
+        const opened = typeof state === 'object' && state !== null ? links[state.workModal] : undefined;
+        // それ以外は、年表にあるその作品のカード (年表が作品の置き場所)
+        const card =
+          (opened && trim(opened.pathname) === here ? opened : undefined) ??
+          links.find((link) => link.hasAttribute('data-work-home') && trim(link.pathname) === here);
+        if (!card) return;
+        card.dataset.workReturn = '';
+        card.scrollIntoView({ block: 'center', behavior: 'instant' });
+      })();
+    </script>
+  )
+}
 <dialog class="work-modal" open={work !== undefined} data-home-title={SITE_TITLE} aria-label={work?.data.title}>
   <form class="work-modal__bar" method="dialog">
     <button class="work-modal__close" aria-label="閉じる"><Icon name="close" /></button>
@@ -48,6 +72,10 @@ const { work } = Astro.props;
   let loading = false;
   // いま開いている作品のカード。閉じるときは、ここへ縮めて戻す
   let openedLink: HTMLAnchorElement | undefined;
+  // 作品の URL を直接開いたとき、閉じたら戻るカード (上の is:inline の <script> が決める)
+  const returnLink = document.querySelector<HTMLAnchorElement>('a[data-work-return]') ?? undefined;
+  // 次に閉じたとき、戻ったカードを少しのあいだ目立たせるか。直接開いた人は、どこにいたのかを知らないので
+  let highlightOnClose = false;
 
   const isModalState = (state: unknown): state is { [STATE_KEY]: number; [TITLE_KEY]: string } =>
     typeof state === 'object' && state !== null && STATE_KEY in state;
@@ -117,7 +145,26 @@ const { work } = Astro.props;
   /** ダイアログを、開いたカードへ縮めて閉じる */
   function hide() {
     if (!dialog.open) return;
-    morph(dialog, openedLink, () => dialog.close());
+    const link = openedLink;
+    const highlight = highlightOnClose;
+    highlightOnClose = false;
+    // 画面の回転などでカードが画面の外に出ていたら、縮める前に裏のページを戻しておく
+    if (link && highlight) {
+      const { top, bottom } = link.getBoundingClientRect();
+      if (top < 0 || bottom > innerHeight) link.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+    morph(dialog, link, () => dialog.close()).then(() => {
+      if (link && highlight) flash(link);
+    });
+  }
+
+  /** カードを少しのあいだ目立たせる (work-modal.css の data-work-returned) */
+  function flash(link: HTMLAnchorElement) {
+    link.removeAttribute('data-work-returned');
+    // 付け直しでアニメーションを最初から流すため、スタイルを一度計算させる
+    void link.offsetWidth;
+    link.dataset.workReturned = '';
+    link.addEventListener('animationend', () => link.removeAttribute('data-work-returned'), { once: true });
   }
 
   links.forEach((link, index) => {
@@ -168,6 +215,12 @@ const { work } = Astro.props;
   dialog.addEventListener('close', () => {
     // 作品の URL で開いたダイアログを開き直したときの close (下の「作品の URL で開いたとき」) は無視する
     if (dialog.open) return;
+    // 縮める動きを通さずに閉じたとき (止められない Esc) も、直接開いたのなら戻ったカードは目立たせる
+    if (highlightOnClose && openedLink) {
+      openedLink.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      flash(openedLink);
+    }
+    highlightOnClose = false;
     openedLink = undefined;
     document.title = pageTitle;
     body.replaceChildren();
@@ -198,9 +251,12 @@ const { work } = Astro.props;
 
   // 作品の URL で開いたとき: HTML には本文を入れたダイアログが開いた状態 (open 属性) で入っている。
   // そのままだと後ろのページを操作できてしまうので、背景を暗くして操作をさえぎる、普通のダイアログとして開き直す
+  // 閉じたら、裏で位置を合わせておいたカードへ縮めて戻し、そのカードを目立たせる
   if (dialog.open && !dialog.matches(':modal')) {
     dialog.removeAttribute('open');
     dialog.showModal();
     dialog.scrollTop = 0;
+    openedLink = returnLink;
+    highlightOnClose = returnLink !== undefined;
   }
 </script>

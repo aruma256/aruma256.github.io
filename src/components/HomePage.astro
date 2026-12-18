@@ -66,12 +66,26 @@ const milestones: Milestone[] = [
   { year: 2025, month: 7, text: '情報処理安全確保支援士試験 合格' },
 ];
 
-type WorkCard = { year: number; month: number; title: string; summary: string; tags: string[]; url: string };
+// home は、その作品の URL を直接開いて閉じたときに戻るカードかどうか (WorkModal.astro)
+type WorkCard = {
+  year: number;
+  month: number;
+  title: string;
+  summary: string;
+  tags: string[];
+  url: string;
+  home: boolean;
+};
 type TimelineItem = Milestone | WorkCard;
 
 // 年表がすべての作品の置き場所。ピン留めしていない作品も、ここには必ず載る
-const workCards: WorkCard[] = (await getWorks()).flatMap((w) =>
-  (w.data.timeline ?? [w.data]).map(({ year, month, title, summary, tags }) => ({
+const workCards: WorkCard[] = (await getWorks()).flatMap((w) => {
+  const entries = w.data.timeline ?? [w.data];
+  // 年表に複数載る作品は、作品の年月と同じ項目を戻り先にする。なければ最新の項目
+  const matched = entries.findIndex((e) => e.year === w.data.year && e.month === w.data.month);
+  const newest = entries.reduce((best, e, i) => (sortKey(e) > sortKey(entries[best]) ? i : best), 0);
+  const homeIndex = matched === -1 ? newest : matched;
+  return entries.map(({ year, month, title, summary, tags }, index) => ({
     year,
     month,
     title,
@@ -79,8 +93,9 @@ const workCards: WorkCard[] = (await getWorks()).flatMap((w) =>
     // 年表の項目にタグがなければ、作品のタグを使う
     tags: tags ?? w.data.tags,
     url: workUrl(w),
-  })),
-);
+    home: index === homeIndex,
+  }));
+});
 
 // 古い順。同じ年月の中では出来事を先に置く
 const timeline: TimelineItem[] = [...milestones, ...workCards].sort((a, b) => sortKey(a) - sortKey(b));
@@ -193,7 +208,7 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
                   {items.map((item) =>
                     'url' in item ? (
                       <li class="timeline__item timeline__item--work">
-                        <a class="timeline-card" href={item.url} data-work-modal>
+                        <a class="timeline-card" href={item.url} data-work-modal data-work-home={item.home ? "" : undefined}>
                           <span class="timeline-card__title">{item.title}</span>
                           <span class="timeline-card__summary">{item.summary}</span>
                           {item.tags.length > 0 && (
