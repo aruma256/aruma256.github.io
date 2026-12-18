@@ -18,6 +18,7 @@ const { work } = Astro.props;
   開くと URL を作品のもの (/works/<slug>) に変え、ブラウザの「戻る」で閉じる。
   作品の URL を直接開いたときや再読み込みしたときは、トップページの上にこのダイアログを開いた状態で出し、
   閉じると URL を / に戻す。このとき裏のページはその作品のカードの位置にスクロールしておき、閉じるとそのカードへ縮めて戻す。
+  戻るカードは年表のもの。ピックアップのカードから開いた URL には #pickup が付いていて、ピックアップのカードへ戻す。
   JavaScript が動かないときや、新しいタブで開くときは普通のリンクとして遷移する
   (作品の URL では本文が HTML に入っていて、閉じるボタンも JavaScript なしで効く)
 -->
@@ -34,9 +35,15 @@ const { work } = Astro.props;
         // カードから開いたあとに再読み込みしたときは、開いたカード (履歴に番号がある。下の STATE_KEY)
         const state = history.state;
         const opened = typeof state === 'object' && state !== null ? links[state.workModal] : undefined;
+        // URL に #pickup があれば、ピックアップのカード (ピックアップから開いた URL)
+        const pickup =
+          location.hash === '#pickup'
+            ? links.find((link) => link.closest('[data-pickup]') && trim(link.pathname) === here)
+            : undefined;
         // それ以外は、年表にあるその作品のカード (年表が作品の置き場所)
         const card =
           (opened && trim(opened.pathname) === here ? opened : undefined) ??
+          pickup ??
           links.find((link) => link.hasAttribute('data-work-home') && trim(link.pathname) === here);
         if (!card) return;
         card.dataset.workReturn = '';
