@@ -123,6 +123,42 @@ const sections = {
 } as const;
 const tocHeadings = Object.entries(sections).map(([slug, text]) => ({ depth: 2, slug, text }));
 
+// 保有資格。分野ごとに、上位の資格から並べる。取得した年は年表にあるので、ここには書かない
+interface Cert {
+  name: string;
+  /** 名前の右に薄く添える補足 */
+  note?: string;
+  /** 合格体験記の記事 */
+  post?: Post;
+}
+const certGroups: { id: string; heading: string; items: Cert[] }[] = [
+  {
+    id: 'certs-ipa',
+    heading: 'IPA（情報処理推進機構）の国家試験',
+    items: [
+      { name: '情報処理安全確保支援士試験' },
+      { name: 'ネットワークスペシャリスト試験', post: nwPost },
+      { name: '応用情報技術者試験' },
+      { name: '基本情報技術者試験' },
+      { name: 'ITパスポート試験' },
+    ],
+  },
+  {
+    id: 'certs-competitive',
+    heading: '競技プログラミング',
+    items: [{ name: 'AtCoder Algorithm', note: '最高レーティング 1449（水色）' }],
+  },
+  {
+    id: 'certs-other',
+    heading: 'その他',
+    items: [
+      { name: '日商簿記検定 3級' },
+      { name: '謎解き能力検定 2026秋 準2級', note: '705位 / 4957人中' },
+      { name: '第3回日本謎解き能力検定 2級', note: '1276位 / 4395人中' },
+    ],
+  },
+];
+
 const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ ザ キングダム'];
 ---
 
@@ -247,52 +283,31 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
 
       <section class="profile-section" aria-labelledby="certifications">
         <h2 class="profile-section__title" id="certifications">{sections.certifications}</h2>
-        <div class="prose">
-          <h3>IT関連</h3>
-          <p>IPA（情報処理推進機構）の国家試験</p>
-          <ul>
-            <li>情報処理安全確保支援士試験 合格（2025年）</li>
-            <li>
-              ネットワークスペシャリスト試験 合格（2024年）
-              <ul>
-                <li>
-                  合格体験記: <a href={nwPost.url}>{nwPost.title}</a>
-                </li>
-              </ul>
-            </li>
-            <li>応用情報技術者試験 合格（2017年）</li>
-            <li>基本情報技術者試験 合格（2016年）</li>
-            <li>ITパスポート試験 合格（2018年）</li>
-          </ul>
-          <p>競技プログラミング</p>
-          <ul>
-            <li>
-              AtCoder
-              <ul>
-                <li>Algorithm Rating 最高値 1449（水色）（2017年）</li>
-              </ul>
-            </li>
-          </ul>
-          <h3>その他</h3>
-          <p>日商簿記検定</p>
-          <ul>
-            <li>3級 合格（2018年）</li>
-          </ul>
-          <p>謎解き能力検定（謎検）</p>
-          <ul>
-            <li>
-              謎解き能力検定 2026秋: 準2級
-              <ul>
-                <li>705位 / 4957人中</li>
-              </ul>
-            </li>
-            <li>
-              第3回日本謎解き能力検定: 2級
-              <ul>
-                <li>1276位 / 4395人中</li>
-              </ul>
-            </li>
-          </ul>
+        <div class="certs">
+          {
+            certGroups.map((group) => (
+              <section class="certs__group" aria-labelledby={group.id}>
+                <h3 class="certs__heading" id={group.id}>
+                  {group.heading}
+                </h3>
+                <ul class="certs__list">
+                  {group.items.map((item) => (
+                    <li class="certs__item">
+                      <span class="certs__name">{item.name}</span>
+                      {item.note && <span class="certs__note">{item.note}</span>}
+                      {item.post && (
+                        <span class="certs__note">
+                          <a href={item.post.url} title={item.post.title}>
+                            合格体験記
+                          </a>
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
         </div>
       </section>
 
