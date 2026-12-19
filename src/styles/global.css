@@ -10,6 +10,14 @@ html {
   scroll-padding-top: 1rem;
 }
 
+/* 「プロフィールを見る」や目次などページ内リンクでの移動は、ワープせずなめらかに流す。
+   動きを減らす設定の人には瞬時のまま。JavaScript で瞬時に動かしたいところは behavior: 'instant' を指定する (WorkModal.astro) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
