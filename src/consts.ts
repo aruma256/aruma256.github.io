@@ -13,8 +13,7 @@ export const AUTHOR = {
 
 /** match: このパスで始まるページを開いているとき、その項目を現在地として示す */
 export const NAV = [
-  // プロフィールはトップページの中にある
-  { title: 'プロフィール', url: '/#profile', match: [] },
+  // プロフィールはトップページそのものなので、サイト名 (トップへのリンク) があれば足りる
   { title: 'ブログ', url: '/posts', match: ['/posts', '/tags'] },
 ] as const;
 
