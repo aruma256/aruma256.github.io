@@ -38,13 +38,14 @@ const heroLinks = [...AUTHOR.links].sort((a, b) => Number(b.icon === 'github') -
 
 const pinnedWorks = await getPinnedWorks();
 
-// postLink があれば、補足の行に「label: 記事タイトル」のリンクを添える
+// post があれば、補足の行に「合格体験記」のリンクを添える（保有資格と同じ書き方）
 type Milestone = {
   year: number;
   month: number;
   text: string;
   note?: string;
-  postLink?: { label: string; post: Post };
+  /** 合格体験記の記事 */
+  post?: Post;
 };
 
 // 年表に載せる、作品以外の出来事。month は並び順にだけ使う
@@ -59,7 +60,7 @@ const milestones: Milestone[] = [
     year: 2024,
     month: 7,
     text: 'ネットワークスペシャリスト試験 合格',
-    postLink: { label: '合格体験記', post: nwPost },
+    post: nwPost,
   },
   { year: 2024, month: 8, text: 'Cursor を使い始める' },
   { year: 2025, month: 6, text: 'Claude Code を使い始める' },
@@ -266,9 +267,11 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
                       <li class="timeline__item">
                         {item.text}
                         {item.note && <span class="timeline__note">{item.note}</span>}
-                        {item.postLink && (
+                        {item.post && (
                           <span class="timeline__note">
-                            {item.postLink.label}: <a href={item.postLink.post.url}>{item.postLink.post.title}</a>
+                            <a href={item.post.url} title={item.post.title}>
+                              合格体験記
+                            </a>
                           </span>
                         )}
                       </li>
