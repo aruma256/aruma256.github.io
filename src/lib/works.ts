@@ -22,3 +22,10 @@ export async function getPinnedWorks(): Promise<Work[]> {
 export function workUrl(work: Work): string {
   return `/works/${work.id}`;
 }
+
+/** 趣味か仕事かを表すタグ。tags の先頭に書き、ほかのタグより目立たせる */
+const EMPHASIS_TAGS = ['趣味', '仕事'];
+
+export function isEmphasisTag(tag: string): boolean {
+  return EMPHASIS_TAGS.includes(tag);
+}

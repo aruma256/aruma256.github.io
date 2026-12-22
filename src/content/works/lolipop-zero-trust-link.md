@@ -4,7 +4,7 @@ summary: VPN サービスの新規立ち上げに、ただ一人の Web エン�
 year: 2026
 month: 7
 pin: 4
-tags: [Go, Next.js, 新規立ち上げ]
+tags: [仕事, Go, Next.js, 新規立ち上げ]
 linkCard:
   title: 国産ゼロトラスト接続を、個人でも無料から 「ロリポップ！ゼロトラストリンク byGMOペパボ」を 7/15（水）提供開始
   url: https://group.gmo/news/article/?id=10104
