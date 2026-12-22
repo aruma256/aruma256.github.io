@@ -3,7 +3,7 @@ title: 謎解き仲間向け Web アプリ「謎部」の開発・運用
 summary: 謎解き仲間向けの身内 Web アプリを、本業で使うことになった Go + Connect RPC + TypeScript 構成の練習を兼ねて作成。今ではアクティブユーザー16人。
 year: 2026
 month: 4
-tags: [Go, TypeScript, 16人が使用]
+tags: [趣味, Go, TypeScript, 16人が使用]
 linkCard:
   title: aruma256/nazobu
   url: https://github.com/aruma256/nazobu

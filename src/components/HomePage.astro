@@ -12,7 +12,7 @@ import WorkModal from './WorkModal.astro';
 import { AUTHOR } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getPosts, type Post } from '../lib/posts';
-import { getPinnedWorks, getWorks, sortKey, workUrl, type Work } from '../lib/works';
+import { getPinnedWorks, getWorks, isEmphasisTag, sortKey, workUrl, type Work } from '../lib/works';
 
 interface Props {
   /** 開いた状態で出す作品 (作品の URL のとき) */
@@ -206,7 +206,7 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
                 {w.data.tags.length > 0 && (
                   <ul class="tags work__tags" aria-label="タグ">
                     {w.data.tags.map((tag) => (
-                      <li class="tag">{tag}</li>
+                      <li class={isEmphasisTag(tag) ? "tag tag--emphasis" : "tag"}>{tag}</li>
                     ))}
                   </ul>
                 )}
@@ -257,7 +257,7 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
                           {item.tags.length > 0 && (
                             <ul class="tags timeline-card__tags" aria-label="タグ">
                               {item.tags.map((tag) => (
-                                <li class="tag">{tag}</li>
+                                <li class={isEmphasisTag(tag) ? "tag tag--emphasis" : "tag"}>{tag}</li>
                               ))}
                             </ul>
                           )}

@@ -361,6 +361,12 @@ video {
   white-space: nowrap;
 }
 
+/* 趣味か仕事かを表すタグ。枠と文字を濃くして、ほかのタグと見分けられるようにする */
+.tag--emphasis {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
 /* ---------- 一覧 ---------- */
 
 .page-title {

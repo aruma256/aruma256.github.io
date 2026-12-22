@@ -3,7 +3,7 @@ title: VRChat ワールド向け権限管理ギミック「UdonPermission」の�
 summary: 「スタッフだけが見える・使える」をプログラミングなしで作れる VRChat ワールド向けのアセット
 year: 2024
 month: 1
-tags: [Unity, C#, 販売]
+tags: [趣味, Unity, C#, 販売]
 pin: 2
 ---
 

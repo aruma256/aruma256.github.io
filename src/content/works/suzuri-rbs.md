@@ -3,7 +3,7 @@ title: SUZURI に RBS を導入・推進
 summary: nil エラーの多かった Rails アプリに型検査（RBS + Steep）を段階的に導入。型定義の共有リポジトリ ruby/gem_rbs_collection にも 7 件コントリビュート。
 year: 2025
 month: 3
-tags: [Ruby, RBS, OSSコントリビュート]
+tags: [仕事, Ruby, RBS, OSSコントリビュート]
 linkCard:
   title: ruby/gem_rbs_collection に初めてコントリビュートするまで
   url: https://aruma256.dev/posts/2025-12-11-gem-rbs-collection-contribution
