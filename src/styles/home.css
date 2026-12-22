@@ -494,11 +494,17 @@
 
 .works {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 640px) {
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .work {
