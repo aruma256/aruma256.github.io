@@ -46,6 +46,8 @@ type Milestone = {
   note?: string;
   /** 合格体験記の記事 */
   post?: Post;
+  /** 補足の行に添える、ブログ記事以外へのリンク */
+  link?: { text: string; url: string; title?: string };
 };
 
 // 年表に載せる、作品以外の出来事。month は並び順にだけ使う
@@ -65,6 +67,17 @@ const milestones: Milestone[] = [
   { year: 2024, month: 8, text: 'Cursor を使い始める' },
   { year: 2025, month: 6, text: 'Claude Code を使い始める' },
   { year: 2025, month: 7, text: '情報処理安全確保支援士試験 合格' },
+  {
+    year: 2026,
+    month: 3,
+    text: 'SUZURI の有料オプション「特急便」の開発をリード',
+    note: '注文枠の数や締め切り、決済確定のタイミングといった制約を整理し、それに合う枠管理のアルゴリズムを設計・実装',
+    link: {
+      text: 'リリースのお知らせ',
+      url: 'https://suzuri.jp/media/journal_express-delivery/',
+      title: 'オリジナルTシャツが最短即日発送！SUZURIの「特急便」がはじまりました',
+    },
+  },
 ];
 
 // home は、その作品の URL を直接開いて閉じたときに戻るカードかどうか (WorkModal.astro)
@@ -272,6 +285,13 @@ const games = ['Celeste', 'Factorio', 'ゼルダの伝説 ティアーズ オブ
                           <span class="timeline__note">
                             <a href={item.post.url} title={item.post.title}>
                               合格体験記
+                            </a>
+                          </span>
+                        )}
+                        {item.link && (
+                          <span class="timeline__note">
+                            <a href={item.link.url} title={item.link.title}>
+                              {item.link.text}
                             </a>
                           </span>
                         )}
