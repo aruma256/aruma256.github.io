@@ -62,7 +62,9 @@ const hasAside = Astro.slots.has('aside');
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/webp" href="/assets/aruma_icon_mini.webp" />
+    <!-- SVG はダークモードで白黒が入れ替わる。ico は SVG に対応しない環境向け -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/feed.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
