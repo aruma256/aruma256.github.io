@@ -137,7 +137,8 @@ const sections = {
 } as const;
 const tocHeadings = Object.entries(sections).map(([slug, text]) => ({ depth: 2, slug, text }));
 
-// 保有資格。分野ごとに、上位の資格から並べる。取得した年は年表にあるので、ここには書かない
+// 保有資格。分野ごとに、上位の資格から並べる。取得した年は年表にあるので、ここには書かない。
+// 支援士試験は2027年秋以降に科目Bが多肢選択式になるので、その前の合格だとひと目で分かるように年を添える
 interface Cert {
   name: string;
   /** 名前の右に薄く添える補足 */
@@ -150,7 +151,7 @@ const certGroups: { id: string; heading: string; items: Cert[] }[] = [
     id: 'certs-ipa',
     heading: 'IPA（情報処理推進機構）の国家試験',
     items: [
-      { name: '情報処理安全確保支援士試験' },
+      { name: '情報処理安全確保支援士試験', note: '2025年' },
       { name: 'ネットワークスペシャリスト試験', post: nwPost },
       { name: '応用情報技術者試験' },
       { name: '基本情報技術者試験' },
