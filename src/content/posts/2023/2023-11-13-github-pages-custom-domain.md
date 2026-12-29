@@ -46,7 +46,7 @@ GitHub Pages のユーザーサイトを管理するリポジトリ（ `[usernam
 ![GitHub Pages 設定画面の Custom domain 欄。空の入力欄と Save・Remove ボタンがある](/assets/2023/2023-11-13-github-pages-custom-domain/github_pages_input_custom_doamin.png)
 
 すると、主ブランチにてリポジトリ直下に `CNAME` ファイルが作成されます。これは先程入力したドメインを記述したテキストファイルです。  
-[実際のコミットがこちら](https://github.com/aruma256/aruma256.github.io/commit/ba02b99165ac1ede04629c49832cf04bd35e1ca3)  
+[実際のコミットがこちら](https://github.com/aruma256/aruma256.github.io/commit/800d122ab0f93e7401c72b4fd77013b4634aa424)  
 この `CNAME` ファイルにより、記載されているドメインへ301リダイレクトが行われるようになります。この時点で実際に試してみるとよいです。
 
 なお、カスタムドメインとしてはApexドメインとサブドメインの両方が使えますが、GitHub Pages のドキュメントでは `www` サブドメインの使用が推奨されていました。([ref](https://docs.github.com/ja/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#supported-custom-domains))
